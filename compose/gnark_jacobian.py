@@ -197,6 +197,16 @@ def _load_witness(path):
     return [int(v) for v in d["values"]]
 
 
+def check_satisfied(constraints, witness, p):
+    """Raise ValueError unless every R1CS row (L.x)(R.x) = (O.x) holds at `witness`."""
+    for i, (L, R, O) in enumerate(constraints):
+        lv = sum(c * witness[w] for w, c in L.items()) % p
+        rv = sum(c * witness[w] for w, c in R.items()) % p
+        ov = sum(c * witness[w] for w, c in O.items()) % p
+        if (lv * rv - ov) % p:
+            raise ValueError(f"witness violates constraint {i}")
+
+
 def run_real(r1cs_path, wit_path, fix="inputs"):
     """Report the undetermined internal/advice wires of a real gnark circuit.
     fix='inputs' : hold public+secret DECLARED inputs constant (the advice model:
@@ -207,6 +217,7 @@ def run_real(r1cs_path, wit_path, fix="inputs"):
     nwires = d["n_wires"]
     npub, nsec = d["n_public"], d["n_secret"]
     witness = {i: wv[i] for i in range(nwires)}
+    check_satisfied(cons, witness, p)           # never analyse a non-witness
     nfix = npub if fix == "public" else npub + nsec
     fixed = set(range(nfix))  # wire 0..nfix-1 : ONE + public [+ secret]
     undet = undetermined_wires(cons, witness, fixed, p, nwires)

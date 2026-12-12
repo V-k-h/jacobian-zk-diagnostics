@@ -4,8 +4,8 @@
   "circuit": "VDBuggy",
   "constraints": 24,
   "wires": 27,
-  "ronin_seconds": 4.56,
-  "ronin_verdict": "underconstrained",
+  "picus_seconds": 4.56,
+  "picus_verdict": "underconstrained",
   "witnesses_verified": false,
   "status": "cex-does-not-verify"
  },
@@ -14,8 +14,8 @@
   "circuit": "VDFixed",
   "constraints": 29,
   "wires": 33,
-  "ronin_seconds": 2.91,
-  "ronin_verdict": "safe",
+  "picus_seconds": 2.91,
+  "picus_verdict": "safe",
   "status": "safe"
  },
  {
@@ -23,8 +23,8 @@
   "circuit": "ValidateDecodingBuggy",
   "constraints": 3,
   "wires": 5,
-  "ronin_seconds": 2.73,
-  "ronin_verdict": "underconstrained",
+  "picus_seconds": 2.73,
+  "picus_verdict": "underconstrained",
   "witnesses_verified": true,
   "nullity_a": 2,
   "moving_outputs_a": 0,
@@ -48,8 +48,8 @@
   "circuit": "ValidateDecodingFixed",
   "constraints": 6,
   "wires": 8,
-  "ronin_seconds": 2.74,
-  "ronin_verdict": "safe",
+  "picus_seconds": 2.74,
+  "picus_verdict": "safe",
   "status": "safe"
  },
  {
@@ -57,8 +57,8 @@
   "circuit": "adder",
   "constraints": 9,
   "wires": 9,
-  "ronin_seconds": 2.7,
-  "ronin_verdict": "safe",
+  "picus_seconds": 2.7,
+  "picus_verdict": "safe",
   "status": "safe"
  }
 ]

@@ -10,5 +10,6 @@ require mathlib from git
 @[default_target] lean_lib «AffineLineCert» where
 @[default_target] lean_lib «RedundancyCert» where
 @[default_target] lean_lib «Multiplicity» where
+@[default_target] lean_lib «RankDropUniqueness» where
 @[default_target] lean_lib «GnarkCheckDemo» where
 @[default_target] lean_lib «GnarkFullDemo» where

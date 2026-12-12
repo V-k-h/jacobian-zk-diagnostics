@@ -1,0 +1,188 @@
+{
+ "bls12377-pair": {
+  "gnark": "v0.16.2",
+  "rows": 12058,
+  "nullity_at_generic_witness": 0,
+  "nonconstant_blocks": 491,
+  "block_size_histogram": {
+   "1": 11583,
+   "5": 85,
+   "57": 1
+  },
+  "cone_cap": 60,
+  "solver": {
+   "sat": 9,
+   "timeout": 10,
+   "unsat": 1,
+   "cone-too-large": 470,
+   "null": 1
+  },
+  "pairs": {
+   "pair-equal-on-outputs": 2
+  },
+  "verified_pairs": 0,
+  "q00_conditions": [
+   {
+    "size": 1,
+    "cone_rows": 1,
+    "solver": "sat",
+    "solved_inputs": {
+     "In_4": "0"
+    },
+    "completion": "inconsistent row 2",
+    "pair_check": null
+   },
+   {
+    "size": 1,
+    "cone_rows": 1,
+    "solver": "sat",
+    "solved_inputs": {
+     "In_5": "0"
+    },
+    "completion": "inconsistent row 4",
+    "pair_check": null
+   },
+   {
+    "size": 5,
+    "cone_rows": 12,
+    "solver": "sat",
+    "solved_inputs": {
+     "In_2": "0",
+     "In_3": "0",
+     "In_4": "0",
+     "In_5": "0"
+    },
+    "completion": "inconsistent row 1594",
+    "pair_check": null
+   },
+   {
+    "size": 1,
+    "cone_rows": 19,
+    "solver": "sat",
+    "solved_inputs": {
+     "In_2": "0",
+     "In_3": "0",
+     "In_4": "0",
+     "In_5": "0"
+    },
+    "completion": "inconsistent row 11769",
+    "pair_check": null
+   },
+   {
+    "size": 1,
+    "cone_rows": 20,
+    "solver": "sat",
+    "solved_inputs": {
+     "In_2": "0",
+     "In_3": "0",
+     "In_4": "0",
+     "In_5": "0"
+    },
+    "completion": "inconsistent row 11769",
+    "pair_check": null
+   },
+   {
+    "size": 1,
+    "cone_rows": 2,
+    "solver": "sat",
+    "solved_inputs": {
+     "In_4": "0"
+    },
+    "completion": "complete",
+    "pair_check": "pair-equal-on-outputs"
+   }
+  ]
+ },
+ "bls12377-millerloop": {
+  "gnark": "v0.16.2",
+  "rows": 5739,
+  "nullity_at_generic_witness": 0,
+  "nonconstant_blocks": 346,
+  "block_size_histogram": {
+   "1": 5401,
+   "5": 69
+  },
+  "cone_cap": 60,
+  "solver": {
+   "sat": 9,
+   "timeout": 10,
+   "unsat": 1,
+   "cone-too-large": 326
+  },
+  "pairs": {
+   "pair-equal-on-outputs": 2
+  },
+  "verified_pairs": 0,
+  "q00_conditions": [
+   {
+    "size": 1,
+    "cone_rows": 1,
+    "solver": "sat",
+    "solved_inputs": {
+     "In_4": "0"
+    },
+    "completion": "inconsistent row 2",
+    "pair_check": null
+   },
+   {
+    "size": 1,
+    "cone_rows": 1,
+    "solver": "sat",
+    "solved_inputs": {
+     "In_5": "0"
+    },
+    "completion": "inconsistent row 4",
+    "pair_check": null
+   },
+   {
+    "size": 5,
+    "cone_rows": 12,
+    "solver": "sat",
+    "solved_inputs": {
+     "In_2": "0",
+     "In_3": "0",
+     "In_4": "0",
+     "In_5": "0"
+    },
+    "completion": "inconsistent row 1594",
+    "pair_check": null
+   },
+   {
+    "size": 1,
+    "cone_rows": 19,
+    "solver": "sat",
+    "solved_inputs": {
+     "In_2": "0",
+     "In_3": "0",
+     "In_4": "0",
+     "In_5": "0"
+    },
+    "completion": "inconsistent row 1594",
+    "pair_check": null
+   },
+   {
+    "size": 1,
+    "cone_rows": 20,
+    "solver": "sat",
+    "solved_inputs": {
+     "In_2": "0",
+     "In_3": "0",
+     "In_4": "0",
+     "In_5": "0"
+    },
+    "completion": "inconsistent row 1594",
+    "pair_check": null
+   },
+   {
+    "size": 1,
+    "cone_rows": 2,
+    "solver": "sat",
+    "solved_inputs": {
+     "In_4": "0"
+    },
+    "completion": "complete",
+    "pair_check": "pair-equal-on-outputs"
+   }
+  ]
+ }
+}

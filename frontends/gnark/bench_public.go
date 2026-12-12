@@ -26,7 +26,7 @@ import (
 )
 
 // benchEnvInt mirrors envi from the backend-tagged file; duplicated here so the
-// public benchmark builds without the backend tag (and its client deps).
+// public benchmark builds without the backend tag and its dependencies.
 func benchEnvInt(key string, def int) int {
 	if s := os.Getenv(key); s != "" {
 		if v, err := strconv.Atoi(s); err == nil {
@@ -53,11 +53,12 @@ func (c *MiMCChain) Define(api frontend.API) error {
 	if err != nil {
 		return err
 	}
+	hh := plantWrap(api, &h, c.N/2+1) // GNARK_PLANT: the middle permutation
 	cur := c.X
 	for i := 0; i < c.N; i++ {
-		h.Reset()
-		h.Write(cur)
-		cur = h.Sum()
+		hh.Reset()
+		hh.Write(cur)
+		cur = hh.Sum()
 	}
 	_ = cur
 	return nil
@@ -74,13 +75,14 @@ func (c *MiMCTree) Define(api frontend.API) error {
 	if err != nil {
 		return err
 	}
+	hh := plantWrap(api, &h, 1) // GNARK_PLANT: the first leaf-pair hash
 	level := c.Leaves
 	for len(level) > 1 {
 		next := make([]frontend.Variable, len(level)/2)
 		for i := range next {
-			h.Reset()
-			h.Write(level[2*i], level[2*i+1])
-			next[i] = h.Sum()
+			hh.Reset()
+			hh.Write(level[2*i], level[2*i+1])
+			next[i] = hh.Sum()
 		}
 		level = next
 	}
@@ -100,7 +102,8 @@ func (c *MerklePath) Define(api frontend.API) error {
 	if err != nil {
 		return err
 	}
-	c.M.VerifyProof(api, &h, c.Leaf)
+	// GNARK_PLANT: a node hash half-way up the path, upstream of the root check
+	c.M.VerifyProof(api, plantWrap(api, &h, len(c.M.Path)/2+1), c.Leaf)
 	return nil
 }
 

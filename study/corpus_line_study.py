@@ -3,7 +3,7 @@
 
 Pipeline, per circom benchmark circuit (relative includes resolve in place):
   1. compile with circom --r1cs --O0 (the Picus evaluation's optimisation level);
-  2. run ronin (the local Picus fork) on the .r1cs with a wall-clock budget,
+  2. run picus (the local Picus fork) on the .r1cs with a wall-clock budget,
      collecting the verdict and, when underconstrained, the counterexample pair;
   3. where a counterexample pair (a, b) exists: verify both witnesses against the
      R1CS, run the pointwise diagnostic at each (rank, nullity, r_T over the
@@ -12,11 +12,11 @@ Pipeline, per circom benchmark circuit (relative includes resolve in place):
      a, and does it satisfy the line certificate?
 
 Usage:
-  python3 corpus_line_study.py --circom <circom-binary> --ronin <ronin-dir> \
+  python3 corpus_line_study.py --circom <circom-binary> --picus <picus-dir> \
       --bench <benchmarks-dir> [--sets circomlib-cff5ab6,motivating] \
       [--budget 60] [--max-constraints 50000]
 
-Writes results/corpus-line-study.json and prints a summary table. The ronin
+Writes results/corpus-line-study.json and prints a summary table. The picus
 checkout is read-only; everything is written under this study directory or /tmp.
 """
 import argparse
@@ -70,7 +70,7 @@ def row_value(row, a, p):
 
 
 def parse_cex(log_path, n):
-    """Parse ronin JSONL into verdict and (a, b) witness vectors (or None)."""
+    """Parse picus JSONL into verdict and (a, b) witness vectors (or None)."""
     verdict, section = "unknown", None
     first, second = {0: 1}, {0: 1}
     for line in open(log_path):
@@ -139,7 +139,7 @@ def line_direction_status(p, rows, a, v, fixed, outputs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--circom", required=True)
-    ap.add_argument("--ronin", required=True)
+    ap.add_argument("--picus", required=True)
     ap.add_argument("--bench", required=True)
     ap.add_argument("--sets", default="circomlib-cff5ab6,motivating")
     ap.add_argument("--budget", type=float, default=60.0)
@@ -177,21 +177,21 @@ def main():
                     rec["status"] = "skipped-size"
                     results.append(rec)
                     continue
-                log = Path(td) / "ronin.jsonl"
+                log = Path(td) / "picus.jsonl"
                 t0 = time.perf_counter()
                 try:
-                    subprocess.run(["./run-ronin", "--timeout", "20000", "--json", str(log),
+                    subprocess.run(["./run-picus", "--timeout", "20000", "--json", str(log),
                                     str(r1cs_files[0])],
-                                   capture_output=True, text=True, cwd=args.ronin,
+                                   capture_output=True, text=True, cwd=args.picus,
                                    timeout=args.budget)
-                    rec["ronin_seconds"] = round(time.perf_counter() - t0, 2)
+                    rec["picus_seconds"] = round(time.perf_counter() - t0, 2)
                 except subprocess.TimeoutExpired:
-                    rec["status"] = "ronin-wall-timeout"
-                    rec["ronin_seconds"] = round(time.perf_counter() - t0, 2)
+                    rec["status"] = "picus-wall-timeout"
+                    rec["picus_seconds"] = round(time.perf_counter() - t0, 2)
                     results.append(rec)
                     continue
                 verdict, a, b, miss_a, miss_b, printed = parse_cex(log, mon["n_wires"]) if log.exists() else ("no-log", None, None, 0, 0, set())
-                rec["ronin_verdict"] = verdict
+                rec["picus_verdict"] = verdict
                 # archive the raw solver log for every counterexample claim
                 if verdict == "underconstrained" and log.exists():
                     raw_dir = ROOT / "results" / "cex-logs"
@@ -204,7 +204,7 @@ def main():
 
                 p, rows = to_forms(mon)
                 # iden3 wire classes: [ONE][pubout][pubin][prvin][internal].
-                # ronin's query: outputs = circom main outputs = wires 1..nPubOut,
+                # picus's query: outputs = circom main outputs = wires 1..nPubOut,
                 # conditioned on EVERY declared input, public and private alike.
                 # Recover nPubOut from the raw header:
                 raw = open(r1cs_files[0], "rb").read()
@@ -259,7 +259,7 @@ def main():
                 rec["status"] = "analysed"
             results.append(rec)
             print(f"{setname}/{src.stem:34s} {rec.get('status'):22s} "
-                  f"c={rec.get('constraints','-'):>6} verdict={rec.get('ronin_verdict','-'):16s} "
+                  f"c={rec.get('constraints','-'):>6} verdict={rec.get('picus_verdict','-'):16s} "
                   f"nullity(a)={rec.get('nullity_a','-')} rT(a)={rec.get('rT_outputs_a','-')} "
                   f"dir={rec.get('picus_direction_at_a','-')}")
 

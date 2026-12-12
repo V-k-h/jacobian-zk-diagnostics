@@ -1,0 +1,160 @@
+[
+ {
+  "instance": "chain200",
+  "rows": 66000,
+  "wires": 66002,
+  "fixed": 2,
+  "square": true,
+  "rank": 66002,
+  "nullity": 0,
+  "block_size_histogram": {
+   "1": 66002
+  },
+  "nonconstant_blocks": 0,
+  "blocks_too_large": 0,
+  "global_uniqueness": {
+   "bits": 0,
+   "proved_without_conditions": true,
+   "undetermined": 0
+  },
+  "seconds": {
+   "det": 0.01254339,
+   "dm": 0.01361152,
+   "load": 0.303185931,
+   "rank": 0.141457057,
+   "uniqueness": 0.024998152
+  }
+ },
+ {
+  "instance": "tree6",
+  "rows": 41580,
+  "wires": 41645,
+  "fixed": 65,
+  "square": true,
+  "rank": 41645,
+  "nullity": 0,
+  "block_size_histogram": {
+   "1": 41645
+  },
+  "nonconstant_blocks": 0,
+  "blocks_too_large": 0,
+  "global_uniqueness": {
+   "bits": 0,
+   "proved_without_conditions": true,
+   "undetermined": 0
+  },
+  "seconds": {
+   "det": 0.008059955,
+   "dm": 0.010995499,
+   "load": 0.274514057,
+   "rank": 0.11854157,
+   "uniqueness": 0.018573843
+  }
+ },
+ {
+  "instance": "merkle20",
+  "rows": 13592,
+  "wires": 13614,
+  "fixed": 24,
+  "square": false,
+  "rank": 13614,
+  "nullity": 0,
+  "block_size_histogram": {
+   "1": 13614
+  },
+  "nonconstant_blocks": 20,
+  "blocks_too_large": 0,
+  "global_uniqueness": {
+   "bits": 20,
+   "proved_without_conditions": true,
+   "undetermined": 0
+  },
+  "seconds": {
+   "det": 0.003527069,
+   "dm": 0.009894302,
+   "load": 0.262064719,
+   "rank": 0.159884034,
+   "uniqueness": 0.013330671
+  }
+ },
+ {
+  "instance": "item9-generic",
+  "rows": 11248,
+  "wires": 11255,
+  "fixed": 7,
+  "square": true,
+  "rank": 11255,
+  "nullity": 0,
+  "block_size_histogram": {
+   "1": 10773,
+   "5": 85,
+   "57": 1
+  },
+  "nonconstant_blocks": 150,
+  "blocks_too_large": 1,
+  "global_uniqueness": {
+   "bits": 0,
+   "proved_without_conditions": false,
+   "undetermined": 11246
+  },
+  "seconds": {
+   "det": 1.615291547,
+   "dm": 0.037211193,
+   "load": 1.068166856,
+   "rank": 0.816269622,
+   "uniqueness": 0.10458765
+  }
+ },
+ {
+  "instance": "chain2000",
+  "rows": 660012,
+  "wires": 660014,
+  "fixed": 2,
+  "square": true,
+  "rank": 660014,
+  "nullity": 0,
+  "block_size_histogram": {
+   "1": 660014
+  },
+  "nonconstant_blocks": 0,
+  "blocks_too_large": 0,
+  "global_uniqueness": {
+   "bits": 0,
+   "proved_without_conditions": true,
+   "undetermined": 0
+  },
+  "seconds": {
+   "det": 0.124803967,
+   "dm": 0.144033645,
+   "load": 3.182589733,
+   "rank": 1.43367978,
+   "uniqueness": 0.246454634
+  }
+ },
+ {
+  "instance": "chain5000",
+  "rows": 1650032,
+  "wires": 1650034,
+  "fixed": 2,
+  "square": true,
+  "rank": 1650034,
+  "nullity": 0,
+  "block_size_histogram": {
+   "1": 1650034
+  },
+  "nonconstant_blocks": 0,
+  "blocks_too_large": 0,
+  "global_uniqueness": {
+   "bits": 0,
+   "proved_without_conditions": true,
+   "undetermined": 0
+  },
+  "seconds": {
+   "det": 0.316446494,
+   "dm": 0.370176924,
+   "load": 7.845199299,
+   "rank": 3.590398176,
+   "uniqueness": 0.580998752
+  }
+ }
+]

@@ -1,0 +1,1794 @@
+[
+ {
+  "circuit": "BitElementMulAny@escalarmulany",
+  "rows": 24,
+  "wires": 30,
+  "fixed": 6,
+  "square": true,
+  "honest_strategy": "random",
+  "honest_nullity": 0,
+  "honest_rT": 0,
+  "rows_used": 30,
+  "block_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "locus_seconds": 0.001,
+  "nonconstant_blocks": 2,
+  "conditions": [
+   {
+    "size": 1,
+    "columns": [
+     "main.doubler.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.doubler.in[1]"
+    ],
+    "cone_rows": 4,
+    "solver": "sat",
+    "solver_seconds": 0.024,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 4,
+    "pair_inputs": {
+     "sel": "4555995326785601363727425086017279695222286425197164248783647380045576935479",
+     "dblIn[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "dblIn[1]": "0",
+     "addIn[0]": "16885982467668467369458554464672825148874091304598690308293882677375295727307",
+     "addIn[1]": "19104260039631572971882689068634303810596582898620270230558719969800426144826"
+    },
+    "nullity": 1,
+    "moving_outputs": 4,
+    "rT": 1,
+    "line_certified": false,
+    "line_search_complete": true,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adder.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adder.in1[0]",
+     "main.adder.in2[0]"
+    ],
+    "cone_rows": 11,
+    "solver": "sat",
+    "solver_seconds": 0.036,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 2,
+    "pair_inputs": {
+     "sel": "4555995326785601363727425086017279695222286425197164248783647380045576935479",
+     "dblIn[0]": "1",
+     "dblIn[1]": "14673962723734255200314198873237586429337747973199041533368185129026308523766",
+     "addIn[0]": "0",
+     "addIn[1]": "0"
+    },
+    "nullity": 1,
+    "moving_outputs": 2,
+    "rT": 1,
+    "line_certified": false,
+    "line_search_complete": true,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   }
+  ],
+  "status": "analysed",
+  "set": "circomlib-cff5ab6",
+  "seconds": 0.162
+ },
+ {
+  "circuit": "EscalarMulAny@escalarmulany",
+  "rows": 67,
+  "wires": 72,
+  "fixed": 5,
+  "square": true,
+  "honest_strategy": "random",
+  "honest_nullity": 0,
+  "honest_rT": 0,
+  "rows_used": 72,
+  "block_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "locus_seconds": 0.001,
+  "nonconstant_blocks": 10,
+  "conditions": [
+   {
+    "size": 1,
+    "columns": [
+     "main.zeropoint.out"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.zeropoint.in"
+    ],
+    "cone_rows": 2,
+    "solver": "sat",
+    "solver_seconds": 0.008,
+    "completion": "inconsistent row 65"
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.segments[0].e2m.out[0]"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.segments[0].e2m.in[1]"
+    ],
+    "cone_rows": 5,
+    "solver": "unsat",
+    "solver_seconds": 0.016
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.segments[0].e2m.out[1]"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.segments[0].e2m.in[0]"
+    ],
+    "cone_rows": 8,
+    "solver": "sat",
+    "solver_seconds": 0.016,
+    "completion": "inconsistent row 65"
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.segments[0].bits[0].doubler.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.segments[0].bits[0].doubler.in[1]"
+    ],
+    "cone_rows": 14,
+    "solver": "unsat",
+    "solver_seconds": 0.019
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.segments[0].bits[0].adder.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.segments[0].bits[0].adder.in1[0]",
+     "main.segments[0].bits[0].adder.in2[0]"
+    ],
+    "cone_rows": 23,
+    "solver": "unsat",
+    "solver_seconds": 0.017
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.segments[0].m2e.out[0]"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.segments[0].m2e.in[1]"
+    ],
+    "cone_rows": 39,
+    "solver": "sat",
+    "solver_seconds": 14.788,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 2,
+    "pair_inputs": {
+     "e[0]": "12917714948653614822882850334963798749185341317898749675833410502191917801499",
+     "e[1]": "10944121435919637611123202872628637544274182200208017171849102093287904247809",
+     "p[0]": "11114313466657207639547259542928850927171162042143972031123410667215465544037",
+     "p[1]": "21888242871839275217838484774961031246007050428528088939761107053157389710902"
+    },
+    "nullity": 1,
+    "moving_outputs": 2,
+    "rT": 1,
+    "line_certified": false,
+    "line_search_complete": true,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.segments[0].m2e.out[1]"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.segments[0].m2e.in[0]"
+    ],
+    "cone_rows": 33,
+    "solver": "unsat",
+    "solver_seconds": 0.02
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.segments[0].eadder.xout"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.segments[0].eadder.tau"
+    ],
+    "cone_rows": 48,
+    "solver": "timeout",
+    "solver_seconds": 21.092
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.segments[0].eadder.yout"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.segments[0].eadder.tau"
+    ],
+    "cone_rows": 49,
+    "solver": "timeout",
+    "solver_seconds": 21.092
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.zeropoint.inv"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.zeropoint.in"
+    ],
+    "cone_rows": 3,
+    "solver": "sat",
+    "solver_seconds": 0.008,
+    "completion": "complete",
+    "pair_check": "pair-equal-on-outputs",
+    "outputs_differing": 0,
+    "pair_inputs": {
+     "e[0]": "12917714948653614822882850334963798749185341317898749675833410502191917801499",
+     "e[1]": "21610468339460443835752442794062384914893429595265326207385821544097358189334",
+     "p[0]": "0",
+     "p[1]": "10715879107800735249851802097159609004368977383845382448912825099967802271673"
+    },
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "status": "analysed",
+  "set": "circomlib-cff5ab6",
+  "seconds": 57.151
+ },
+ {
+  "circuit": "Segment@pedersen",
+  "rows": 221,
+  "wires": 232,
+  "fixed": 11,
+  "square": true,
+  "honest_strategy": "random",
+  "honest_nullity": 0,
+  "honest_rT": 0,
+  "rows_used": 232,
+  "block_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "locus_seconds": 0.002,
+  "nonconstant_blocks": 21,
+  "conditions": [
+   {
+    "size": 1,
+    "columns": [
+     "main.e2m.out[0]"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.e2m.in[1]"
+    ],
+    "cone_rows": 2,
+    "solver": "unsat",
+    "solver_seconds": 0.016
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.e2m.out[1]"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.e2m.in[0]"
+    ],
+    "cone_rows": 4,
+    "solver": "sat",
+    "solver_seconds": 0.008,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 2,
+    "pair_inputs": {
+     "in[0]": "7575278862496064217934048207019630294371709243774404103872358246854836918687",
+     "in[1]": "7061147370885363879527594354193989021602018388677983960222357939122387898598",
+     "in[2]": "5400922409878109591286535200502308552896764824543827303329741138550626454315",
+     "in[3]": "6326868769662012156333426403640032227264683621219409413658251045063324705092",
+     "in[4]": "17480537814819817113108597577513834182988348926158979881284335196741593367680",
+     "in[5]": "7312278970456545876092427139971080195733341695554917472238503886539737072280",
+     "in[6]": "8170697893614955369228178080180642556090481605082107464322647125550665162919",
+     "in[7]": "21376388031728894823502572493708540122594202612707951604452703109960936232489",
+     "base[0]": "0",
+     "base[1]": "21888242871839275222246405745257275088548364400416034343698204186575808495616"
+    },
+    "nullity": 1,
+    "moving_outputs": 2,
+    "rT": 1,
+    "line_certified": false,
+    "line_search_complete": true,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": false
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[0].dbl2.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.windows[0].dbl2.in[1]"
+    ],
+    "cone_rows": 10,
+    "solver": "unsat",
+    "solver_seconds": 0.018
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[0].adr3.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[0].adr3.in1[0]",
+     "main.windows[0].adr3.in2[0]"
+    ],
+    "cone_rows": 17,
+    "solver": "unsat",
+    "solver_seconds": 0.017
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[0].adr4.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[0].adr4.in1[0]",
+     "main.windows[0].adr4.in2[0]"
+    ],
+    "cone_rows": 24,
+    "solver": "unsat",
+    "solver_seconds": 0.018
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[0].adr5.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[0].adr5.in1[0]",
+     "main.windows[0].adr5.in2[0]"
+    ],
+    "cone_rows": 31,
+    "solver": "unsat",
+    "solver_seconds": 0.02
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[0].adr6.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[0].adr6.in1[0]",
+     "main.windows[0].adr6.in2[0]"
+    ],
+    "cone_rows": 38,
+    "solver": "unsat",
+    "solver_seconds": 0.021
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[0].adr7.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[0].adr7.in1[0]",
+     "main.windows[0].adr7.in2[0]"
+    ],
+    "cone_rows": 45,
+    "solver": "unsat",
+    "solver_seconds": 0.021
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[0].adr8.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[0].adr8.in1[0]",
+     "main.windows[0].adr8.in2[0]"
+    ],
+    "cone_rows": 52,
+    "solver": "unsat",
+    "solver_seconds": 0.021
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.doublers1[0].lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.doublers1[0].in[1]"
+    ],
+    "cone_rows": 60,
+    "solver": "unsat",
+    "solver_seconds": 13.678
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.doublers2[0].lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.doublers2[0].in[1]"
+    ],
+    "cone_rows": 66,
+    "solver": "timeout",
+    "solver_seconds": 21.093
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[1].dbl2.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.windows[1].dbl2.in[1]"
+    ],
+    "cone_rows": 74,
+    "solver": "timeout",
+    "solver_seconds": 21.098
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[1].adr3.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[1].adr3.in1[0]",
+     "main.windows[1].adr3.in2[0]"
+    ],
+    "cone_rows": 81,
+    "solver": "timeout",
+    "solver_seconds": 21.096
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[1].adr4.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[1].adr4.in1[0]",
+     "main.windows[1].adr4.in2[0]"
+    ],
+    "cone_rows": 88,
+    "solver": "timeout",
+    "solver_seconds": 21.095
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[1].adr5.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[1].adr5.in1[0]",
+     "main.windows[1].adr5.in2[0]"
+    ],
+    "cone_rows": 95,
+    "solver": "timeout",
+    "solver_seconds": 21.096
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[1].adr6.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[1].adr6.in1[0]",
+     "main.windows[1].adr6.in2[0]"
+    ],
+    "cone_rows": 102,
+    "solver": "timeout",
+    "solver_seconds": 21.092
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[1].adr7.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[1].adr7.in1[0]",
+     "main.windows[1].adr7.in2[0]"
+    ],
+    "cone_rows": 109,
+    "solver": "timeout",
+    "solver_seconds": 21.105
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[1].adr8.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[1].adr8.in1[0]",
+     "main.windows[1].adr8.in2[0]"
+    ],
+    "cone_rows": 116,
+    "solver": "timeout",
+    "solver_seconds": 21.094
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adders[0].lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adders[0].in1[0]",
+     "main.adders[0].in2[0]"
+    ],
+    "cone_rows": 211,
+    "solver": "timeout",
+    "solver_seconds": 21.088
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.m2e.out[0]"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.m2e.in[1]"
+    ],
+    "cone_rows": 216,
+    "solver": "timeout",
+    "solver_seconds": 21.088
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.m2e.out[1]"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.m2e.in[0]"
+    ],
+    "cone_rows": 214,
+    "solver": "unsat",
+    "solver_seconds": 0.082
+   }
+  ],
+  "status": "analysed",
+  "set": "circomlib-cff5ab6",
+  "seconds": 224.972
+ },
+ {
+  "circuit": "SegmentMulAny@escalarmulany",
+  "rows": 58,
+  "wires": 63,
+  "fixed": 5,
+  "square": true,
+  "honest_strategy": "random",
+  "honest_nullity": 0,
+  "honest_rT": 0,
+  "rows_used": 63,
+  "block_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "locus_seconds": 0.001,
+  "nonconstant_blocks": 8,
+  "conditions": [
+   {
+    "size": 1,
+    "columns": [
+     "main.e2m.out[0]"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.e2m.in[1]"
+    ],
+    "cone_rows": 2,
+    "solver": "unsat",
+    "solver_seconds": 0.019
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.e2m.out[1]"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.e2m.in[0]"
+    ],
+    "cone_rows": 4,
+    "solver": "sat",
+    "solver_seconds": 0.011,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 4,
+    "pair_inputs": {
+     "e[0]": "8616811513089597654162659478692436529221619817013913342596730133151063580765",
+     "e[1]": "7510885005849069325084028363066043720719031952890503053066756301017752192778",
+     "p[0]": "0",
+     "p[1]": "21888242871839275222246405745257275088548364400416034343698204186575808495616"
+    },
+    "nullity": 1,
+    "moving_outputs": 4,
+    "rT": 1,
+    "line_certified": false,
+    "line_search_complete": true,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": false
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.bits[0].doubler.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.bits[0].doubler.in[1]"
+    ],
+    "cone_rows": 10,
+    "solver": "unsat",
+    "solver_seconds": 0.017
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.bits[0].adder.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.bits[0].adder.in1[0]",
+     "main.bits[0].adder.in2[0]"
+    ],
+    "cone_rows": 19,
+    "solver": "unsat",
+    "solver_seconds": 0.023
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.m2e.out[0]"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.m2e.in[1]"
+    ],
+    "cone_rows": 34,
+    "solver": "sat",
+    "solver_seconds": 0.97,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 2,
+    "pair_inputs": {
+     "e[0]": "8616811513089597654162659478692436529221619817013913342596730133151063580765",
+     "e[1]": "10944121435919637611123202872628637544274182200208017171849102093287904247809",
+     "p[0]": "11114313466657207639547259542928850927171162042143972031123410667215465544037",
+     "p[1]": "21888242871839275217838484774961031246007050428528088939761107053157389710902"
+    },
+    "nullity": 1,
+    "moving_outputs": 2,
+    "rT": 1,
+    "line_certified": false,
+    "line_search_complete": true,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.m2e.out[1]"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.m2e.in[0]"
+    ],
+    "cone_rows": 28,
+    "solver": "unsat",
+    "solver_seconds": 0.018
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.eadder.xout"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.eadder.tau"
+    ],
+    "cone_rows": 43,
+    "solver": "timeout",
+    "solver_seconds": 21.087
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.eadder.yout"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.eadder.tau"
+    ],
+    "cone_rows": 44,
+    "solver": "timeout",
+    "solver_seconds": 21.088
+   }
+  ],
+  "status": "analysed",
+  "set": "circomlib-cff5ab6",
+  "seconds": 43.339
+ },
+ {
+  "circuit": "SegmentMulFix@escalarmulfix",
+  "rows": 250,
+  "wires": 259,
+  "fixed": 9,
+  "square": true,
+  "honest_strategy": "random",
+  "honest_nullity": 0,
+  "honest_rT": 0,
+  "rows_used": 259,
+  "block_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "locus_seconds": 0.004,
+  "nonconstant_blocks": 27,
+  "conditions": [
+   {
+    "size": 1,
+    "columns": [
+     "main.e2m.out[0]"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.e2m.in[1]"
+    ],
+    "cone_rows": 2,
+    "solver": "unsat",
+    "solver_seconds": 0.016
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.e2m.out[1]"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.e2m.in[0]"
+    ],
+    "cone_rows": 4,
+    "solver": "sat",
+    "solver_seconds": 0.007,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 4,
+    "pair_inputs": {
+     "e[0]": "17467087329069313171389070338416041539662375563139358538383435649071685804486",
+     "e[1]": "1607158223505903791404506648734314601105939464040644673364996422340081123869",
+     "e[2]": "18527658111506976611049795842612496991696986330681056152456419040277474087414",
+     "e[3]": "17672815469657817141202602663984232642684736317702983955878632439330035051157",
+     "e[4]": "11223277287682307551584080062446614219184700325025563489824695239392601188342",
+     "e[5]": "1552820580310684942583939395747646904064943071480791874802363752976561560904",
+     "base[0]": "0",
+     "base[1]": "21888242871839275222246405745257275088548364400416034343698204186575808495616"
+    },
+    "nullity": 1,
+    "moving_outputs": 4,
+    "rT": 1,
+    "line_certified": false,
+    "line_search_complete": true,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": false
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[0].dbl2.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.windows[0].dbl2.in[1]"
+    ],
+    "cone_rows": 10,
+    "solver": "unsat",
+    "solver_seconds": 0.018
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[0].adr3.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[0].adr3.in1[0]",
+     "main.windows[0].adr3.in2[0]"
+    ],
+    "cone_rows": 17,
+    "solver": "unsat",
+    "solver_seconds": 0.017
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[0].adr4.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[0].adr4.in1[0]",
+     "main.windows[0].adr4.in2[0]"
+    ],
+    "cone_rows": 24,
+    "solver": "unsat",
+    "solver_seconds": 0.019
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[0].adr5.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[0].adr5.in1[0]",
+     "main.windows[0].adr5.in2[0]"
+    ],
+    "cone_rows": 31,
+    "solver": "unsat",
+    "solver_seconds": 0.021
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[0].adr6.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[0].adr6.in1[0]",
+     "main.windows[0].adr6.in2[0]"
+    ],
+    "cone_rows": 38,
+    "solver": "unsat",
+    "solver_seconds": 0.021
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[0].adr7.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[0].adr7.in1[0]",
+     "main.windows[0].adr7.in2[0]"
+    ],
+    "cone_rows": 45,
+    "solver": "unsat",
+    "solver_seconds": 0.021
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[0].adr8.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[0].adr8.in1[0]",
+     "main.windows[0].adr8.in2[0]"
+    ],
+    "cone_rows": 52,
+    "solver": "unsat",
+    "solver_seconds": 0.022
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[1].dbl2.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.windows[1].dbl2.in[1]"
+    ],
+    "cone_rows": 62,
+    "solver": "unsat",
+    "solver_seconds": 14.645
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[1].adr3.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[1].adr3.in1[0]",
+     "main.windows[1].adr3.in2[0]"
+    ],
+    "cone_rows": 69,
+    "solver": "timeout",
+    "solver_seconds": 21.092
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[1].adr4.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[1].adr4.in1[0]",
+     "main.windows[1].adr4.in2[0]"
+    ],
+    "cone_rows": 76,
+    "solver": "timeout",
+    "solver_seconds": 21.087
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[1].adr5.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[1].adr5.in1[0]",
+     "main.windows[1].adr5.in2[0]"
+    ],
+    "cone_rows": 83,
+    "solver": "timeout",
+    "solver_seconds": 21.101
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[1].adr6.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[1].adr6.in1[0]",
+     "main.windows[1].adr6.in2[0]"
+    ],
+    "cone_rows": 90,
+    "solver": "timeout",
+    "solver_seconds": 21.09
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[1].adr7.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[1].adr7.in1[0]",
+     "main.windows[1].adr7.in2[0]"
+    ],
+    "cone_rows": 97,
+    "solver": "timeout",
+    "solver_seconds": 21.087
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.windows[1].adr8.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.windows[1].adr8.in1[0]",
+     "main.windows[1].adr8.in2[0]"
+    ],
+    "cone_rows": 104,
+    "solver": "timeout",
+    "solver_seconds": 21.087
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.dblLast.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.dblLast.in[1]"
+    ],
+    "cone_rows": 112,
+    "solver": "timeout",
+    "solver_seconds": 21.103
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.cadders[0].lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.cadders[0].in1[0]",
+     "main.cadders[0].in2[0]"
+    ],
+    "cone_rows": 61,
+    "solver": "unsat",
+    "solver_seconds": 0.029
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.cadders[1].lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.cadders[1].in1[0]",
+     "main.cadders[1].in2[0]"
+    ],
+    "cone_rows": 126,
+    "solver": "timeout",
+    "solver_seconds": 21.098
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.cm2e.out[1]"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.cm2e.in[0]"
+    ],
+    "cone_rows": 129,
+    "solver": "unsat",
+    "solver_seconds": 0.036
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adders[0].lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adders[0].in1[0]",
+     "main.adders[0].in2[0]"
+    ],
+    "cone_rows": 162,
+    "solver": "timeout",
+    "solver_seconds": 21.094
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adders[1].lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adders[1].in1[0]",
+     "main.adders[1].in2[0]"
+    ],
+    "cone_rows": 212,
+    "solver": "timeout",
+    "solver_seconds": 21.088
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.m2e.out[0]"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.m2e.in[1]"
+    ],
+    "cone_rows": 217,
+    "solver": "timeout",
+    "solver_seconds": 21.097
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.m2e.out[1]"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.m2e.in[0]"
+    ],
+    "cone_rows": 215,
+    "solver": "unsat",
+    "solver_seconds": 0.079
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.cm2e.out[0]"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.cm2e.in[1]"
+    ],
+    "cone_rows": 131,
+    "solver": "timeout",
+    "solver_seconds": 21.09
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.cAdd.xout"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.cAdd.tau"
+    ],
+    "cone_rows": 244,
+    "solver": "timeout",
+    "solver_seconds": 21.089
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.cAdd.yout"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.cAdd.tau"
+    ],
+    "cone_rows": 245,
+    "solver": "timeout",
+    "solver_seconds": 21.09
+   }
+  ],
+  "status": "analysed",
+  "set": "circomlib-cff5ab6",
+  "seconds": 310.354
+ },
+ {
+  "circuit": "Window4@pedersen",
+  "rows": 90,
+  "wires": 97,
+  "fixed": 7,
+  "square": true,
+  "honest_strategy": "random",
+  "honest_nullity": 0,
+  "honest_rT": 0,
+  "rows_used": 97,
+  "block_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "locus_seconds": 0.001,
+  "nonconstant_blocks": 7,
+  "conditions": [
+   {
+    "size": 1,
+    "columns": [
+     "main.dbl2.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.dbl2.in[1]"
+    ],
+    "cone_rows": 4,
+    "solver": "sat",
+    "solver_seconds": 0.027,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 4,
+    "pair_inputs": {
+     "in[0]": "18724541385965140634953719263910737890648366844764382630941015474013417473719",
+     "in[1]": "16255249890617171607349180961582858176675098426606545059509545758169646133080",
+     "in[2]": "2953050016134714754209958491637446134775490713025791270507910450253384149621",
+     "in[3]": "17696140369942536367851885757468944172199654780194940082971179674373474833066",
+     "base[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "base[1]": "0"
+    },
+    "nullity": 4,
+    "moving_outputs": 4,
+    "rT": 3,
+    "line_certified": false,
+    "line_search_complete": false,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adr3.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adr3.in1[0]",
+     "main.adr3.in2[0]"
+    ],
+    "cone_rows": 11,
+    "solver": "sat",
+    "solver_seconds": 0.035,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 2,
+    "pair_inputs": {
+     "in[0]": "18724541385965140634953719263910737890648366844764382630941015474013417473719",
+     "in[1]": "16255249890617171607349180961582858176675098426606545059509545758169646133080",
+     "in[2]": "2953050016134714754209958491637446134775490713025791270507910450253384149621",
+     "in[3]": "17696140369942536367851885757468944172199654780194940082971179674373474833066",
+     "base[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "base[1]": "0"
+    },
+    "nullity": 3,
+    "moving_outputs": 2,
+    "rT": 2,
+    "line_certified": false,
+    "line_search_complete": false,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adr4.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adr4.in1[0]",
+     "main.adr4.in2[0]"
+    ],
+    "cone_rows": 18,
+    "solver": "sat",
+    "solver_seconds": 0.034,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 4,
+    "pair_inputs": {
+     "in[0]": "18724541385965140634953719263910737890648366844764382630941015474013417473719",
+     "in[1]": "16255249890617171607349180961582858176675098426606545059509545758169646133080",
+     "in[2]": "2953050016134714754209958491637446134775490713025791270507910450253384149621",
+     "in[3]": "17696140369942536367851885757468944172199654780194940082971179674373474833066",
+     "base[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "base[1]": "0"
+    },
+    "nullity": 4,
+    "moving_outputs": 4,
+    "rT": 3,
+    "line_certified": false,
+    "line_search_complete": false,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adr5.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adr5.in1[0]",
+     "main.adr5.in2[0]"
+    ],
+    "cone_rows": 25,
+    "solver": "sat",
+    "solver_seconds": 0.047,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 2,
+    "pair_inputs": {
+     "in[0]": "18724541385965140634953719263910737890648366844764382630941015474013417473719",
+     "in[1]": "16255249890617171607349180961582858176675098426606545059509545758169646133080",
+     "in[2]": "2953050016134714754209958491637446134775490713025791270507910450253384149621",
+     "in[3]": "17696140369942536367851885757468944172199654780194940082971179674373474833066",
+     "base[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "base[1]": "0"
+    },
+    "nullity": 3,
+    "moving_outputs": 2,
+    "rT": 2,
+    "line_certified": false,
+    "line_search_complete": false,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adr6.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adr6.in1[0]",
+     "main.adr6.in2[0]"
+    ],
+    "cone_rows": 32,
+    "solver": "sat",
+    "solver_seconds": 0.043,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 4,
+    "pair_inputs": {
+     "in[0]": "18724541385965140634953719263910737890648366844764382630941015474013417473719",
+     "in[1]": "16255249890617171607349180961582858176675098426606545059509545758169646133080",
+     "in[2]": "2953050016134714754209958491637446134775490713025791270507910450253384149621",
+     "in[3]": "17696140369942536367851885757468944172199654780194940082971179674373474833066",
+     "base[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "base[1]": "0"
+    },
+    "nullity": 4,
+    "moving_outputs": 4,
+    "rT": 3,
+    "line_certified": false,
+    "line_search_complete": false,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adr7.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adr7.in1[0]",
+     "main.adr7.in2[0]"
+    ],
+    "cone_rows": 39,
+    "solver": "sat",
+    "solver_seconds": 0.057,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 2,
+    "pair_inputs": {
+     "in[0]": "18724541385965140634953719263910737890648366844764382630941015474013417473719",
+     "in[1]": "16255249890617171607349180961582858176675098426606545059509545758169646133080",
+     "in[2]": "2953050016134714754209958491637446134775490713025791270507910450253384149621",
+     "in[3]": "17696140369942536367851885757468944172199654780194940082971179674373474833066",
+     "base[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "base[1]": "0"
+    },
+    "nullity": 3,
+    "moving_outputs": 2,
+    "rT": 2,
+    "line_certified": false,
+    "line_search_complete": false,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adr8.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adr8.in1[0]",
+     "main.adr8.in2[0]"
+    ],
+    "cone_rows": 46,
+    "solver": "sat",
+    "solver_seconds": 0.06,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 4,
+    "pair_inputs": {
+     "in[0]": "18724541385965140634953719263910737890648366844764382630941015474013417473719",
+     "in[1]": "16255249890617171607349180961582858176675098426606545059509545758169646133080",
+     "in[2]": "2953050016134714754209958491637446134775490713025791270507910450253384149621",
+     "in[3]": "17696140369942536367851885757468944172199654780194940082971179674373474833066",
+     "base[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "base[1]": "0"
+    },
+    "nullity": 4,
+    "moving_outputs": 4,
+    "rT": 3,
+    "line_certified": false,
+    "line_search_complete": false,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   }
+  ],
+  "status": "analysed",
+  "set": "circomlib-cff5ab6",
+  "seconds": 0.53
+ },
+ {
+  "circuit": "WindowMulFix@escalarmulfix",
+  "rows": 90,
+  "wires": 96,
+  "fixed": 6,
+  "square": true,
+  "honest_strategy": "random",
+  "honest_nullity": 0,
+  "honest_rT": 0,
+  "rows_used": 96,
+  "block_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "locus_seconds": 0.001,
+  "nonconstant_blocks": 7,
+  "conditions": [
+   {
+    "size": 1,
+    "columns": [
+     "main.dbl2.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 1,
+    "det_variables": [
+     "main.dbl2.in[1]"
+    ],
+    "cone_rows": 4,
+    "solver": "sat",
+    "solver_seconds": 0.025,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 4,
+    "pair_inputs": {
+     "in[0]": "12124075149390800999456493557688781404655321503314253735814240686983383392608",
+     "in[1]": "6696018719299150412427015493794361552834032413437999395368511333747963813095",
+     "in[2]": "13569049398205756174064719933857485028436183461256277606072962994791022065432",
+     "base[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "base[1]": "0"
+    },
+    "nullity": 4,
+    "moving_outputs": 4,
+    "rT": 3,
+    "line_certified": false,
+    "line_search_complete": false,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adr3.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adr3.in1[0]",
+     "main.adr3.in2[0]"
+    ],
+    "cone_rows": 11,
+    "solver": "sat",
+    "solver_seconds": 0.035,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 2,
+    "pair_inputs": {
+     "in[0]": "12124075149390800999456493557688781404655321503314253735814240686983383392608",
+     "in[1]": "6696018719299150412427015493794361552834032413437999395368511333747963813095",
+     "in[2]": "13569049398205756174064719933857485028436183461256277606072962994791022065432",
+     "base[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "base[1]": "0"
+    },
+    "nullity": 3,
+    "moving_outputs": 2,
+    "rT": 2,
+    "line_certified": false,
+    "line_search_complete": false,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adr4.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adr4.in1[0]",
+     "main.adr4.in2[0]"
+    ],
+    "cone_rows": 18,
+    "solver": "sat",
+    "solver_seconds": 0.034,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 4,
+    "pair_inputs": {
+     "in[0]": "12124075149390800999456493557688781404655321503314253735814240686983383392608",
+     "in[1]": "6696018719299150412427015493794361552834032413437999395368511333747963813095",
+     "in[2]": "13569049398205756174064719933857485028436183461256277606072962994791022065432",
+     "base[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "base[1]": "0"
+    },
+    "nullity": 4,
+    "moving_outputs": 4,
+    "rT": 3,
+    "line_certified": false,
+    "line_search_complete": false,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adr5.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adr5.in1[0]",
+     "main.adr5.in2[0]"
+    ],
+    "cone_rows": 25,
+    "solver": "sat",
+    "solver_seconds": 0.046,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 2,
+    "pair_inputs": {
+     "in[0]": "12124075149390800999456493557688781404655321503314253735814240686983383392608",
+     "in[1]": "6696018719299150412427015493794361552834032413437999395368511333747963813095",
+     "in[2]": "13569049398205756174064719933857485028436183461256277606072962994791022065432",
+     "base[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "base[1]": "0"
+    },
+    "nullity": 3,
+    "moving_outputs": 2,
+    "rT": 2,
+    "line_certified": false,
+    "line_search_complete": false,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adr6.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adr6.in1[0]",
+     "main.adr6.in2[0]"
+    ],
+    "cone_rows": 32,
+    "solver": "sat",
+    "solver_seconds": 0.043,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 4,
+    "pair_inputs": {
+     "in[0]": "12124075149390800999456493557688781404655321503314253735814240686983383392608",
+     "in[1]": "6696018719299150412427015493794361552834032413437999395368511333747963813095",
+     "in[2]": "13569049398205756174064719933857485028436183461256277606072962994791022065432",
+     "base[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "base[1]": "0"
+    },
+    "nullity": 4,
+    "moving_outputs": 4,
+    "rT": 3,
+    "line_certified": false,
+    "line_search_complete": false,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adr7.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adr7.in1[0]",
+     "main.adr7.in2[0]"
+    ],
+    "cone_rows": 39,
+    "solver": "sat",
+    "solver_seconds": 0.056,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 2,
+    "pair_inputs": {
+     "in[0]": "12124075149390800999456493557688781404655321503314253735814240686983383392608",
+     "in[1]": "6696018719299150412427015493794361552834032413437999395368511333747963813095",
+     "in[2]": "13569049398205756174064719933857485028436183461256277606072962994791022065432",
+     "base[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "base[1]": "0"
+    },
+    "nullity": 3,
+    "moving_outputs": 2,
+    "rT": 2,
+    "line_certified": false,
+    "line_search_complete": false,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   },
+   {
+    "size": 1,
+    "columns": [
+     "main.adr8.lamda"
+    ],
+    "det_degree": 1,
+    "det_terms": 2,
+    "det_variables": [
+     "main.adr8.in1[0]",
+     "main.adr8.in2[0]"
+    ],
+    "cone_rows": 46,
+    "solver": "sat",
+    "solver_seconds": 0.06,
+    "completion": "complete",
+    "pair_check": "verified",
+    "outputs_differing": 4,
+    "pair_inputs": {
+     "in[0]": "12124075149390800999456493557688781404655321503314253735814240686983383392608",
+     "in[1]": "6696018719299150412427015493794361552834032413437999395368511333747963813095",
+     "in[2]": "13569049398205756174064719933857485028436183461256277606072962994791022065432",
+     "base[0]": "19227208690775748531865437331126676461733156385287048589618245965417551240156",
+     "base[1]": "0"
+    },
+    "nullity": 4,
+    "moving_outputs": 4,
+    "rT": 3,
+    "line_certified": false,
+    "line_search_complete": false,
+    "theorem_e": null,
+    "certified": false,
+    "honest_generator_accepts_inputs": true
+   }
+  ],
+  "status": "analysed",
+  "set": "circomlib-cff5ab6",
+  "seconds": 0.534
+ }
+]

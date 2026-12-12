@@ -1,0 +1,4998 @@
+[
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "AND@gates",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.29170123700168915,
+   "diagnose": 0.00033328606514260173,
+   "total": 0.3032328069966752
+  },
+  "constraints": 1,
+  "wires": 4,
+  "outputs": 1,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "AliasCheck@aliascheck",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.0,
+   "diagnose": 0.0,
+   "total": 0.04074782901443541
+  },
+  "constraints": 521,
+  "wires": 774,
+  "outputs": 0,
+  "inputs": 254,
+  "status": "no-outputs"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Ark@poseidon",
+  "label": "compile-error",
+  "seconds": {
+   "generate": 0.0,
+   "diagnose": 0.0,
+   "total": 0.0630317909817677
+  },
+  "status": "compile-failed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "BabyAdd@babyjub",
+  "label": "unknown",
+  "seconds": {
+   "generate": 1.828611729113618,
+   "diagnose": 0.00452246714849025,
+   "total": 1.872871725994628
+  },
+  "constraints": 6,
+  "wires": 11,
+  "outputs": 2,
+  "inputs": 4,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 81,
+   "generated": 81,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "BabyCheck@babyjub",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.0,
+   "diagnose": 0.0,
+   "total": 0.02199387998552993
+  },
+  "constraints": 3,
+  "wires": 5,
+  "outputs": 0,
+  "inputs": 2,
+  "status": "no-outputs"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "BabyDbl@babyjub",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.2900354640732985,
+   "diagnose": 0.0009168970282189548,
+   "total": 0.313811826024903
+  },
+  "constraints": 12,
+  "wires": 15,
+  "outputs": 2,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "BabyPbk@babyjub",
+  "label": "solver-timeout",
+  "seconds": {
+   "generate": 0.29301039304118603,
+   "diagnose": 0.7459033340273891,
+   "total": 1.2748352449852973
+  },
+  "constraints": 10114,
+  "wires": 10115,
+  "outputs": 2,
+  "inputs": 1,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 3,
+   "generated": 2,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 5,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "BinSub@binsub",
+  "label": "safe",
+  "seconds": {
+   "generate": 1.7809750069573056,
+   "diagnose": 0.0027233400323893875,
+   "total": 1.8090652829851024
+  },
+  "constraints": 4,
+  "wires": 8,
+  "outputs": 2,
+  "inputs": 4,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 81,
+   "generated": 70,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 4,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "BinSum@binsum",
+  "label": "safe",
+  "seconds": {
+   "generate": 1.780103597935522,
+   "diagnose": 0.0025129541172645986,
+   "total": 1.8074510720034596
+  },
+  "constraints": 4,
+  "wires": 8,
+  "outputs": 3,
+  "inputs": 4,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 81,
+   "generated": 47,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 3,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "BitElementMulAny@escalarmulany",
+  "label": "solver-timeout",
+  "seconds": {
+   "generate": 5.090556667855708,
+   "diagnose": 0.02624425440444611,
+   "total": 5.185035223985324
+  },
+  "constraints": 24,
+  "wires": 30,
+  "outputs": 4,
+  "inputs": 5,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "zero",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 243,
+   "generated": 162,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 4,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Bits2Num@bitify",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.2839469889586326,
+   "diagnose": 0.000345332024153322,
+   "total": 0.3030282910040114
+  },
+  "constraints": 1,
+  "wires": 4,
+  "outputs": 1,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Bits2Num_strict@bitify",
+  "label": "safe",
+  "seconds": {
+   "generate": 4.5868115311604924,
+   "diagnose": 0.2408951600373257,
+   "total": 5.07728135297657
+  },
+  "constraints": 1031,
+  "wires": 1284,
+  "outputs": 1,
+  "inputs": 254,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 200,
+   "generated": 83,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 1,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Bits2Point@pointbits",
+  "label": "underconstrained-verified",
+  "seconds": {
+   "generate": 4.131591206853045,
+   "diagnose": 0.11607744795037434,
+   "total": 4.375741220021155
+  },
+  "constraints": 0,
+  "wires": 259,
+  "outputs": 2,
+  "inputs": 256,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 2,
+    "moving_outputs": 2,
+    "rT": 2,
+    "line_certified": true,
+    "line_search_complete": true,
+    "thmE": null
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 2,
+    "moving_outputs": 2,
+    "rT": 2,
+    "line_certified": true,
+    "line_search_complete": true,
+    "thmE": null
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 2,
+    "moving_outputs": 2,
+    "rT": 2,
+    "line_certified": true,
+    "line_search_complete": true,
+    "thmE": null
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 2,
+    "moving_outputs": 2,
+    "rT": 2,
+    "line_certified": true,
+    "line_search_complete": true,
+    "thmE": null
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 2,
+    "moving_outputs": 2,
+    "rT": 2,
+    "line_certified": true,
+    "line_search_complete": true,
+    "thmE": null
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 2,
+    "moving_outputs": 2,
+    "rT": 2,
+    "line_certified": true,
+    "line_search_complete": true,
+    "thmE": null
+   }
+  ],
+  "special_sweep": {
+   "tried": 200,
+   "generated": 200,
+   "flagged": 200,
+   "line_certified": 200,
+   "thmE_certified": 0,
+   "first_flag": {
+    "inputs": [
+     "0",
+     "0",
+     "1",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "0",
+     "1",
+     "1",
+     "0",
+     "1",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "1",
+     "1",
+     "0",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "1",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "0",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "1",
+     "0",
+     "1",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "1",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "1",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "1",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "0",
+     "1",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "0",
+     "0",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "1",
+     "1",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "1",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "1",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "1",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "1",
+     "0",
+     "1",
+     "0",
+     "1",
+     "1",
+     "0",
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "0",
+     "1",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616",
+     "0",
+     "0",
+     "0"
+    ],
+    "nullity": 2,
+    "line_certified": true,
+    "thmE": null
+   }
+  },
+  "generated": 6,
+  "flagged_honest": true,
+  "certified_honest": true,
+  "flagged": true,
+  "certified": true,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Bits2Point_Strict@pointbits",
+  "label": "solver-timeout",
+  "seconds": {
+   "generate": 4.784791373851476,
+   "diagnose": 0.17660700596752577,
+   "total": 5.184996480005793
+  },
+  "constraints": 2589,
+  "wires": 2838,
+  "outputs": 2,
+  "inputs": 256,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 200,
+   "generated": 6,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 1,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "CompConstant@compconstant",
+  "label": "safe",
+  "seconds": {
+   "generate": 4.595280088862637,
+   "diagnose": 0.10937237087637186,
+   "total": 4.868454320996534
+  },
+  "constraints": 266,
+  "wires": 520,
+  "outputs": 1,
+  "inputs": 254,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 200,
+   "generated": 98,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 3,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Decoder@multiplexer",
+  "label": "cex-does-not-verify",
+  "seconds": {
+   "generate": 0.1800223749887664,
+   "diagnose": 0.0003225610125809908,
+   "total": 0.1942954109981656
+  },
+  "constraints": 4,
+  "wires": 5,
+  "outputs": 3,
+  "inputs": 1,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 3,
+   "generated": 3,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "EdDSAMiMCSpongeVerifier@eddsamimcsponge",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.0,
+   "diagnose": 0.0,
+   "total": 0.3336431930074468
+  },
+  "constraints": 24316,
+  "wires": 24315,
+  "outputs": 0,
+  "inputs": 7,
+  "status": "no-outputs"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "EdDSAMiMCVerifier@eddsamimc",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.0,
+   "diagnose": 0.0,
+   "total": 0.2980255229922477
+  },
+  "constraints": 21737,
+  "wires": 21736,
+  "outputs": 0,
+  "inputs": 7,
+  "status": "no-outputs"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "EdDSAPoseidonVerifier@eddsaposeidon",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.0,
+   "diagnose": 0.0,
+   "total": 0.8864359389990568
+  },
+  "constraints": 21239,
+  "wires": 21238,
+  "outputs": 0,
+  "inputs": 7,
+  "status": "no-outputs"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "EdDSAVerifier@eddsa",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.0,
+   "diagnose": 0.0,
+   "total": 0.5368600489746314
+  },
+  "constraints": 42920,
+  "wires": 43661,
+  "outputs": 0,
+  "inputs": 770,
+  "status": "no-outputs"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Edwards2Montgomery@montgomery",
+  "label": "underconstrained-verified",
+  "seconds": {
+   "generate": 0.31148023798596114,
+   "diagnose": 0.00031971000134944916,
+   "total": 0.32404954702360556
+  },
+  "constraints": 2,
+  "wires": 5,
+  "outputs": 2,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "zero",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "one",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 5,
+   "flagged": 1,
+   "line_certified": 1,
+   "thmE_certified": 0,
+   "first_flag": {
+    "inputs": [
+     "0",
+     "21888242871839275222246405745257275088548364400416034343698204186575808495616"
+    ],
+    "nullity": 1,
+    "line_certified": true,
+    "thmE": null
+   }
+  },
+  "generated": 3,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": true,
+  "certified": true,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "EscalarMul@escalarmul",
+  "label": "compile-error",
+  "seconds": {
+   "generate": 0.0,
+   "diagnose": 0.0,
+   "total": 0.021685582003556192
+  },
+  "status": "compile-failed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "EscalarMulAny@escalarmulany",
+  "label": "solver-timeout",
+  "seconds": {
+   "generate": 1.833774417085806,
+   "diagnose": 0.02063806279329583,
+   "total": 1.8986174890014809
+  },
+  "constraints": 67,
+  "wires": 72,
+  "outputs": 2,
+  "inputs": 4,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 81,
+   "generated": 45,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 4,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "EscalarMulFix@escalarmulfix",
+  "label": "compile-error",
+  "seconds": {
+   "generate": 0.0,
+   "diagnose": 0.0,
+   "total": 0.016590913000982255
+  },
+  "status": "compile-failed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "EscalarMulWindow@escalarmul",
+  "label": "compile-error",
+  "seconds": {
+   "generate": 0.0,
+   "diagnose": 0.0,
+   "total": 0.022049997001886368
+  },
+  "status": "compile-failed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "EscalarProduct@multiplexer",
+  "label": "safe",
+  "seconds": {
+   "generate": 1.6099481029959861,
+   "diagnose": 0.0026998531830031425,
+   "total": 1.6343910290161148
+  },
+  "constraints": 3,
+  "wires": 8,
+  "outputs": 1,
+  "inputs": 4,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 81,
+   "generated": 81,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "ForceEqualIfEnabled@comparators",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.0,
+   "diagnose": 0.0,
+   "total": 0.016022530006011948
+  },
+  "constraints": 4,
+  "wires": 7,
+  "outputs": 0,
+  "inputs": 3,
+  "status": "no-outputs"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "GreaterEqThan@comparators",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.2940365069953259,
+   "diagnose": 0.0006164779188111424,
+   "total": 0.31373048402019776
+  },
+  "constraints": 9,
+  "wires": 11,
+  "outputs": 1,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 4,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "GreaterThan@comparators",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.280873192998115,
+   "diagnose": 0.0006254999607335776,
+   "total": 0.3008253800217062
+  },
+  "constraints": 9,
+  "wires": 11,
+  "outputs": 1,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 4,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "IsEqual@comparators",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.27796683192718774,
+   "diagnose": 0.0005273570131976157,
+   "total": 0.29468737801653333
+  },
+  "constraints": 4,
+  "wires": 7,
+  "outputs": 1,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "IsZero@comparators",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.1627940399630461,
+   "diagnose": 0.0002449390303809196,
+   "total": 0.1789718430081848
+  },
+  "constraints": 2,
+  "wires": 4,
+  "outputs": 1,
+  "inputs": 1,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 3,
+   "generated": 3,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "LessEqThan@comparators",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.2915945080167148,
+   "diagnose": 0.0006464360340032727,
+   "total": 0.30855885799974203
+  },
+  "constraints": 9,
+  "wires": 11,
+  "outputs": 1,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 5,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "LessThan@comparators",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.2869984910066705,
+   "diagnose": 0.0004917960322927684,
+   "total": 0.30791645299177617
+  },
+  "constraints": 6,
+  "wires": 8,
+  "outputs": 1,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 4,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "MiMC7@mimc",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.2889063979673665,
+   "diagnose": 0.0007987120479810983,
+   "total": 0.3035527679894585
+  },
+  "constraints": 8,
+  "wires": 11,
+  "outputs": 1,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "MiMCFeistel@mimcsponge",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.6224576529348269,
+   "diagnose": 0.0017182969022542238,
+   "total": 0.642579063976882
+  },
+  "constraints": 8,
+  "wires": 12,
+  "outputs": 2,
+  "inputs": 3,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 27,
+   "generated": 27,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "MiMCSponge@mimcsponge",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.6688518420851324,
+   "diagnose": 0.004865118942689151,
+   "total": 0.7001843620091677
+  },
+  "constraints": 35,
+  "wires": 39,
+  "outputs": 2,
+  "inputs": 3,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 27,
+   "generated": 27,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Mix@poseidon",
+  "label": "compile-error",
+  "seconds": {
+   "generate": 0.0,
+   "diagnose": 0.0,
+   "total": 0.06059751397697255
+  },
+  "status": "compile-failed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Montgomery2Edwards@montgomery",
+  "label": "underconstrained-verified",
+  "seconds": {
+   "generate": 0.30758991101174615,
+   "diagnose": 0.00040719291428104043,
+   "total": 0.3190969050046988
+  },
+  "constraints": 2,
+  "wires": 5,
+  "outputs": 2,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 1,
+    "rT": 1,
+    "line_certified": true,
+    "line_search_complete": true,
+    "thmE": null
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 5,
+   "flagged": 1,
+   "line_certified": 1,
+   "thmE_certified": 0,
+   "first_flag": {
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "nullity": 1,
+    "line_certified": true,
+    "thmE": null
+   }
+  },
+  "generated": 5,
+  "flagged_honest": true,
+  "certified_honest": true,
+  "flagged": true,
+  "certified": true,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "MontgomeryAdd@montgomery",
+  "label": "underconstrained-verified",
+  "seconds": {
+   "generate": 1.7102375599788502,
+   "diagnose": 0.0038242780428845435,
+   "total": 1.7366821659961715
+  },
+  "constraints": 3,
+  "wires": 8,
+  "outputs": 2,
+  "inputs": 4,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 1,
+    "rT": 1,
+    "line_certified": false,
+    "line_search_complete": true,
+    "thmE": {
+     "bound": "p/8",
+     "targets": [
+      2
+     ]
+    }
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 1,
+    "rT": 1,
+    "line_certified": false,
+    "line_search_complete": true,
+    "thmE": {
+     "bound": "p/8",
+     "targets": [
+      2
+     ]
+    }
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 1,
+    "rT": 1,
+    "line_certified": false,
+    "line_search_complete": true,
+    "thmE": {
+     "bound": "p/8",
+     "targets": [
+      2
+     ]
+    }
+   }
+  ],
+  "special_sweep": {
+   "tried": 81,
+   "generated": 63,
+   "flagged": 9,
+   "line_certified": 0,
+   "thmE_certified": 9,
+   "first_flag": {
+    "inputs": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "nullity": 1,
+    "line_certified": false,
+    "thmE": {
+     "bound": "p/8",
+     "targets": [
+      2
+     ]
+    }
+   }
+  },
+  "generated": 6,
+  "flagged_honest": true,
+  "certified_honest": true,
+  "flagged": true,
+  "certified": true,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "MontgomeryDouble@montgomery",
+  "label": "underconstrained-verified",
+  "seconds": {
+   "generate": 0.28435026804800145,
+   "diagnose": 0.00044262598385103047,
+   "total": 0.2987920960003976
+  },
+  "constraints": 4,
+  "wires": 7,
+  "outputs": 2,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "zero",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 6,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 4,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "MultiAND@gates",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.28622491398709826,
+   "diagnose": 0.0004723869787994772,
+   "total": 0.29940377300954424
+  },
+  "constraints": 4,
+  "wires": 7,
+  "outputs": 1,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "MultiMiMC7@mimc",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.6076112640439533,
+   "diagnose": 0.0036359459336381406,
+   "total": 0.629842919006478
+  },
+  "constraints": 24,
+  "wires": 28,
+  "outputs": 1,
+  "inputs": 3,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 27,
+   "generated": 27,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "MultiMux1@mux1",
+  "label": "safe",
+  "seconds": {
+   "generate": 4.70327772301971,
+   "diagnose": 0.007238742837216705,
+   "total": 4.755375966022257
+  },
+  "constraints": 2,
+  "wires": 8,
+  "outputs": 2,
+  "inputs": 5,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 243,
+   "generated": 243,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "MultiMux2@mux2",
+  "label": "safe",
+  "seconds": {
+   "generate": 3.923238870309433,
+   "diagnose": 0.014100866246735677,
+   "total": 3.982801809004741
+  },
+  "constraints": 11,
+  "wires": 22,
+  "outputs": 2,
+  "inputs": 10,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 200,
+   "generated": 200,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "MultiMux3@mux3",
+  "label": "safe",
+  "seconds": {
+   "generate": 4.044103623687988,
+   "diagnose": 0.02537500942707993,
+   "total": 4.129612174001522
+  },
+  "constraints": 19,
+  "wires": 39,
+  "outputs": 2,
+  "inputs": 19,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 200,
+   "generated": 200,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "MultiMux4@mux4",
+  "label": "safe",
+  "seconds": {
+   "generate": 3.96801989316009,
+   "diagnose": 0.04701923916582018,
+   "total": 4.0845680920174345
+  },
+  "constraints": 38,
+  "wires": 75,
+  "outputs": 2,
+  "inputs": 36,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 200,
+   "generated": 200,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Multiplexer@multiplexer",
+  "label": "safe",
+  "seconds": {
+   "generate": 5.008980891201645,
+   "diagnose": 0.015999593160813674,
+   "total": 5.0765833189943805
+  },
+  "constraints": 22,
+  "wires": 26,
+  "outputs": 2,
+  "inputs": 5,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 243,
+   "generated": 162,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 3,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Multiplexor2@escalarmulany",
+  "label": "safe",
+  "seconds": {
+   "generate": 4.7253392792190425,
+   "diagnose": 0.0076691599388141185,
+   "total": 4.79644967999775
+  },
+  "constraints": 2,
+  "wires": 8,
+  "outputs": 2,
+  "inputs": 5,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 243,
+   "generated": 243,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Mux1@mux1",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.6245220608543605,
+   "diagnose": 0.0012378298852127045,
+   "total": 0.643825848994311
+  },
+  "constraints": 5,
+  "wires": 9,
+  "outputs": 1,
+  "inputs": 3,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 27,
+   "generated": 27,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Mux2@mux2",
+  "label": "safe",
+  "seconds": {
+   "generate": 14.251868528022896,
+   "diagnose": 0.047747652541147545,
+   "total": 14.436459168005968
+  },
+  "constraints": 13,
+  "wires": 20,
+  "outputs": 1,
+  "inputs": 6,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 729,
+   "generated": 729,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Mux3@mux3",
+  "label": "safe",
+  "seconds": {
+   "generate": 4.020621805393603,
+   "diagnose": 0.02058368458529003,
+   "total": 4.090779478981858
+  },
+  "constraints": 22,
+  "wires": 34,
+  "outputs": 1,
+  "inputs": 11,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 200,
+   "generated": 200,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Mux4@mux4",
+  "label": "safe",
+  "seconds": {
+   "generate": 3.8801207741198596,
+   "diagnose": 0.035567745071602985,
+   "total": 3.97568588599097
+  },
+  "constraints": 42,
+  "wires": 63,
+  "outputs": 1,
+  "inputs": 20,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 200,
+   "generated": 200,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "NAND@gates",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.27636424906086177,
+   "diagnose": 0.000317416968755424,
+   "total": 0.28773957598605193
+  },
+  "constraints": 1,
+  "wires": 4,
+  "outputs": 1,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "NOR@gates",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.2801347730855923,
+   "diagnose": 0.0003432841331232339,
+   "total": 0.2932368020119611
+  },
+  "constraints": 1,
+  "wires": 4,
+  "outputs": 1,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "NOT@gates",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.16457171097863466,
+   "diagnose": 0.0001870260457508266,
+   "total": 0.17575862997910008
+  },
+  "constraints": 1,
+  "wires": 3,
+  "outputs": 1,
+  "inputs": 1,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 3,
+   "generated": 3,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Num2Bits@bitify",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.1770044949662406,
+   "diagnose": 0.00014968705363571644,
+   "total": 0.19346705201314762
+  },
+  "constraints": 3,
+  "wires": 4,
+  "outputs": 2,
+  "inputs": 1,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 3,
+   "generated": 2,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 3,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Num2BitsNeg@bitify",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.18722551001701504,
+   "diagnose": 0.00020516299991868436,
+   "total": 0.2046620379842352
+  },
+  "constraints": 6,
+  "wires": 7,
+  "outputs": 2,
+  "inputs": 1,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 3,
+   "generated": 2,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 3,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Num2Bits_strict@bitify",
+  "label": "solver-timeout",
+  "seconds": {
+   "generate": 0.18841363504179753,
+   "diagnose": 0.19149312301306054,
+   "total": 0.4543552639952395
+  },
+  "constraints": 1285,
+  "wires": 1284,
+  "outputs": 254,
+  "inputs": 1,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 3,
+   "generated": 3,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "OR@gates",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.27543729401077144,
+   "diagnose": 0.0003135070437565446,
+   "total": 0.28815926201059483
+  },
+  "constraints": 1,
+  "wires": 4,
+  "outputs": 1,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Pedersen@pedersen",
+  "label": "underconstrained-verified",
+  "seconds": {
+   "generate": 0.3025862970389426,
+   "diagnose": 0.01186492497799918,
+   "total": 0.34905481201712973
+  },
+  "constraints": 114,
+  "wires": 117,
+  "outputs": 2,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Pedersen@pedersen_old",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.30610589691787027,
+   "diagnose": 0.0045912329806014895,
+   "total": 0.35016803702455945
+  },
+  "constraints": 100,
+  "wires": 103,
+  "outputs": 2,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Point2Bits@pointbits",
+  "label": "underconstrained-verified",
+  "seconds": {
+   "generate": 0.3308695939485915,
+   "diagnose": 3.301956655952381,
+   "total": 3.658768471010262
+  },
+  "constraints": 0,
+  "wires": 259,
+  "outputs": 256,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 256,
+    "moving_outputs": 256,
+    "rT": 256,
+    "line_certified": true,
+    "line_search_complete": false,
+    "thmE": null
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 256,
+    "moving_outputs": 256,
+    "rT": 256,
+    "line_certified": true,
+    "line_search_complete": false,
+    "thmE": null
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 256,
+    "moving_outputs": 256,
+    "rT": 256,
+    "line_certified": true,
+    "line_search_complete": false,
+    "thmE": null
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 256,
+    "moving_outputs": 256,
+    "rT": 256,
+    "line_certified": true,
+    "line_search_complete": false,
+    "thmE": null
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 256,
+    "moving_outputs": 256,
+    "rT": 256,
+    "line_certified": true,
+    "line_search_complete": false,
+    "thmE": null
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 256,
+    "moving_outputs": 256,
+    "rT": 256,
+    "line_certified": true,
+    "line_search_complete": false,
+    "thmE": null
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 9,
+   "line_certified": 9,
+   "thmE_certified": 0,
+   "first_flag": {
+    "inputs": [
+     "0",
+     "0"
+    ],
+    "nullity": 256,
+    "line_certified": true,
+    "thmE": null
+   }
+  },
+  "generated": 6,
+  "flagged_honest": true,
+  "certified_honest": true,
+  "flagged": true,
+  "certified": true,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Point2Bits_Strict@pointbits",
+  "label": "solver-timeout",
+  "seconds": {
+   "generate": 0.35916185306268744,
+   "diagnose": 0.7896365179040004,
+   "total": 1.2809354880009778
+  },
+  "constraints": 2838,
+  "wires": 2834,
+  "outputs": 256,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Poseidon@poseidon",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.5060800079372711,
+   "diagnose": 0.21832196399918757,
+   "total": 1.1707094449957367
+  },
+  "constraints": 761,
+  "wires": 764,
+  "outputs": 1,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Segment@pedersen",
+  "label": "solver-timeout",
+  "seconds": {
+   "generate": 4.393036353838397,
+   "diagnose": 0.07099804803146981,
+   "total": 4.534111629996914
+  },
+  "constraints": 221,
+  "wires": 232,
+  "outputs": 2,
+  "inputs": 10,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "zero",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "one",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 200,
+   "generated": 43,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 2,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "SegmentMulAny@escalarmulany",
+  "label": "solver-timeout",
+  "seconds": {
+   "generate": 1.848792109056376,
+   "diagnose": 0.00627656900906004,
+   "total": 1.8919212720065843
+  },
+  "constraints": 58,
+  "wires": 63,
+  "outputs": 4,
+  "inputs": 4,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "zero",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "one",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 81,
+   "generated": 18,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 1,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "SegmentMulFix@escalarmulfix",
+  "label": "solver-timeout",
+  "seconds": {
+   "generate": 4.445442505093524,
+   "diagnose": 0.10171398284728639,
+   "total": 4.624653614999261
+  },
+  "constraints": 250,
+  "wires": 259,
+  "outputs": 4,
+  "inputs": 8,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "one",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 200,
+   "generated": 53,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 3,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Sigma@poseidon",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.16739096704986878,
+   "diagnose": 0.0002617219870444387,
+   "total": 0.23287136398721486
+  },
+  "constraints": 3,
+  "wires": 5,
+  "outputs": 1,
+  "inputs": 1,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 3,
+   "generated": 3,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Sign@sign",
+  "label": "safe",
+  "seconds": {
+   "generate": 4.549929648812395,
+   "diagnose": 0.1888578071957454,
+   "total": 4.938084270019317
+  },
+  "constraints": 521,
+  "wires": 775,
+  "outputs": 1,
+  "inputs": 254,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 200,
+   "generated": 109,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 3,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Switcher@switcher",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.6264918130764272,
+   "diagnose": 0.0010266989993397146,
+   "total": 0.6422598840144929
+  },
+  "constraints": 3,
+  "wires": 7,
+  "outputs": 2,
+  "inputs": 3,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 27,
+   "generated": 27,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Window4@pedersen",
+  "label": "solver-timeout",
+  "seconds": {
+   "generate": 15.174487498035887,
+   "diagnose": 0.3227767712669447,
+   "total": 15.703014488011831
+  },
+  "constraints": 90,
+  "wires": 97,
+  "outputs": 4,
+  "inputs": 6,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 729,
+   "generated": 486,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 5,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "WindowMulFix@escalarmulfix",
+  "label": "solver-timeout",
+  "seconds": {
+   "generate": 5.053255834063748,
+   "diagnose": 0.11734270997112617,
+   "total": 5.2615123220020905
+  },
+  "constraints": 90,
+  "wires": 96,
+  "outputs": 4,
+  "inputs": 5,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 243,
+   "generated": 162,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 5,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "XOR@gates",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.30566666295635514,
+   "diagnose": 0.0003278299991507083,
+   "total": 0.3187129739962984
+  },
+  "constraints": 1,
+  "wires": 4,
+  "outputs": 1,
+  "inputs": 2,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 9,
+   "generated": 9,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "motivating",
+  "circuit": "VDBuggy",
+  "label": "cex-does-not-verify",
+  "seconds": {
+   "generate": 0.6447003389475867,
+   "diagnose": 0.0037478010053746402,
+   "total": 0.6740004119928926
+  },
+  "constraints": 24,
+  "wires": 27,
+  "outputs": 1,
+  "inputs": 3,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 27,
+   "generated": 27,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "motivating",
+  "circuit": "VDFixed",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.6484383890638128,
+   "diagnose": 0.005988296965369955,
+   "total": 0.6796600219968241
+  },
+  "constraints": 29,
+  "wires": 33,
+  "outputs": 1,
+  "inputs": 3,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "small",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 2,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 2,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   }
+  ],
+  "special_sweep": {
+   "tried": 27,
+   "generated": 27,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 6,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "motivating",
+  "circuit": "ValidateDecodingBuggy",
+  "label": "underconstrained-verified",
+  "seconds": {
+   "generate": 0.7187988990044687,
+   "diagnose": 0.0003397009277250618,
+   "total": 0.7327301529876422
+  },
+  "constraints": 3,
+  "wires": 5,
+  "outputs": 1,
+  "inputs": 3,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 27,
+   "generated": 7,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 2,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "motivating",
+  "circuit": "ValidateDecodingFixed",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.6555243130133022,
+   "diagnose": 0.00036426607402972877,
+   "total": 0.6740046229970176
+  },
+  "constraints": 6,
+  "wires": 8,
+  "outputs": 1,
+  "inputs": 3,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 1,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 27,
+   "generated": 7,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 2,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ },
+ {
+  "set": "motivating",
+  "circuit": "adder",
+  "label": "safe",
+  "seconds": {
+   "generate": 0.6620425271685235,
+   "diagnose": 0.0005234080308582634,
+   "total": 0.6810141270107124
+  },
+  "constraints": 9,
+  "wires": 9,
+  "outputs": 2,
+  "inputs": 3,
+  "witnesses": [
+   {
+    "strategy": "random",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "small",
+    "status": "generator-rejected"
+   },
+   {
+    "strategy": "bits",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "zero",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "one",
+    "status": "ok",
+    "nullity": 0,
+    "moving_outputs": 0,
+    "rT": 0
+   },
+   {
+    "strategy": "pm1",
+    "status": "generator-rejected"
+   }
+  ],
+  "special_sweep": {
+   "tried": 27,
+   "generated": 8,
+   "flagged": 0,
+   "line_certified": 0,
+   "thmE_certified": 0
+  },
+  "generated": 3,
+  "flagged_honest": false,
+  "certified_honest": false,
+  "flagged": false,
+  "certified": false,
+  "status": "analysed"
+ }
+]

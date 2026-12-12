@@ -1,0 +1,44 @@
+# exporter-advisory-bls12377 (gnark v0.14.0) and exporter-advisory-v015 (gnark v0.15.0), 'go run . prove'
+# 2026-12-11T16:23:52Z go version go1.25.12 linux/amd64 Linux 7.0.0-44-generic x86_64
+## exporter-advisory-bls12377
+item9-honest: pairing value C0.B0.A0=1 (one: true)
+EXPORTED item9-honest: constraints=11248 wires=11255 fixed=7 targets=12
+PROVE item9-honest: proof produced, verify error=<nil>
+item9-div00-one: pairing value C0.B0.A0=99695004780396743672734411670275698767273668781858307643693934256354201072172986421904481956302254655765756767318 (one: false)
+EXPORTED item9-div00-one: constraints=11248 wires=11255 fixed=7 targets=12
+PROVE item9-div00-one: proof produced, verify error=<nil>
+EXPORTED item7-valid-honest: constraints=8802 wires=8821 fixed=13 targets=0
+EXPORTED item7-valid-zero: constraints=8802 wires=8821 fixed=13 targets=0
+NOT SOLVED item7-invalid-honest: solve: constraint #8790 is not satisfied: 1 ⋅ 63922615694331703694836190632914475066686137211650158498...
+EXPORTED item7-invalid-zero: constraints=8802 wires=8821 fixed=13 targets=0
+PROVE item7-invalid-honest: prove REJECTED: constraint #8790 is not satisfied: 1 ⋅ 63922615694331703694836190632914475066686137211650158498...
+PROVE item7-invalid-zero: proof produced, verify error=<nil>
+## exporter-advisory-v015
+EXPORTED item2-valid-honest: constraints=9849 wires=9868 fixed=13 targets=0
+NOT SOLVED item2-invalid-honest: constraint #9843 is not satisfied: 1 ⋅ 79986726486413036942197212261716029694702065566084674378...
+EXPORTED item2-invalid-forged: constraints=9849 wires=9868 fixed=13 targets=0
+PROVE item2-invalid-forged: proof produced, verify error=<nil>
+EXPORTED item3-honest: constraints=1814 wires=2057 fixed=4 targets=2
+EXPORTED item3-forged: constraints=1814 wires=2057 fixed=4 targets=2
+NOT SOLVED item3-forged-claims-honest-R: constraint #1516 is not satisfied: 1 ⋅ 18994846460821751903103632755694238028045547223316772267...
+PROVE item3-honest: proof produced, verify error=<nil>
+PROVE item3-forged: proof produced, verify error=<nil>
+## exporter-advisory-v0162 (gnark v0.16.2, patched controls), 'go run . prove'
+# 2026-12-11T19:26:13Z go version go1.25.12 linux/amd64 Linux 7.0.0-44-generic x86_64
+item9-patched-honest: pairing value C0.B0.A0=1 (one: true)
+EXPORTED item9-patched-honest: constraints=12058 wires=12065 fixed=7 targets=12
+PROVE item9-patched-honest: proof produced, verify error=<nil>
+item9-patched-div00-one: pairing value C0.B0.A0=1 (one: true)
+EXPORTED item9-patched-div00-one: constraints=12058 wires=12065 fixed=7 targets=12
+PROVE item9-patched-div00-one: proof produced, verify error=<nil>
+NOT SOLVED item9-patched-slope-shift (value): constraint #12 is not satisfied: 1 ⋅ 1 != 0
+EXPORTED item7-patched-valid-honest: constraints=10101 wires=10120 fixed=13 targets=0
+NOT SOLVED item7-patched-valid-zero: constraint #45 is not satisfied: 0 ⋅ 1 != 1
+NOT SOLVED item7-patched-invalid-honest: constraint #10089 is not satisfied: 1 ⋅ 63922615694331703694836190632914475066686137211650158498...
+NOT SOLVED item7-patched-invalid-zero: constraint #45 is not satisfied: 0 ⋅ 1 != 1
+PROVE item7-patched-valid-honest: proof produced, verify error=<nil>
+PROVE item7-patched-invalid-zero: prove REJECTED: constraint #45 is not satisfied: 0 ⋅ 1 != 1
+EXPORTED item3-patched-honest: constraints=2218 wires=2223 fixed=4 targets=2
+NOT SOLVED item3-patched-forged: constraint #2217 is not satisfied: 113578639214633374795868686944105783758724295344375498265587...
+PROVE item3-patched-honest: proof produced, verify error=<nil>
+PROVE item3-patched-forged: prove REJECTED: constraint #2217 is not satisfied: 479182308635808388652588218338854422675194394746028288225421...

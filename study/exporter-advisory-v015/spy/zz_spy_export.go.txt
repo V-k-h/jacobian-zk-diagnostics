@@ -1,0 +1,21 @@
+// Copied into a local copy of gnark v0.15.0 by setup.sh (as zz_spy_export.go), for witness construction only (not upstream).
+// It exposes the value that pairingCheckTorus compares, so a forged scaling factor can be computed.
+// The circuit that is solved and exported is the library's unmodified PairingCheck.
+
+package sw_bls12377
+
+import (
+	"github.com/consensys/gnark/frontend"
+	"github.com/consensys/gnark/std/algebra/native/fields_bls12377"
+)
+
+func TorusMillerLoopWithWitness(api frontend.API, P []G1Affine, Q []G2Affine, y fields_bls12377.E6) fields_bls12377.E6 {
+	lines := make([]lineEvaluations, len(Q))
+	for i := range Q {
+		if Q[i].Lines == nil {
+			Q[i].Lines = computeLines(api, Q[i].P)
+		}
+		lines[i] = *Q[i].Lines
+	}
+	return millerLoopLinesTorusWithWitness(api, P, lines, y)
+}

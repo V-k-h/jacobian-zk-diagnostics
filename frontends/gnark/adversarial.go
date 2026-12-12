@@ -86,13 +86,19 @@ var strategies = []strategy{
 		out[1].SetUint64(1)
 		return true
 	}, nil},
-	{"first-zero", func(out []*big.Int) bool { // perturb a single output, not the whole tuple
+	// perturb a single output, not the whole tuple: run the honest hint, then zero output 0.
+	// (An earlier version zeroed out[0] without running the hint, which left every output at the
+	// solver's zero initialisation and so duplicated "zero".)
+	{"first-zero", nil, func(mod *big.Int, in, out []*big.Int, orig csolver.Hint) error {
 		if len(out) == 0 {
-			return false
+			return fmt.Errorf("no outputs")
+		}
+		if err := orig(mod, in, out); err != nil {
+			return err
 		}
 		out[0].SetUint64(0)
-		return true
-	}, nil},
+		return nil
+	}},
 	// The curve-shaped strategies above cannot reach a bit-decomposition hint: zeroing every bit is
 	// simply the decomposition of 0, which a correct circuit accepts. The classic under-constraint
 	// on such a hint is a NON-CANONICAL decomposition -- bits of v+p, congruent to v but a different

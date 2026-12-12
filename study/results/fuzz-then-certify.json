@@ -1,0 +1,275 @@
+[
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "BitElementMulAny@escalarmulany",
+  "label": "solver-timeout",
+  "seed": 1,
+  "check": "verified",
+  "constraints": 24,
+  "outputs_differing": 4,
+  "a": {
+   "nullity": 1,
+   "moving_outputs": 3,
+   "rT": 1,
+   "line_certified": false,
+   "line_search_complete": true,
+   "thmE": null
+  },
+  "b": {
+   "nullity": 1,
+   "moving_outputs": 4,
+   "rT": 1,
+   "line_certified": false,
+   "line_search_complete": true,
+   "thmE": null
+  },
+  "difference_at_a": "not-tangent",
+  "proved_many_values": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Decoder@multiplexer",
+  "label": "cex-does-not-verify",
+  "seed": 1,
+  "check": "verified",
+  "constraints": 4,
+  "outputs_differing": 2,
+  "a": {
+   "nullity": 0,
+   "moving_outputs": 0,
+   "rT": 0
+  },
+  "b": {
+   "nullity": 0,
+   "moving_outputs": 0,
+   "rT": 0
+  },
+  "difference_at_a": "not-tangent",
+  "proved_many_values": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Edwards2Montgomery@montgomery",
+  "label": "underconstrained-verified",
+  "seed": 1,
+  "check": "verified",
+  "constraints": 2,
+  "outputs_differing": 1,
+  "a": {
+   "nullity": 1,
+   "moving_outputs": 1,
+   "rT": 1,
+   "line_certified": true,
+   "line_search_complete": true,
+   "thmE": null
+  },
+  "b": {
+   "nullity": 1,
+   "moving_outputs": 1,
+   "rT": 1,
+   "line_certified": true,
+   "line_search_complete": true,
+   "thmE": null
+  },
+  "difference_at_a": "certified-line",
+  "proved_many_values": true,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Montgomery2Edwards@montgomery",
+  "label": "underconstrained-verified",
+  "seed": 1,
+  "check": "verified",
+  "constraints": 2,
+  "outputs_differing": 1,
+  "a": {
+   "nullity": 1,
+   "moving_outputs": 1,
+   "rT": 1,
+   "line_certified": true,
+   "line_search_complete": true,
+   "thmE": null
+  },
+  "b": {
+   "nullity": 1,
+   "moving_outputs": 1,
+   "rT": 1,
+   "line_certified": true,
+   "line_search_complete": true,
+   "thmE": null
+  },
+  "difference_at_a": "certified-line",
+  "proved_many_values": true,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "MontgomeryAdd@montgomery",
+  "label": "underconstrained-verified",
+  "seed": 1,
+  "check": "verified",
+  "constraints": 3,
+  "outputs_differing": 2,
+  "a": {
+   "nullity": 1,
+   "moving_outputs": 1,
+   "rT": 1,
+   "line_certified": false,
+   "line_search_complete": true,
+   "thmE": {
+    "bound": "p/8",
+    "targets": [
+     2
+    ]
+   }
+  },
+  "b": {
+   "nullity": 1,
+   "moving_outputs": 2,
+   "rT": 1,
+   "line_certified": false,
+   "line_search_complete": true,
+   "thmE": {
+    "bound": "p/8",
+    "targets": [
+     1,
+     2
+    ]
+   }
+  },
+  "difference_at_a": "not-tangent",
+  "proved_many_values": true,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "MontgomeryDouble@montgomery",
+  "label": "underconstrained-verified",
+  "seed": 1,
+  "check": "verified",
+  "constraints": 4,
+  "outputs_differing": 2,
+  "a": {
+   "nullity": 1,
+   "moving_outputs": 1,
+   "rT": 1,
+   "line_certified": false,
+   "line_search_complete": true,
+   "thmE": null
+  },
+  "b": {
+   "nullity": 1,
+   "moving_outputs": 2,
+   "rT": 1,
+   "line_certified": false,
+   "line_search_complete": true,
+   "thmE": null
+  },
+  "difference_at_a": "not-tangent",
+  "proved_many_values": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "Window4@pedersen",
+  "label": "solver-timeout",
+  "seed": 1,
+  "check": "verified",
+  "constraints": 90,
+  "outputs_differing": 4,
+  "a": {
+   "nullity": 4,
+   "moving_outputs": 2,
+   "rT": 2,
+   "line_certified": false,
+   "line_search_complete": false,
+   "thmE": null
+  },
+  "b": {
+   "nullity": 4,
+   "moving_outputs": 4,
+   "rT": 3,
+   "line_certified": false,
+   "line_search_complete": false,
+   "thmE": null
+  },
+  "difference_at_a": "not-tangent",
+  "proved_many_values": false,
+  "status": "analysed"
+ },
+ {
+  "set": "circomlib-cff5ab6",
+  "circuit": "WindowMulFix@escalarmulfix",
+  "label": "solver-timeout",
+  "seed": 1,
+  "check": "verified",
+  "constraints": 90,
+  "outputs_differing": 2,
+  "a": {
+   "nullity": 4,
+   "moving_outputs": 2,
+   "rT": 2,
+   "line_certified": false,
+   "line_search_complete": false,
+   "thmE": null
+  },
+  "b": {
+   "nullity": 4,
+   "moving_outputs": 3,
+   "rT": 3,
+   "line_certified": false,
+   "line_search_complete": false,
+   "thmE": null
+  },
+  "difference_at_a": "not-tangent",
+  "proved_many_values": false,
+  "status": "analysed"
+ },
+ {
+  "set": "motivating",
+  "circuit": "VDBuggy",
+  "label": "cex-does-not-verify",
+  "seed": 2,
+  "check": "verified",
+  "constraints": 24,
+  "outputs_differing": 1,
+  "a": {
+   "nullity": 1,
+   "moving_outputs": 0,
+   "rT": 0
+  },
+  "b": {
+   "nullity": 2,
+   "moving_outputs": 0,
+   "rT": 0
+  },
+  "difference_at_a": "not-tangent",
+  "proved_many_values": false,
+  "status": "analysed"
+ },
+ {
+  "set": "motivating",
+  "circuit": "ValidateDecodingBuggy",
+  "label": "underconstrained-verified",
+  "seed": 1,
+  "check": "verified",
+  "constraints": 3,
+  "outputs_differing": 1,
+  "a": {
+   "nullity": 0,
+   "moving_outputs": 0,
+   "rT": 0
+  },
+  "b": {
+   "nullity": 0,
+   "moving_outputs": 0,
+   "rT": 0
+  },
+  "difference_at_a": "not-tangent",
+  "proved_many_values": false,
+  "status": "analysed"
+ }
+]

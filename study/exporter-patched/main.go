@@ -15,10 +15,11 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"time"
 
-	edid "github.com/consensys/gnark-crypto/ecc/twistededwards"
 	ednative "github.com/consensys/gnark-crypto/ecc/bn254/twistededwards"
+	edid "github.com/consensys/gnark-crypto/ecc/twistededwards"
 	ed "github.com/consensys/gnark/std/algebra/native/twistededwards"
 
 	"github.com/consensys/gnark-crypto/ecc"
@@ -63,6 +64,13 @@ type Row struct {
 	R []Term `json:"r"`
 	O []Term `json:"o"`
 }
+// CommitMeta is the Groth16 commitment metadata of the compiled system: the committed wires (public
+// and private) and the wire that carries the commitment-derived challenge.
+type CommitMeta struct {
+	Committed       []int `json:"committed"`
+	CommitmentIndex int   `json:"commitment_index"`
+}
+
 type Export struct {
 	Name           string   `json:"name"`
 	Source         string   `json:"source"`
@@ -81,7 +89,15 @@ type Export struct {
 	SolveError     string   `json:"solve_error,omitempty"`
 	CompileSeconds float64  `json:"compile_seconds"`
 	SolveSeconds   float64  `json:"solve_seconds"`
+	Commitments    []CommitMeta `json:"commitments,omitempty"`
 }
+
+// exportSource names the gadget in the JSON; freePublicPrefix, when set, makes the public wires
+// with that prefix targets instead of conditioned wires (the ModMul result R).
+var (
+	exportSource     = "gnark v0.16.2 native/twistededwards ScalarMul"
+	freePublicPrefix = ""
+)
 
 func export(name, scope string, circuit, assignment frontend.Circuit, targetNames []string, options ...solver.Option) error {
 	started := time.Now()
@@ -91,10 +107,17 @@ func export(name, scope string, circuit, assignment frontend.Circuit, targetName
 	}
 	compileSeconds := time.Since(started).Seconds()
 	cs := generic.(*csbn.R1CS)
+	var commits []CommitMeta
+	if g16, ok := cs.GetCommitments().(constraint.Groth16Commitments); ok {
+		for _, c := range g16 {
+			committed := append(append([]int{}, c.PublicAndCommitmentCommitted...), c.PrivateCommitted...)
+			commits = append(commits, CommitMeta{Committed: committed, CommitmentIndex: c.CommitmentIndex})
+		}
+	}
 	e := Export{CompileSeconds: compileSeconds, Name: name,
-		Source: "gnark v0.16.2 native/twistededwards ScalarMul", Scope: scope,
+		Source: exportSource, Scope: scope,
 		GoVersion: runtime.Version(), Gnark: "v0.16.2",
-		Prime: fr.Modulus().String(), Public: cs.Public, Secret: cs.Secret}
+		Prime: fr.Modulus().String(), Public: cs.Public, Secret: cs.Secret, Commitments: commits}
 
 	witness, err := frontend.NewWitness(assignment, ecc.BN254.ScalarField())
 	if err != nil {
@@ -117,7 +140,11 @@ func export(name, scope string, circuit, assignment frontend.Circuit, targetName
 			var wireName string
 			if i < len(cs.Public) {
 				wireName = cs.Public[i]
-				e.Fixed = append(e.Fixed, i)
+				if freePublicPrefix != "" && strings.HasPrefix(wireName, freePublicPrefix) {
+					e.Targets = append(e.Targets, i) // a public output, as a target of the query
+				} else {
+					e.Fixed = append(e.Fixed, i)
+				}
 			} else if i < len(cs.Public)+len(cs.Secret) {
 				wireName = cs.Secret[i-len(cs.Public)]
 			} else {
@@ -232,6 +259,18 @@ func main() {
 	}
 	if len(os.Args) > 1 && os.Args[1] == "modmul" {
 		runModMulChecks()
+		return
+	}
+	if len(os.Args) > 1 && os.Args[1] == "modmul-stack" {
+		runModMulStackExports()
+		return
+	}
+	if len(os.Args) > 1 && os.Args[1] == "modmul-limbs" {
+		runModMulLimbExports()
+		return
+	}
+	if len(os.Args) > 1 && os.Args[1] == "modmul-advice" {
+		runModMulAdviceExports()
 		return
 	}
 	hints := ed.GetHints()

@@ -27,16 +27,18 @@ signature, here reproduced entirely from public gnark source.
 
 ## Adversarial-witness ablation (paper Table: locality)
 
-Full sweep = 20 hint-degeneracy variants (per hint: zeroed, one, edwards-identity, first-zero,
-noncanonical-bits, bit-lsb-flip; plus all-hints-zero). 16 are rejected by the constraints
-(infeasible; a sound-gadget signal), 4 are satisfiable:
+Full sweep = 20 witness variants: honest, plus per hint (3 hints) zeroed, one, edwards-identity,
+first-zero, noncanonical-bits, bit-lsb-flip, plus all-hints-zero. 17 are rejected by the
+constraints (infeasible: a sound-gadget signal), 3 are satisfiable:
 
 | Witness family                          | Free target wires |
 |-----------------------------------------|-------------------|
 | honest                                  | 0                 |
 | halfGCD hint zeroed                     | 5: [261,262,264,265,266] |
-| halfGCD hint, first output zeroed       | 5: same ids       |
 | all hints zeroed jointly                | 4: [261,262,265,266] |
+
+(Before 2026-12-11 `first-zero` zeroed output 0 without running the hint, so it reproduced the
+all-zero variant and was listed as a fourth satisfiable row; run correctly, it is infeasible.)
 
 ## Second-witness confirmation (precision 5/5, no false alarms)
 

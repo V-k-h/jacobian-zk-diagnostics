@@ -21,10 +21,11 @@ exactly what the engine's C1 gate needs, and it is the fact this file supplies.
 coefficient, and `gnark_audit`'s C1 gate consumes the result three ways:
 
 * bound `= 1`; the wire is determined (already covered by `detBy_linpin`);
-* bound `> 1`; the wire is **provably multi-valued**, so C1 *fails*. A flattened
-  quartic defeated an earlier version of that gate precisely here: it is first-order
-  determined at a simple root yet has four satisfying values, and the gate reported
-  SAFE. Refuting uniqueness needs a real upper bound, not the absence of a pin;
+* bound `> 1`; the wire may take up to `d` values, so C1 *fails* (declines to certify).
+  The bound does not by itself prove several values: `w^2 = 0` has bound 2 and one value.
+  A flattened quartic defeated an earlier version of that gate precisely here: it is
+  first-order determined at a simple root yet has four satisfying values, and the gate
+  reported SAFE. Certifying uniqueness needs the bound to be 1, not the absence of a pin;
 * bound `= None`, declined, which now also fails rather than being filtered out.
 
 So the engine is already reasoning "at most `d` values". Until now that step was a
@@ -109,8 +110,8 @@ values across satisfying assignments agreeing with `a₀` on `S`.
 
 This is the generalisation of the linear leaf rules to arbitrary degree: at `d = 1` the
 value set is a singleton, recovering determinacy (`card_le_one_iff` below); at `d > 1`
-it is the upper bound that lets a uniqueness claim be *refuted* rather than merely left
-unproven. -/
+it only bounds the number of values, and showing that a wire is not unique needs a second
+satisfying assignment or a lower bound. -/
 theorem card_values_le_degree {S : Set Var} {w : Var} {d : ℕ}
     {c : ℕ → (Var → F) → F} {a₀ : Var → F}
     (hloc : ∀ k, Slocal S (c k))

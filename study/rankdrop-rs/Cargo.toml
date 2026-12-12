@@ -1,0 +1,13 @@
+[package]
+name = "rankdrop"
+version = "0.1.0"
+edition = "2021"
+description = "Dulmage-Mendelsohn block determinants of an R1CS augmented Jacobian at one witness (core of rank_drop_locus.py)"
+
+[dependencies]
+num-bigint = "0.4"
+num-traits = "0.2"
+serde_json = "1"
+
+[profile.release]
+opt-level = 3

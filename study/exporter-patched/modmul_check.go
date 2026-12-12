@@ -6,6 +6,9 @@
 package main
 
 import (
+	"strconv"
+	"os"
+	"hash/fnv"
 	"fmt"
 	"math/big"
 
@@ -14,6 +17,7 @@ import (
 	"github.com/consensys/gnark/backend/groth16"
 	"github.com/consensys/gnark/constraint/solver"
 	"github.com/consensys/gnark/frontend"
+	frontendcs "github.com/consensys/gnark/frontend/cs"
 	"github.com/consensys/gnark/frontend/cs/r1cs"
 	"github.com/consensys/gnark/std/math/emulated"
 	"github.com/consensys/gnark/std/math/emulated/emparams"
@@ -193,4 +197,115 @@ func runModMulChecks() {
 	modmulProve("patched_modmul_canonical_honest", &ModMulCanonicalCircuit{}, honestC)
 	modmulProve("patched_modmul_canonical_shifted", &ModMulCanonicalCircuit{}, shiftedC,
 		solver.OverrideHint(mulHintID, shiftedMulHint(mmM)))
+}
+
+// runModMulAdviceExports exports ModMul and ModMulCanonical at v0.16.2 in the
+// commitment-as-advice relaxation (A, B, M conditioned, the R limbs as targets), at the honest
+// remainder, so the rank of the relaxation can be compared with and without the r < m check.
+func runModMulAdviceExports() {
+	el := func(v *big.Int) emulated.Element[emparams.Mod1e512] {
+		return emulated.ValueOf[emparams.Mod1e512](v)
+	}
+	rHonest := new(big.Int).Mod(new(big.Int).Mul(mmA, mmB), mmM)
+	commitID := solver.GetHintID(frontendcs.Bsb22CommitmentComputePlaceholder)
+	advice := solver.OverrideHint(commitID, adviceCommit("12345678910111213141516171819202122232425"))
+	exportSource = "gnark v0.16.2 std/math/emulated ModMul / ModMulCanonical (variable modulus)"
+	freePublicPrefix = "R"
+	must(export("patched_modmul_advice_honest", "ModMul; A, B, M conditioned; R limbs target; challenge as advice",
+		&ModMulCircuit{}, &ModMulCircuit{A: el(mmA), B: el(mmB), M: el(mmM), R: el(rHonest)}, nil, advice))
+	must(export("patched_modmul_canonical_advice_honest", "ModMulCanonical; A, B, M conditioned; R limbs target; challenge as advice",
+		&ModMulCanonicalCircuit{}, &ModMulCanonicalCircuit{A: el(mmA), B: el(mmB), M: el(mmM), R: el(rHonest)}, nil, advice))
+}
+
+// ModMulLimbCircuit and ModMulCanonicalLimbCircuit bind the public R to the gadget's result limb by
+// limb (api.AssertIsEqual on each limb), instead of f.AssertIsEqual, which only asserts equality
+// modulo the emulated modulus through a hinted quotient and a deferred check. With them the targets
+// are exactly the result limbs the gadget returns.
+type ModMulLimbCircuit struct {
+	A emulated.Element[emparams.Mod1e512] `gnark:",public"`
+	B emulated.Element[emparams.Mod1e512] `gnark:",public"`
+	M emulated.Element[emparams.Mod1e512] `gnark:",public"`
+	R emulated.Element[emparams.Mod1e512] `gnark:",public"`
+}
+
+func (c *ModMulLimbCircuit) Define(api frontend.API) error {
+	f, err := emulated.NewField[emparams.Mod1e512](api)
+	if err != nil {
+		return err
+	}
+	res := f.ModMul(&c.A, &c.B, &c.M)
+	for i := range res.Limbs {
+		api.AssertIsEqual(res.Limbs[i], c.R.Limbs[i])
+	}
+	return nil
+}
+
+type ModMulCanonicalLimbCircuit struct {
+	A emulated.Element[emparams.Mod1e512] `gnark:",public"`
+	B emulated.Element[emparams.Mod1e512] `gnark:",public"`
+	M emulated.Element[emparams.Mod1e512] `gnark:",public"`
+	R emulated.Element[emparams.Mod1e512] `gnark:",public"`
+}
+
+func (c *ModMulCanonicalLimbCircuit) Define(api frontend.API) error {
+	f, err := emulated.NewField[emparams.Mod1e512](api)
+	if err != nil {
+		return err
+	}
+	res := f.ModMulCanonical(&c.A, &c.B, &c.M)
+	for i := range res.Limbs {
+		api.AssertIsEqual(res.Limbs[i], c.R.Limbs[i])
+	}
+	return nil
+}
+
+// runModMulLimbExports is runModMulAdviceExports with the limb-wise wrappers (target audit).
+func runModMulLimbExports() {
+	el := func(v *big.Int) emulated.Element[emparams.Mod1e512] {
+		return emulated.ValueOf[emparams.Mod1e512](v)
+	}
+	rHonest := new(big.Int).Mod(new(big.Int).Mul(mmA, mmB), mmM)
+	commitID := solver.GetHintID(frontendcs.Bsb22CommitmentComputePlaceholder)
+	advice := solver.OverrideHint(commitID, adviceCommit("12345678910111213141516171819202122232425"))
+	exportSource = "gnark v0.16.2 std/math/emulated ModMul / ModMulCanonical (variable modulus), limb-wise wrapper"
+	freePublicPrefix = "R"
+	must(export("patched_modmul_limbs_advice_honest", "ModMul; A, B, M conditioned; R limbs = result limbs, target; challenge as advice",
+		&ModMulLimbCircuit{}, &ModMulLimbCircuit{A: el(mmA), B: el(mmB), M: el(mmM), R: el(rHonest)}, nil, advice))
+	must(export("patched_modmul_canonical_limbs_advice_honest", "ModMulCanonical; A, B, M conditioned; R limbs = result limbs, target; challenge as advice",
+		&ModMulCanonicalLimbCircuit{}, &ModMulCanonicalLimbCircuit{A: el(mmA), B: el(mmB), M: el(mmM), R: el(rHonest)}, nil, advice))
+}
+
+// runModMulStackExports exports the limb-wise ModMul and ModMulCanonical at one statement under four
+// distinct advice challenges, with the commitment metadata, for the multi-challenge stacked Jacobian
+// (stack_challenges.py).
+func runModMulStackExports() {
+	el := func(v *big.Int) emulated.Element[emparams.Mod1e512] {
+		return emulated.ValueOf[emparams.Mod1e512](v)
+	}
+	rHonest := new(big.Int).Mod(new(big.Int).Mul(mmA, mmB), mmM)
+	commitID := solver.GetHintID(frontendcs.Bsb22CommitmentComputePlaceholder)
+	exportSource = "gnark v0.16.2 std/math/emulated ModMul / ModMulCanonical, limb-wise wrapper, several challenges"
+	freePublicPrefix = "R"
+	challenges := []string{"12345678910111213141516171819202122232425", "98765432109876543210987654321098765432101",
+		"31415926535897932384626433832795028841971", "27182818284590452353602874713526624977572"}
+	if os.Getenv("STACK_K") != "" { // more challenges: c_k = 1000003 * (k + 1)^3 + 7
+		k, _ := strconv.Atoi(os.Getenv("STACK_K"))
+		challenges = nil
+		for i := 1; i <= k; i++ {
+			challenges = append(challenges, new(big.Int).Add(new(big.Int).Mul(big.NewInt(1000003), big.NewInt(int64(i*i*i))), big.NewInt(7)).String())
+		}
+	}
+	// the commitment's hiding mask (internal/hints.Randomize) is bound before the challenge: replay
+	// one value in every solve, so the K solves share every pre-commit value
+	hf := fnv.New32a()
+	hf.Write([]byte("github.com/consensys/gnark/internal/hints.Randomize"))
+	maskID := solver.HintID(hf.Sum32())
+	mask := solver.OverrideHint(maskID, adviceCommit("424242424242424242424242424242"))
+	for k, ch := range challenges {
+		advice := solver.OverrideHint(commitID, adviceCommit(ch))
+		must(export(fmt.Sprintf("stack_modmul_c%d", k), "ModMul; R limbs target; challenge "+ch,
+			&ModMulLimbCircuit{}, &ModMulLimbCircuit{A: el(mmA), B: el(mmB), M: el(mmM), R: el(rHonest)}, nil, advice, mask))
+		must(export(fmt.Sprintf("stack_modmulcanonical_c%d", k), "ModMulCanonical; R limbs target; challenge "+ch,
+			&ModMulCanonicalLimbCircuit{}, &ModMulCanonicalLimbCircuit{A: el(mmA), B: el(mmB), M: el(mmM), R: el(rHonest)}, nil, advice, mask))
+	}
 }

@@ -1,0 +1,9 @@
+{"relation": "stack_modmul_c0", "rows": 1043, "wires": 1890, "shared": 928, "committed": 919, "challenge_wires": [928], "distinct_challenges": 20, "shared_wires_differing_across_solves": 0}
+{"K": 1, "columns": 1890, "rows": 1069, "nullity": 822, "moving_targets": 8, "r_T": 8, "seconds": 0.01}
+{"K": 4, "columns": 4776, "rows": 4201, "nullity": 816, "moving_targets": 8, "r_T": 8, "seconds": 8.2}
+{"K": 8, "columns": 8624, "rows": 8377, "nullity": 808, "moving_targets": 8, "r_T": 8, "seconds": 42.99}
+{"K": 12, "columns": 12472, "rows": 12553, "nullity": 800, "moving_targets": 8, "r_T": 8, "seconds": 108.19}
+{"K": 16, "columns": 16320, "rows": 16729, "nullity": 792, "moving_targets": 8, "r_T": 8, "seconds": 214.81}
+{"K": 17, "columns": 17282, "rows": 17773, "nullity": 790, "moving_targets": 8, "r_T": 8, "seconds": 248.78}
+{"K": 18, "columns": 18244, "rows": 18817, "nullity": 788, "moving_targets": 8, "r_T": 8, "seconds": 286.54}
+{"K": 20, "columns": 20168, "rows": 20905, "nullity": 784, "moving_targets": 8, "r_T": 8, "seconds": 370.98}

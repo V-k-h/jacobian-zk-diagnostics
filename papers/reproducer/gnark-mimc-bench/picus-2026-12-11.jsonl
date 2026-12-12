@@ -1,0 +1,19 @@
+{"instance": "chain3", "constraints": 990, "wires": 992, "budget_seconds": 90.0, "seconds": 1.167, "verdict": "safe", "exit_code": 8}
+{"instance": "chain20", "constraints": 6600, "wires": 6602, "budget_seconds": 90.0, "seconds": 1.518, "verdict": "safe", "exit_code": 8}
+{"instance": "chain60", "constraints": 19800, "wires": 19802, "budget_seconds": 90.0, "seconds": 2.521, "verdict": "safe", "exit_code": 8}
+{"instance": "chain120", "constraints": 39600, "wires": 39602, "budget_seconds": 90.0, "seconds": 6.229, "verdict": "safe", "exit_code": 8}
+{"instance": "chain200", "constraints": 66000, "wires": 66002, "budget_seconds": 90.0, "seconds": 19.605, "verdict": "safe", "exit_code": 8}
+{"instance": "chain3-plant", "constraints": 990, "wires": 993, "budget_seconds": 90.0, "seconds": 6.478, "verdict": "underconstrained", "exit_code": 9, "unprinted": 0, "check": "verified", "wires_differing": 331}
+{"instance": "chain20-plant", "constraints": 6600, "wires": 6603, "budget_seconds": 90.0, "seconds": 90.001, "verdict": "timeout"}
+{"instance": "chain60-plant", "constraints": 19800, "wires": 19803, "budget_seconds": 90.0, "seconds": 90.001, "verdict": "timeout"}
+{"instance": "chain120-plant", "constraints": 39600, "wires": 39603, "budget_seconds": 90.0, "seconds": 90.001, "verdict": "timeout"}
+{"instance": "chain200-plant", "constraints": 66000, "wires": 66003, "budget_seconds": 90.0, "seconds": 90.001, "verdict": "timeout"}
+{"instance": "chain200-every20", "constraints": 66000, "wires": 66012, "budget_seconds": 90.0, "seconds": 90.001, "verdict": "timeout"}
+{"instance": "chain200-every2", "constraints": 66000, "wires": 66102, "budget_seconds": 90.0, "seconds": 90.001, "verdict": "timeout"}
+{"instance": "tree6", "constraints": 41580, "wires": 41645, "budget_seconds": 90.0, "seconds": 18.112, "verdict": "safe", "exit_code": 8}
+{"instance": "tree6-plant", "constraints": 41580, "wires": 41646, "budget_seconds": 90.0, "seconds": 90.001, "verdict": "timeout"}
+{"instance": "merkle5", "constraints": 3647, "wires": 3654, "budget_seconds": 90.0, "seconds": 90.001, "verdict": "timeout"}
+{"instance": "merkle5-plant", "constraints": 3647, "wires": 3655, "budget_seconds": 90.0, "seconds": 90.001, "verdict": "timeout"}
+{"instance": "merkle20", "constraints": 13592, "wires": 13614, "budget_seconds": 90.0, "seconds": 90.001, "verdict": "timeout"}
+{"instance": "merkle20-plant", "constraints": 13592, "wires": 13615, "budget_seconds": 90.0, "seconds": 90.001, "verdict": "timeout"}
+{"instance": "eddsa", "constraints": 7675, "wires": 7163, "budget_seconds": 90.0, "seconds": 90.001, "verdict": "timeout"}

@@ -1,0 +1,167 @@
+[
+ {
+  "instance": "chain3",
+  "export_sha256": "91ede985674841b1328358b61caf7f174143f8d00d0e3b9ffceb794142cb1a07",
+  "rows": 990,
+  "nullity": [
+   0,
+   0
+  ],
+  "block_size_histogram_equal": true,
+  "python_nonconstant_including_too_large": 0,
+  "rust_nonconstant_plus_too_large": 0,
+  "python_unique": true,
+  "rust_unique": true,
+  "status": "analysed"
+ },
+ {
+  "instance": "chain20",
+  "export_sha256": "f71cd567ce991f1240d5ea6242ca77314da1e2b7aa3f535f6bc3dcfa204cc798",
+  "rows": 6600,
+  "nullity": [
+   0,
+   0
+  ],
+  "block_size_histogram_equal": true,
+  "python_nonconstant_including_too_large": 0,
+  "rust_nonconstant_plus_too_large": 0,
+  "python_unique": true,
+  "rust_unique": true,
+  "status": "analysed"
+ },
+ {
+  "instance": "chain60",
+  "export_sha256": "e33be93745057c7c31188af8af55bcf604f0552c6d7fd0dc16fb28b3c0b2d768",
+  "rows": 19800,
+  "nullity": [
+   0,
+   0
+  ],
+  "block_size_histogram_equal": true,
+  "python_nonconstant_including_too_large": 0,
+  "rust_nonconstant_plus_too_large": 0,
+  "python_unique": true,
+  "rust_unique": true,
+  "status": "analysed"
+ },
+ {
+  "instance": "chain120",
+  "export_sha256": "17e45051ca1d739b6d0710722282fc364f150fe05845770caf8282e1fef751b3",
+  "rows": 39600,
+  "nullity": [
+   0,
+   0
+  ],
+  "block_size_histogram_equal": true,
+  "python_nonconstant_including_too_large": 0,
+  "rust_nonconstant_plus_too_large": 0,
+  "python_unique": true,
+  "rust_unique": true,
+  "status": "analysed"
+ },
+ {
+  "instance": "chain200",
+  "export_sha256": "dde86205804386fd31b3eb8bd9e6fc5a829cec814137fab1514e92dc9a5fc848",
+  "rows": 66000,
+  "nullity": [
+   0,
+   0
+  ],
+  "block_size_histogram_equal": true,
+  "python_nonconstant_including_too_large": 0,
+  "rust_nonconstant_plus_too_large": 0,
+  "python_unique": true,
+  "rust_unique": true,
+  "status": "analysed"
+ },
+ {
+  "instance": "tree6",
+  "export_sha256": "8c7f5149dcd0e85789008435f6c18622958fe26cee0dd645640ac6156233e5a9",
+  "rows": 41580,
+  "nullity": [
+   0,
+   0
+  ],
+  "block_size_histogram_equal": true,
+  "python_nonconstant_including_too_large": 0,
+  "rust_nonconstant_plus_too_large": 0,
+  "python_unique": true,
+  "rust_unique": true,
+  "status": "analysed"
+ },
+ {
+  "instance": "merkle5",
+  "export_sha256": "60f508548971c6c79e7497083bb1847c0856b6294f05d3cd957e336b8b642d63",
+  "rows": 3647,
+  "nullity": [
+   0,
+   0
+  ],
+  "block_size_histogram_equal": true,
+  "python_nonconstant_including_too_large": 5,
+  "rust_nonconstant_plus_too_large": 5,
+  "python_unique": true,
+  "rust_unique": true,
+  "status": "analysed"
+ },
+ {
+  "instance": "merkle20",
+  "export_sha256": "83e8c2fbd7ce0a7fb07a4b4aa7e49d5a39a9855a6c754efe1b38d83ab209b3dd",
+  "rows": 13592,
+  "nullity": [
+   0,
+   0
+  ],
+  "block_size_histogram_equal": true,
+  "python_nonconstant_including_too_large": 20,
+  "rust_nonconstant_plus_too_large": 20,
+  "python_unique": true,
+  "rust_unique": true,
+  "status": "analysed"
+ },
+ {
+  "instance": "chain3-plant",
+  "export_sha256": "038b236dae95862af18cf037a6cb9ed8ab0f50d33979d133a552d69d5325be72",
+  "rows": 990,
+  "nullity": [
+   1,
+   1
+  ],
+  "block_size_histogram_equal": true,
+  "python_nonconstant_including_too_large": null,
+  "rust_nonconstant_plus_too_large": null,
+  "python_unique": null,
+  "rust_unique": null,
+  "status": "rank-deficient-at-honest-witness"
+ },
+ {
+  "instance": "chain20-plant",
+  "export_sha256": "1c40195e3c5dad5a40283319f0e4bd1533cb0605eff705cc44ccca52065ab44f",
+  "rows": 6600,
+  "nullity": [
+   1,
+   1
+  ],
+  "block_size_histogram_equal": true,
+  "python_nonconstant_including_too_large": null,
+  "rust_nonconstant_plus_too_large": null,
+  "python_unique": null,
+  "rust_unique": null,
+  "status": "rank-deficient-at-honest-witness"
+ },
+ {
+  "instance": "merkle5-plant",
+  "export_sha256": "c66661051e8fb496b474bf263250e8d0ec7da266fb13c1e5ff7281d0b1e5a755",
+  "rows": 3647,
+  "nullity": [
+   0,
+   0
+  ],
+  "block_size_histogram_equal": true,
+  "python_nonconstant_including_too_large": 6,
+  "rust_nonconstant_plus_too_large": 6,
+  "python_unique": false,
+  "rust_unique": false,
+  "status": "analysed"
+ }
+]

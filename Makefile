@@ -1,7 +1,7 @@
 # One-command reproduction entry points. `make check` is dependency-free
 # (Python 3 stdlib); everything else states its requirements.
 
-.PHONY: check tables study advisory lean all
+.PHONY: check tables study advisory locus lean all
 
 # Fast self-contained verification: no Go, no network. Runs the exhaustive
 # F_3/F_257 self-tests of the reference checker, the parabola- and
@@ -14,6 +14,7 @@ check:
 	python3 -c "import sys; sys.path.insert(0,'study'); import groebner_slice as m; m.controls()"
 	python3 papers/reproducer/toy_hint_gadget.py
 	python3 papers/reproducer/taxonomy_runs.py
+	python3 study/check_uniqueness_cert.py study/results/certificates/*.cert.json.gz
 
 # Every measured table of the main evaluation (requires Go; fetches gnark
 # v0.14.0 through the module system on first run).
@@ -40,6 +41,16 @@ advisory:
 	cd study/exporter-patched && go run . advice
 	cd study/exporter-patched && go run . modmul
 	cd study/exporter-advisory && go run . export && go run . prove
+
+# Rank-drop loci on the corpus (Section "Rank-drop loci from one witness"), with a uniqueness
+# certificate for every proof. Needs circom 2.2.3, the cvc5 1.3.1 Python bindings, networkx, and
+# the Picus 138b151 benchmarks (PICUS=<checkout>). BabyPbk is left out: it exceeds 8 GiB.
+PICUS ?= ../picus
+CIRCOM ?= circom
+locus:
+	cd study && python3 rank_drop_locus.py --circom $(CIRCOM) --bench $(PICUS)/benchmarks --corpus \
+	  --skip BabyPbk@babyjub --cert-dir results/certificates --out results/rank-drop-locus-corpus.json
+	python3 study/check_uniqueness_cert.py study/results/certificates/*.cert.json.gz
 
 # Kernel-checked certificates (requires elan/Lake; first build fetches and
 # compiles mathlib v4.15.0, which takes a while).

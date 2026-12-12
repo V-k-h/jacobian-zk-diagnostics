@@ -1,0 +1,29 @@
+{
+ "note": "gnark v0.16.2, commitment challenge as advice, honest remainder; A,B,M conditioned, R limbs targets. Control for the item-4 relaxation verdict.",
+ "analyses": [
+  {
+   "name": "patched_modmul_advice_honest",
+   "sha256": "ecbb47f7f3d7029beb80ce0046b60b6a2f4b29e0ed4fa8efcf3e66047e2975ba",
+   "constraints": 1144,
+   "wires": 2077,
+   "rank": 1168,
+   "nullity": 909,
+   "all_free_coordinates": 2040,
+   "projected_target_dimension": 8,
+   "moving_targets": 8,
+   "rank_seconds": 0.02965896698879078
+  },
+  {
+   "name": "patched_modmul_canonical_advice_honest",
+   "sha256": "b4f909188353fbfc5243dafe87b6626a9c21614826afbc1f1c1e476e8286a86d",
+   "constraints": 6472,
+   "wires": 6508,
+   "rank": 5472,
+   "nullity": 1036,
+   "all_free_coordinates": 2352,
+   "projected_target_dimension": 8,
+   "moving_targets": 8,
+   "rank_seconds": 0.11693490800098516
+  }
+ ]
+}

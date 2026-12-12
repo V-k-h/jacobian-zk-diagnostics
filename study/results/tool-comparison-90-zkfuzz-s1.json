@@ -1,0 +1,1431 @@
+{
+ "meta": {
+  "picus_commit": "138b151",
+  "zkfuzz_commit": "c58639d",
+  "budgets": "90",
+  "seeds": [
+   1
+  ],
+  "platform": "7.0.0-44-generic",
+  "picus_memory_cap": null,
+  "cvc5": "This is cvc5 version 1.3.1 [git ea1b484 on branch HEAD]"
+ },
+ "results": [
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "AND@gates",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.31
+   },
+   "constraints": 1,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 1.178,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BabyAdd@babyjub",
+   "label": "unknown",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 1.795
+   },
+   "constraints": 6,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 18.789,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BabyDbl@babyjub",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.315
+   },
+   "constraints": 12,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 19.467,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BabyPbk@babyjub",
+   "label": "solver-timeout",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 1.127
+   },
+   "constraints": 10114,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 90.009,
+      "verdict": "timeout"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BinSub@binsub",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 1.869
+   },
+   "constraints": 4,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 11.7,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BinSum@binsum",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 1.853
+   },
+   "constraints": 4,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 13.129,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BitElementMulAny@escalarmulany",
+   "label": "solver-timeout",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 5.403
+   },
+   "constraints": 24,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 0.022,
+      "verdict": "UnderConstrained-NonDeterministic",
+      "unassigned_wires": 0,
+      "check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Bits2Num@bitify",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.32
+   },
+   "constraints": 1,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 2.328,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Bits2Num_strict@bitify",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 5.631
+   },
+   "constraints": 1031,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 90.004,
+      "verdict": "timeout"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Bits2Point@pointbits",
+   "label": "underconstrained-verified",
+   "diagnostic": {
+    "flagged": true,
+    "certified": true,
+    "seconds": 4.343
+   },
+   "constraints": 0,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 0.02,
+      "verdict": "UnderConstrained-UnusedOutput",
+      "unassigned_wires": 256,
+      "check": "incomplete-assignment"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Bits2Point_Strict@pointbits",
+   "label": "solver-timeout",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 5.078
+   },
+   "constraints": 2589,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 2.834,
+      "verdict": "exit--6"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "CompConstant@compconstant",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 4.757
+   },
+   "constraints": 266,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 90.002,
+      "verdict": "timeout"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Decoder@multiplexer",
+   "label": "cex-does-not-verify",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.189
+   },
+   "constraints": 4,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 0.009,
+      "verdict": "UnderConstrained-NonDeterministic",
+      "unassigned_wires": 0,
+      "check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Edwards2Montgomery@montgomery",
+   "label": "underconstrained-verified",
+   "diagnostic": {
+    "flagged": true,
+    "certified": true,
+    "seconds": 0.317
+   },
+   "constraints": 2,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 0.76,
+      "verdict": "UnderConstrained-NonDeterministic",
+      "unassigned_wires": 0,
+      "check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "EscalarMulAny@escalarmulany",
+   "label": "solver-timeout",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 1.879
+   },
+   "constraints": 67,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 90.002,
+      "verdict": "timeout"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "EscalarProduct@multiplexer",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 1.697
+   },
+   "constraints": 3,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 3.621,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "GreaterEqThan@comparators",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.312
+   },
+   "constraints": 9,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 0.101,
+      "verdict": "UnderConstrained-UnexpectedInput",
+      "unassigned_wires": 0,
+      "check": "pair-equal-on-outputs"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "GreaterThan@comparators",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.306
+   },
+   "constraints": 9,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 0.099,
+      "verdict": "UnderConstrained-UnexpectedInput",
+      "unassigned_wires": 0,
+      "check": "pair-equal-on-outputs"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "IsEqual@comparators",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.317
+   },
+   "constraints": 4,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 6.086,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "IsZero@comparators",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.188
+   },
+   "constraints": 2,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 4.151,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "LessEqThan@comparators",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.309
+   },
+   "constraints": 9,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 0.217,
+      "verdict": "UnderConstrained-UnexpectedInput",
+      "unassigned_wires": 0,
+      "check": "pair-equal-on-outputs"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "LessThan@comparators",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.307
+   },
+   "constraints": 6,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 7.343,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MiMC7@mimc",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.296
+   },
+   "constraints": 8,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 14.326,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MiMCFeistel@mimcsponge",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.658
+   },
+   "constraints": 8,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 12.89,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MiMCSponge@mimcsponge",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.659
+   },
+   "constraints": 35,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 39.476,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Montgomery2Edwards@montgomery",
+   "label": "underconstrained-verified",
+   "diagnostic": {
+    "flagged": true,
+    "certified": true,
+    "seconds": 0.315
+   },
+   "constraints": 2,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 0.007,
+      "verdict": "UnderConstrained-NonDeterministic",
+      "unassigned_wires": 0,
+      "check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MontgomeryAdd@montgomery",
+   "label": "underconstrained-verified",
+   "diagnostic": {
+    "flagged": true,
+    "certified": true,
+    "seconds": 1.755
+   },
+   "constraints": 3,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 0.006,
+      "verdict": "UnderConstrained-NonDeterministic",
+      "unassigned_wires": 0,
+      "check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MontgomeryDouble@montgomery",
+   "label": "underconstrained-verified",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.323
+   },
+   "constraints": 4,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 0.009,
+      "verdict": "UnderConstrained-NonDeterministic",
+      "unassigned_wires": 0,
+      "check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiAND@gates",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.316
+   },
+   "constraints": 4,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 3.603,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMiMC7@mimc",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.65
+   },
+   "constraints": 24,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 33.165,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMux1@mux1",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 4.754
+   },
+   "constraints": 2,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 3.978,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMux2@mux2",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 4.069
+   },
+   "constraints": 11,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 13.667,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMux3@mux3",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 4.012
+   },
+   "constraints": 19,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 33.468,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMux4@mux4",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 4.112
+   },
+   "constraints": 38,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 84.593,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Multiplexer@multiplexer",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 4.991
+   },
+   "constraints": 22,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 13.009,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Multiplexor2@escalarmulany",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 4.844
+   },
+   "constraints": 2,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 3.743,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Mux1@mux1",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.661
+   },
+   "constraints": 5,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 3.917,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Mux2@mux2",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 14.415
+   },
+   "constraints": 13,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 10.7,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Mux3@mux3",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 4.05
+   },
+   "constraints": 22,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 22.594,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Mux4@mux4",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 4.117
+   },
+   "constraints": 42,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 54.409,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "NAND@gates",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.3
+   },
+   "constraints": 1,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 1.446,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "NOR@gates",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.31
+   },
+   "constraints": 1,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 1.912,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "NOT@gates",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.179
+   },
+   "constraints": 1,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 1.427,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Num2Bits@bitify",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.207
+   },
+   "constraints": 3,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 4.146,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Num2BitsNeg@bitify",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.199
+   },
+   "constraints": 6,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 9.731,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Num2Bits_strict@bitify",
+   "label": "solver-timeout",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.48
+   },
+   "constraints": 1285,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 90.004,
+      "verdict": "timeout"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "OR@gates",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.308
+   },
+   "constraints": 1,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 1.69,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Pedersen@pedersen",
+   "label": "underconstrained-verified",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.42
+   },
+   "constraints": 114,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 90.002,
+      "verdict": "timeout"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Pedersen@pedersen_old",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.35
+   },
+   "constraints": 100,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 1.275,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Point2Bits@pointbits",
+   "label": "underconstrained-verified",
+   "diagnostic": {
+    "flagged": true,
+    "certified": true,
+    "seconds": 3.587
+   },
+   "constraints": 0,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 0.02,
+      "verdict": "UnderConstrained-UnusedOutput",
+      "unassigned_wires": 2,
+      "check": "incomplete-assignment"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Point2Bits_Strict@pointbits",
+   "label": "solver-timeout",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 1.306
+   },
+   "constraints": 2838,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 90.004,
+      "verdict": "timeout"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Poseidon@poseidon",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 1.2
+   },
+   "constraints": 761,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 90.004,
+      "verdict": "timeout"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Segment@pedersen",
+   "label": "solver-timeout",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 4.88
+   },
+   "constraints": 221,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 90.002,
+      "verdict": "timeout"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "SegmentMulAny@escalarmulany",
+   "label": "solver-timeout",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 1.959
+   },
+   "constraints": 58,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 90.002,
+      "verdict": "timeout"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "SegmentMulFix@escalarmulfix",
+   "label": "solver-timeout",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 4.82
+   },
+   "constraints": 250,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 90.003,
+      "verdict": "timeout"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Sigma@poseidon",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.26
+   },
+   "constraints": 3,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 2.288,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Sign@sign",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 5.661
+   },
+   "constraints": 521,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 90.003,
+      "verdict": "timeout"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Switcher@switcher",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.715
+   },
+   "constraints": 3,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 2.832,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Window4@pedersen",
+   "label": "solver-timeout",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 17.377
+   },
+   "constraints": 90,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 0.437,
+      "verdict": "UnderConstrained-NonDeterministic",
+      "unassigned_wires": 0,
+      "check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "WindowMulFix@escalarmulfix",
+   "label": "solver-timeout",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 5.804
+   },
+   "constraints": 90,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 0.686,
+      "verdict": "UnderConstrained-NonDeterministic",
+      "unassigned_wires": 0,
+      "check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "XOR@gates",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.329
+   },
+   "constraints": 1,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 2.111,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "motivating",
+   "circuit": "VDBuggy",
+   "label": "cex-does-not-verify",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.69
+   },
+   "constraints": 24,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 14.546,
+      "verdict": "UnderConstrained-NonDeterministic",
+      "unassigned_wires": 0,
+      "check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "set": "motivating",
+   "circuit": "VDFixed",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.713
+   },
+   "constraints": 29,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 26.169,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "motivating",
+   "circuit": "ValidateDecodingBuggy",
+   "label": "underconstrained-verified",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.799
+   },
+   "constraints": 3,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 0.012,
+      "verdict": "UnderConstrained-NonDeterministic",
+      "unassigned_wires": 0,
+      "check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "set": "motivating",
+   "circuit": "ValidateDecodingFixed",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.719
+   },
+   "constraints": 6,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 8.029,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  },
+  {
+   "set": "motivating",
+   "circuit": "adder",
+   "label": "safe",
+   "diagnostic": {
+    "flagged": false,
+    "certified": false,
+    "seconds": 0.673
+   },
+   "constraints": 9,
+   "90": {
+    "budget_seconds": 90.0,
+    "zkfuzz": [
+     {
+      "seed": 1,
+      "seconds": 7.681,
+      "verdict": "no-counterexample"
+     }
+    ]
+   }
+  }
+ ]
+}

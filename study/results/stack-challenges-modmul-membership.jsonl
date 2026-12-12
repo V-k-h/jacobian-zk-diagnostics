@@ -1,0 +1,7 @@
+{"relation": "stack_modmul_c0", "rows": 1043, "wires": 1890, "shared": 928, "committed": 919, "challenge_wires": [928], "distinct_challenges": 4, "shared_wires_differing_across_solves": 0, "membership_pinned_queries": 590}
+{"K": 1, "columns": 1890, "rows": 1659, "nullity": 256, "moving_targets": 0, "r_T": 0, "seconds": 0.01}
+{"K": 2, "columns": 2852, "rows": 2703, "nullity": 255, "moving_targets": 0, "r_T": 0, "seconds": 0.13}
+{"K": 3, "columns": 3814, "rows": 3747, "nullity": 254, "moving_targets": 0, "r_T": 0, "seconds": 0.39}
+{"K": 4, "columns": 4776, "rows": 4791, "nullity": 253, "moving_targets": 0, "r_T": 0, "seconds": 0.82}
+{"relation": "stack_modmulcanonical_c0", "rows": 6370, "wires": 6320, "shared": 1089, "committed": 1080, "challenge_wires": [5184], "distinct_challenges": 1, "shared_wires_differing_across_solves": 0, "membership_pinned_queries": 733}
+{"K": 1, "columns": 6320, "rows": 7129, "nullity": 256, "moving_targets": 0, "r_T": 0, "seconds": 0.13}

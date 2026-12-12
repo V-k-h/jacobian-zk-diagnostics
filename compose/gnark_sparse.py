@@ -86,19 +86,27 @@ def sparse_support(rows, ncols, p):
     """Rank + the set of columns in the support of the nullspace (undetermined wires)."""
     pivots, free_cols, order = _elim(rows, ncols, p)
     rank = len(pivots)
-    # After forward elimination each pivot row references only LATER-pivoted columns
-    # (in `order`) and free columns. So a pivot col is UNDETERMINED (nonzero in some null
-    # vector) iff its row touches a free col, transitively. Memoize over reverse order.
+    # After forward elimination each pivot row (normalised, pivot coefficient 1) references
+    # only LATER-pivoted columns (in `order`) and free columns. Back-substitute in reverse
+    # order, carrying each pivot coordinate as an exact F_p combination of the free
+    # coordinates: x_c = -sum_k row_c[k] * x_k. A pivot col is UNDETERMINED (nonzero in some
+    # null vector) iff that combination is nonzero. Tracking coefficients rather than mere
+    # reachability is what makes this exact: cancellations (e.g. x1+x2=f, x2=f gives x1=0)
+    # are seen, where a structural "touches a free column" propagation would over-report.
     freeset = set(free_cols)
-    depends_free = {}
+    expr = {}                                           # pivot col -> {free col: coeff}
     for c in reversed(order):
-        dep = False
+        acc = {}
         for k, v in pivots[c].items():
             if k == c or v % p == 0:
                 continue
-            if k in freeset or (k in pivots and depends_free.get(k, False)):
-                dep = True
-                break
-        depends_free[c] = dep
-    undetermined = set(free_cols) | {c for c in pivots if depends_free.get(c, False)}
+            src = {k: 1} if k in freeset else expr.get(k, {})
+            for f, cf in src.items():
+                nv = (acc.get(f, 0) - v * cf) % p
+                if nv:
+                    acc[f] = nv
+                else:
+                    acc.pop(f, None)
+        expr[c] = acc
+    undetermined = set(free_cols) | {c for c in pivots if expr.get(c)}
     return rank, undetermined

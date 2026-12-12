@@ -1,0 +1,250 @@
+[
+ {
+  "branch": "scalar_1_zero_decomp",
+  "sha256": "c407d4508289f8f94514aee3389b2562093d7eb06824a594deebc055ed5925c0",
+  "W": [
+   2,
+   3,
+   263,
+   264,
+   266,
+   267,
+   268
+  ],
+  "slice_generators": 5,
+  "generator_degrees": [
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "jacobian_rank": 5,
+  "full_row_rank": true,
+  "component_dimension": 2,
+  "degree_bound": 8,
+  "target": 2,
+  "kernel_moves_target": true,
+  "lang_weil_degree_condition": true,
+  "lang_weil_dimension_condition": true,
+  "theorem_e_certified": true,
+  "lower_bound_distinct_values": "p/16"
+ },
+ {
+  "branch": "scalar_1_zero_decomp",
+  "sha256": "c407d4508289f8f94514aee3389b2562093d7eb06824a594deebc055ed5925c0",
+  "W": [
+   2,
+   3,
+   263,
+   264,
+   266,
+   267,
+   268
+  ],
+  "slice_generators": 5,
+  "generator_degrees": [
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "jacobian_rank": 5,
+  "full_row_rank": true,
+  "component_dimension": 2,
+  "degree_bound": 8,
+  "target": 3,
+  "kernel_moves_target": true,
+  "lang_weil_degree_condition": true,
+  "lang_weil_dimension_condition": true,
+  "theorem_e_certified": true,
+  "lower_bound_distinct_values": "p/16"
+ },
+ {
+  "branch": "scalar_12345_zero_decomp",
+  "sha256": "e456eda4ec19fdbdc275d4ba3b9bb070703d85a83939c945a0ab622faafe01be",
+  "W": [
+   2,
+   3,
+   263,
+   264,
+   266,
+   267,
+   268
+  ],
+  "slice_generators": 5,
+  "generator_degrees": [
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "jacobian_rank": 5,
+  "full_row_rank": true,
+  "component_dimension": 2,
+  "degree_bound": 8,
+  "target": 2,
+  "kernel_moves_target": true,
+  "lang_weil_degree_condition": true,
+  "lang_weil_dimension_condition": true,
+  "theorem_e_certified": true,
+  "lower_bound_distinct_values": "p/16"
+ },
+ {
+  "branch": "scalar_12345_zero_decomp",
+  "sha256": "e456eda4ec19fdbdc275d4ba3b9bb070703d85a83939c945a0ab622faafe01be",
+  "W": [
+   2,
+   3,
+   263,
+   264,
+   266,
+   267,
+   268
+  ],
+  "slice_generators": 5,
+  "generator_degrees": [
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "jacobian_rank": 5,
+  "full_row_rank": true,
+  "component_dimension": 2,
+  "degree_bound": 8,
+  "target": 3,
+  "kernel_moves_target": true,
+  "lang_weil_degree_condition": true,
+  "lang_weil_dimension_condition": true,
+  "theorem_e_certified": true,
+  "lower_bound_distinct_values": "p/16"
+ },
+ {
+  "branch": "scalar_54321_zero_decomp",
+  "sha256": "8a1c3c123e03963496586954fe3364926ee092feae8de6182342c4c987b154cd",
+  "W": [
+   2,
+   3,
+   263,
+   264,
+   266,
+   267,
+   268
+  ],
+  "slice_generators": 5,
+  "generator_degrees": [
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "jacobian_rank": 5,
+  "full_row_rank": true,
+  "component_dimension": 2,
+  "degree_bound": 8,
+  "target": 2,
+  "kernel_moves_target": true,
+  "lang_weil_degree_condition": true,
+  "lang_weil_dimension_condition": true,
+  "theorem_e_certified": true,
+  "lower_bound_distinct_values": "p/16"
+ },
+ {
+  "branch": "scalar_54321_zero_decomp",
+  "sha256": "8a1c3c123e03963496586954fe3364926ee092feae8de6182342c4c987b154cd",
+  "W": [
+   2,
+   3,
+   263,
+   264,
+   266,
+   267,
+   268
+  ],
+  "slice_generators": 5,
+  "generator_degrees": [
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "jacobian_rank": 5,
+  "full_row_rank": true,
+  "component_dimension": 2,
+  "degree_bound": 8,
+  "target": 3,
+  "kernel_moves_target": true,
+  "lang_weil_degree_condition": true,
+  "lang_weil_dimension_condition": true,
+  "theorem_e_certified": true,
+  "lower_bound_distinct_values": "p/16"
+ },
+ {
+  "branch": "scalar_0_zero_decomp",
+  "sha256": "cf560832fe5afb415d3a42e8b062e616a6131f902039de71b064311eb7ad96a5",
+  "W": [
+   2,
+   3,
+   263,
+   264,
+   266,
+   267,
+   268
+  ],
+  "slice_generators": 5,
+  "generator_degrees": [
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "jacobian_rank": 5,
+  "full_row_rank": true,
+  "component_dimension": 2,
+  "degree_bound": 8,
+  "target": 2,
+  "kernel_moves_target": true,
+  "lang_weil_degree_condition": true,
+  "lang_weil_dimension_condition": true,
+  "theorem_e_certified": true,
+  "lower_bound_distinct_values": "p/16"
+ },
+ {
+  "branch": "scalar_0_zero_decomp",
+  "sha256": "cf560832fe5afb415d3a42e8b062e616a6131f902039de71b064311eb7ad96a5",
+  "W": [
+   2,
+   3,
+   263,
+   264,
+   266,
+   267,
+   268
+  ],
+  "slice_generators": 5,
+  "generator_degrees": [
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "jacobian_rank": 5,
+  "full_row_rank": true,
+  "component_dimension": 2,
+  "degree_bound": 8,
+  "target": 3,
+  "kernel_moves_target": true,
+  "lang_weil_degree_condition": true,
+  "lang_weil_dimension_condition": true,
+  "theorem_e_certified": true,
+  "lower_bound_distinct_values": "p/16"
+ }
+]
