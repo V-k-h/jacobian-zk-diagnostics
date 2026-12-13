@@ -61,6 +61,7 @@ certificates; the first build compiles mathlib and takes a while).
 | Section 11, Table rankdrop (left half), Figure 1: rank-drop loci on the corpus | `make locus` → `study/rank_drop_locus.py --corpus` |
 | Proposition twocopy on the corpus: 44 safe circuits proved, Decoder and VDBuggy exhibited | `make twocopy` → `study/block_two_copy.py --corpus`, `study/check_uniqueness_cert.py --solve` |
 | Table rankdrop (right half): the ablation under one 90 s budget; circom --O1/--O2 | `make ablation` → `study/pipeline_ablation.py` (`CIRCOM_OPT=--O1` for the other levels) |
+| Table rankdrop, ConsCS column | `study/conscs_comparison.py <ConsCS checkout> <python> <benchmarks>` (ConsCS 23ec8a8 with sympy 1.11.1, z3-solver 4.12.1, pyyaml) |
 | Section 11.1, the remaining Picus benchmarks: block-local vs whole-system queries vs Picus at 120 s | `make locality` → `study/locality_experiment.py` |
 | Section 11.1, Limits: the query-aware ScalarMul export | `make study` → `study/rank_drop_locus.py --export` |
 | Advisory item 9 from a generic witness; patched control | `study/exporter-advisory-bls12377` (`go run . generic`), `study/exporter-advisory-v0162`, `study/rank_drop_locus.py --export` |

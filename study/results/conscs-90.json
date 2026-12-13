@@ -1,0 +1,610 @@
+{
+ "budget": 90.0,
+ "results": [
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "AND@gates",
+   "label": "safe",
+   "seconds": 0.251,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BabyAdd@babyjub",
+   "label": "unknown",
+   "seconds": 7.888,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BabyDbl@babyjub",
+   "label": "safe",
+   "seconds": 2.685,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BabyPbk@babyjub",
+   "label": "solver-timeout",
+   "seconds": 90.143,
+   "exit_code": null,
+   "result": "timeout (killed at the budget)",
+   "status": "open"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BinSub@binsub",
+   "label": "safe",
+   "seconds": 0.251,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BinSum@binsum",
+   "label": "safe",
+   "seconds": 0.245,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BitElementMulAny@escalarmulany",
+   "label": "solver-timeout",
+   "seconds": 29.232,
+   "exit_code": 0,
+   "result": "NOT SURE",
+   "status": "open"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Bits2Num@bitify",
+   "label": "safe",
+   "seconds": 0.243,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Bits2Num_strict@bitify",
+   "label": "safe",
+   "seconds": 2.737,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Bits2Point@pointbits",
+   "label": "underconstrained-verified",
+   "seconds": 0.257,
+   "exit_code": 0,
+   "result": "UNDER-CONSTRAINED!",
+   "check": "verified",
+   "status": "pair"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Bits2Point_Strict@pointbits",
+   "label": "solver-timeout",
+   "seconds": 71.377,
+   "exit_code": 0,
+   "result": "NOT SURE",
+   "status": "open"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "CompConstant@compconstant",
+   "label": "safe",
+   "seconds": 0.476,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Decoder@multiplexer",
+   "label": "cex-does-not-verify",
+   "seconds": 0.43,
+   "exit_code": 0,
+   "result": "UNDER-CONSTRAINED!",
+   "check": "verified",
+   "status": "pair"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Edwards2Montgomery@montgomery",
+   "label": "underconstrained-verified",
+   "seconds": 2.416,
+   "exit_code": 0,
+   "result": "UNDER-CONSTRAINED!",
+   "check": "verified",
+   "status": "pair"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "EscalarMulAny@escalarmulany",
+   "label": "solver-timeout",
+   "seconds": 40.49,
+   "exit_code": 0,
+   "result": "NOT SURE",
+   "status": "open"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "EscalarProduct@multiplexer",
+   "label": "safe",
+   "seconds": 0.243,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "GreaterEqThan@comparators",
+   "label": "safe",
+   "seconds": 0.27,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "GreaterThan@comparators",
+   "label": "safe",
+   "seconds": 0.277,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "IsEqual@comparators",
+   "label": "safe",
+   "seconds": 0.257,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "IsZero@comparators",
+   "label": "safe",
+   "seconds": 0.252,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "LessEqThan@comparators",
+   "label": "safe",
+   "seconds": 0.267,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "LessThan@comparators",
+   "label": "safe",
+   "seconds": 0.274,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MiMC7@mimc",
+   "label": "safe",
+   "seconds": 0.26,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MiMCFeistel@mimcsponge",
+   "label": "safe",
+   "seconds": 0.266,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MiMCSponge@mimcsponge",
+   "label": "safe",
+   "seconds": 0.384,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Montgomery2Edwards@montgomery",
+   "label": "underconstrained-verified",
+   "seconds": 0.382,
+   "exit_code": 0,
+   "result": "UNDER-CONSTRAINED!",
+   "check": "verified",
+   "status": "pair"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MontgomeryAdd@montgomery",
+   "label": "underconstrained-verified",
+   "seconds": 2.585,
+   "exit_code": 0,
+   "result": "UNDER-CONSTRAINED!",
+   "check": "verified",
+   "status": "pair"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MontgomeryDouble@montgomery",
+   "label": "underconstrained-verified",
+   "seconds": 11.226,
+   "exit_code": 0,
+   "result": "UNDER-CONSTRAINED!",
+   "check": "verified",
+   "status": "pair"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiAND@gates",
+   "label": "safe",
+   "seconds": 0.244,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMiMC7@mimc",
+   "label": "safe",
+   "seconds": 0.287,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMux1@mux1",
+   "label": "safe",
+   "seconds": 0.242,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMux2@mux2",
+   "label": "safe",
+   "seconds": 0.253,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMux3@mux3",
+   "label": "safe",
+   "seconds": 0.252,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMux4@mux4",
+   "label": "safe",
+   "seconds": 0.262,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Multiplexer@multiplexer",
+   "label": "safe",
+   "seconds": 0.256,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Multiplexor2@escalarmulany",
+   "label": "safe",
+   "seconds": 0.245,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Mux1@mux1",
+   "label": "safe",
+   "seconds": 0.269,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Mux2@mux2",
+   "label": "safe",
+   "seconds": 0.257,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Mux3@mux3",
+   "label": "safe",
+   "seconds": 0.244,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Mux4@mux4",
+   "label": "safe",
+   "seconds": 0.262,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "NAND@gates",
+   "label": "safe",
+   "seconds": 0.246,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "NOR@gates",
+   "label": "safe",
+   "seconds": 0.247,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "NOT@gates",
+   "label": "safe",
+   "seconds": 0.255,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Num2Bits@bitify",
+   "label": "safe",
+   "seconds": 0.251,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Num2BitsNeg@bitify",
+   "label": "safe",
+   "seconds": 0.271,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Num2Bits_strict@bitify",
+   "label": "solver-timeout",
+   "seconds": 2.709,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "OR@gates",
+   "label": "safe",
+   "seconds": 0.259,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Pedersen@pedersen",
+   "label": "underconstrained-verified",
+   "seconds": 1.062,
+   "exit_code": 0,
+   "result": "UNDER-CONSTRAINED!",
+   "check": "verified",
+   "status": "pair"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Pedersen@pedersen_old",
+   "label": "safe",
+   "seconds": 0.286,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Point2Bits@pointbits",
+   "label": "underconstrained-verified",
+   "seconds": 0.254,
+   "exit_code": 0,
+   "result": "UNDER-CONSTRAINED!",
+   "check": "verified",
+   "status": "pair"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Point2Bits_Strict@pointbits",
+   "label": "solver-timeout",
+   "seconds": 11.134,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Poseidon@poseidon",
+   "label": "safe",
+   "seconds": 4.256,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Segment@pedersen",
+   "label": "solver-timeout",
+   "seconds": 21.815,
+   "exit_code": 0,
+   "result": "NOT SURE",
+   "status": "open"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "SegmentMulAny@escalarmulany",
+   "label": "solver-timeout",
+   "seconds": 20.87,
+   "exit_code": 0,
+   "result": "NOT SURE",
+   "status": "open"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "SegmentMulFix@escalarmulfix",
+   "label": "solver-timeout",
+   "seconds": 86.644,
+   "exit_code": 0,
+   "result": "NOT SURE",
+   "status": "open"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Sigma@poseidon",
+   "label": "safe",
+   "seconds": 0.247,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Sign@sign",
+   "label": "safe",
+   "seconds": 0.998,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Switcher@switcher",
+   "label": "safe",
+   "seconds": 0.245,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Window4@pedersen",
+   "label": "solver-timeout",
+   "seconds": 21.758,
+   "exit_code": 0,
+   "result": "NOT SURE",
+   "status": "open"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "WindowMulFix@escalarmulfix",
+   "label": "solver-timeout",
+   "seconds": 20.869,
+   "exit_code": 0,
+   "result": "NOT SURE",
+   "status": "open"
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "XOR@gates",
+   "label": "safe",
+   "seconds": 0.264,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "motivating",
+   "circuit": "VDBuggy",
+   "label": "cex-does-not-verify",
+   "seconds": 8.665,
+   "exit_code": 0,
+   "result": "error (ConsCS raised an exception)",
+   "status": "open"
+  },
+  {
+   "set": "motivating",
+   "circuit": "VDFixed",
+   "label": "safe",
+   "seconds": 2.437,
+   "exit_code": 0,
+   "result": "error (ConsCS raised an exception)",
+   "status": "open"
+  },
+  {
+   "set": "motivating",
+   "circuit": "ValidateDecodingBuggy",
+   "label": "underconstrained-verified",
+   "seconds": 0.283,
+   "exit_code": 0,
+   "result": "UNDER-CONSTRAINED!",
+   "check": "verified",
+   "status": "pair"
+  },
+  {
+   "set": "motivating",
+   "circuit": "ValidateDecodingFixed",
+   "label": "safe",
+   "seconds": 0.249,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  },
+  {
+   "set": "motivating",
+   "circuit": "adder",
+   "label": "safe",
+   "seconds": 0.26,
+   "exit_code": 0,
+   "result": "CONSTRAINED!",
+   "status": "unique"
+  }
+ ],
+ "conscs_commit": "23ec8a8",
+ "note": "ConsCS (github.com/jinan789/ConsCS, 23ec8a8; sympy 1.11.1, z3-solver 4.12.1, pyyaml), analyze_circuit.py flags 111, depth 4, 90 s and 6 GiB per circuit, one at a time. VDBuggy and VDFixed: ConsCS fails an internal assertion (assert c >= 0) and writes an empty result."
+}
