@@ -1,0 +1,1203 @@
+{
+ "--O1": {
+  "decided_full": 58,
+  "decided_determinants": 50,
+  "circuits": [
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "AND@gates",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "BabyAdd@babyjub",
+    "label": "unknown",
+    "determinants": null,
+    "full": null,
+    "det_status": "analysed",
+    "rows": 6
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "BabyDbl@babyjub",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 6
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "BabyPbk@babyjub",
+    "label": "solver-timeout",
+    "determinants": null,
+    "full": null,
+    "det_status": "analysed",
+    "rows": 4121
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "BinSub@binsub",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 4
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "BinSum@binsum",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 4
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "BitElementMulAny@escalarmulany",
+    "label": "solver-timeout",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 9
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Bits2Num@bitify",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Bits2Num_strict@bitify",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 264
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Bits2Point@pointbits",
+    "label": "underconstrained-verified",
+    "determinants": null,
+    "full": null,
+    "det_status": "error: IndexError: list assignment index out of range",
+    "rows": null
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Bits2Point_Strict@pointbits",
+    "label": "solver-timeout",
+    "determinants": null,
+    "full": null,
+    "det_status": "no-honest-witness",
+    "rows": 1049
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "CompConstant@compconstant",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 264
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Decoder@multiplexer",
+    "label": "cex-does-not-verify",
+    "determinants": null,
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 4
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Edwards2Montgomery@montgomery",
+    "label": "underconstrained-verified",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 2
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "EscalarMulAny@escalarmulany",
+    "label": "solver-timeout",
+    "determinants": null,
+    "full": null,
+    "det_status": "analysed",
+    "rows": 28
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "EscalarProduct@multiplexer",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "GreaterEqThan@comparators",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 7
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "GreaterThan@comparators",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 6
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "IsEqual@comparators",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "IsZero@comparators",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 2
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "LessEqThan@comparators",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 7
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "LessThan@comparators",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 6
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MiMC7@mimc",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 8
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MiMCFeistel@mimcsponge",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 6
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MiMCSponge@mimcsponge",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 19
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Montgomery2Edwards@montgomery",
+    "label": "underconstrained-verified",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 2
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MontgomeryAdd@montgomery",
+    "label": "underconstrained-verified",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MontgomeryDouble@montgomery",
+    "label": "underconstrained-verified",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 4
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MultiAND@gates",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MultiMiMC7@mimc",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 18
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MultiMux1@mux1",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 2
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MultiMux2@mux2",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 9
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MultiMux3@mux3",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 17
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MultiMux4@mux4",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 36
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Multiplexer@multiplexer",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 9
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Multiplexor2@escalarmulany",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 2
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Mux1@mux1",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Mux2@mux2",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 5
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Mux3@mux3",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 9
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Mux4@mux4",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 20
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "NAND@gates",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "NOR@gates",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "NOT@gates",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Num2Bits@bitify",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Num2BitsNeg@bitify",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 5
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Num2Bits_strict@bitify",
+    "label": "solver-timeout",
+    "determinants": null,
+    "full": null,
+    "det_status": "analysed",
+    "rows": 518
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "OR@gates",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Pedersen@pedersen",
+    "label": "underconstrained-verified",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 44
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Pedersen@pedersen_old",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 42
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Point2Bits@pointbits",
+    "label": "underconstrained-verified",
+    "determinants": null,
+    "full": null,
+    "det_status": "error: IndexError: list assignment index out of range",
+    "rows": null
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Point2Bits_Strict@pointbits",
+    "label": "solver-timeout",
+    "determinants": null,
+    "full": null,
+    "det_status": "analysed",
+    "rows": 1301
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Poseidon@poseidon",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 517
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Segment@pedersen",
+    "label": "solver-timeout",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 95
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "SegmentMulAny@escalarmulany",
+    "label": "solver-timeout",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 22
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "SegmentMulFix@escalarmulfix",
+    "label": "solver-timeout",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 107
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Sigma@poseidon",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Sign@sign",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 264
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Switcher@switcher",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Window4@pedersen",
+    "label": "solver-timeout",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 40
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "WindowMulFix@escalarmulfix",
+    "label": "solver-timeout",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 39
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "XOR@gates",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "motivating",
+    "circuit": "VDBuggy",
+    "label": "cex-does-not-verify",
+    "determinants": null,
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 11
+   },
+   {
+    "set": "motivating",
+    "circuit": "VDFixed",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 13
+   },
+   {
+    "set": "motivating",
+    "circuit": "ValidateDecodingBuggy",
+    "label": "underconstrained-verified",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "motivating",
+    "circuit": "ValidateDecodingFixed",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "rank-deficient-at-honest-witness",
+    "rows": 5
+   },
+   {
+    "set": "motivating",
+    "circuit": "adder",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 7
+   }
+  ]
+ },
+ "--O2": {
+  "decided_full": 48,
+  "decided_determinants": 35,
+  "circuits": [
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "AND@gates",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "BabyAdd@babyjub",
+    "label": "unknown",
+    "determinants": null,
+    "full": null,
+    "det_status": "analysed",
+    "rows": 6
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "BabyDbl@babyjub",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 6
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "BabyPbk@babyjub",
+    "label": "solver-timeout",
+    "determinants": null,
+    "full": null,
+    "det_status": "analysed",
+    "rows": 776
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "BinSub@binsub",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "BinSum@binsum",
+    "label": "safe",
+    "determinants": null,
+    "full": null,
+    "det_status": "error: IndexError: list assignment index out of range",
+    "rows": null
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "BitElementMulAny@escalarmulany",
+    "label": "solver-timeout",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 9
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Bits2Num@bitify",
+    "label": "safe",
+    "determinants": null,
+    "full": null,
+    "det_status": "error: IndexError: list assignment index out of range",
+    "rows": null
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Bits2Num_strict@bitify",
+    "label": "safe",
+    "determinants": null,
+    "full": null,
+    "det_status": "no-honest-witness",
+    "rows": 261
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Bits2Point@pointbits",
+    "label": "underconstrained-verified",
+    "determinants": null,
+    "full": null,
+    "det_status": "error: IndexError: list assignment index out of range",
+    "rows": null
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Bits2Point_Strict@pointbits",
+    "label": "solver-timeout",
+    "determinants": null,
+    "full": null,
+    "det_status": "no-honest-witness",
+    "rows": 1041
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "CompConstant@compconstant",
+    "label": "safe",
+    "determinants": null,
+    "full": null,
+    "det_status": "analysed",
+    "rows": 262
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Decoder@multiplexer",
+    "label": "cex-does-not-verify",
+    "determinants": null,
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 4
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Edwards2Montgomery@montgomery",
+    "label": "underconstrained-verified",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 2
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "EscalarMulAny@escalarmulany",
+    "label": "solver-timeout",
+    "determinants": null,
+    "full": null,
+    "det_status": "analysed",
+    "rows": 27
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "EscalarProduct@multiplexer",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 2
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "GreaterEqThan@comparators",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "GreaterThan@comparators",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "IsEqual@comparators",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 2
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "IsZero@comparators",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 2
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "LessEqThan@comparators",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "LessThan@comparators",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MiMC7@mimc",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 8
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MiMCFeistel@mimcsponge",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 6
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MiMCSponge@mimcsponge",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 18
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Montgomery2Edwards@montgomery",
+    "label": "underconstrained-verified",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 2
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MontgomeryAdd@montgomery",
+    "label": "underconstrained-verified",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MontgomeryDouble@montgomery",
+    "label": "underconstrained-verified",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 4
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MultiAND@gates",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MultiMiMC7@mimc",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 16
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MultiMux1@mux1",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 2
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MultiMux2@mux2",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 7
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MultiMux3@mux3",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 15
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "MultiMux4@mux4",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 34
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Multiplexer@multiplexer",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 6
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Multiplexor2@escalarmulany",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 2
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Mux1@mux1",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Mux2@mux2",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 4
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Mux3@mux3",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 8
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Mux4@mux4",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 19
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "NAND@gates",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "NOR@gates",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "NOT@gates",
+    "label": "safe",
+    "determinants": null,
+    "full": null,
+    "det_status": "error: IndexError: list assignment index out of range",
+    "rows": null
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Num2Bits@bitify",
+    "label": "safe",
+    "determinants": null,
+    "full": null,
+    "det_status": "error: IndexError: list assignment index out of range",
+    "rows": null
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Num2BitsNeg@bitify",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 4
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Num2Bits_strict@bitify",
+    "label": "solver-timeout",
+    "determinants": null,
+    "full": null,
+    "det_status": "no-honest-witness",
+    "rows": 515
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "OR@gates",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Pedersen@pedersen",
+    "label": "underconstrained-verified",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Pedersen@pedersen_old",
+    "label": "safe",
+    "determinants": null,
+    "full": null,
+    "det_status": "error: IndexError: list assignment index out of range",
+    "rows": null
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Point2Bits@pointbits",
+    "label": "underconstrained-verified",
+    "determinants": null,
+    "full": null,
+    "det_status": "error: IndexError: list assignment index out of range",
+    "rows": null
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Point2Bits_Strict@pointbits",
+    "label": "solver-timeout",
+    "determinants": null,
+    "full": null,
+    "det_status": "no-honest-witness",
+    "rows": 1293
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Poseidon@poseidon",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 240
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Segment@pedersen",
+    "label": "solver-timeout",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 91
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "SegmentMulAny@escalarmulany",
+    "label": "solver-timeout",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 21
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "SegmentMulFix@escalarmulfix",
+    "label": "solver-timeout",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 102
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Sigma@poseidon",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Sign@sign",
+    "label": "safe",
+    "determinants": null,
+    "full": null,
+    "det_status": "analysed",
+    "rows": 262
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Switcher@switcher",
+    "label": "safe",
+    "determinants": null,
+    "full": null,
+    "det_status": "error: IndexError: list assignment index out of range",
+    "rows": null
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "Window4@pedersen",
+    "label": "solver-timeout",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 38
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "WindowMulFix@escalarmulfix",
+    "label": "solver-timeout",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 37
+   },
+   {
+    "set": "circomlib-cff5ab6",
+    "circuit": "XOR@gates",
+    "label": "safe",
+    "determinants": "unique",
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 1
+   },
+   {
+    "set": "motivating",
+    "circuit": "VDBuggy",
+    "label": "cex-does-not-verify",
+    "determinants": null,
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 8
+   },
+   {
+    "set": "motivating",
+    "circuit": "VDFixed",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "analysed",
+    "rows": 9
+   },
+   {
+    "set": "motivating",
+    "circuit": "ValidateDecodingBuggy",
+    "label": "underconstrained-verified",
+    "determinants": "pair",
+    "full": "pair",
+    "det_status": "analysed",
+    "rows": 3
+   },
+   {
+    "set": "motivating",
+    "circuit": "ValidateDecodingFixed",
+    "label": "safe",
+    "determinants": null,
+    "full": "unique",
+    "det_status": "rank-deficient-at-honest-witness",
+    "rows": 4
+   },
+   {
+    "set": "motivating",
+    "circuit": "adder",
+    "label": "safe",
+    "determinants": null,
+    "full": null,
+    "det_status": "error: IndexError: list assignment index out of range",
+    "rows": null
+   }
+  ]
+ },
+ "note": "CIRCOM_OPT=--O1/--O2, pipeline_ablation.py run --arms determinants,full --budget 90 (worktree c4f6b9f). --O1 (circom's default): 58 decided, all 44 safe unique; Bits2Point/Point2Bits lose their private inputs from the witness (the harness cannot pose the conditioned query: IndexError), EscalarMulAny's condition is sat but does not complete. --O2: 48; private inputs used only in linear rows leave the witness with those rows (Bits2Num: no constraint left)."
+}

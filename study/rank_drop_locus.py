@@ -719,6 +719,13 @@ def run(src, args, rng):  # noqa: C901
         rec.update(rows=len(rows), wires=n, fixed=len(fixed), square=len(rows) + len(fixed) == n)
         if args.max_rows and len(rows) > args.max_rows:
             return dict(rec, status="too-large")
+        # with --budget, one budget per circuit from the compiled relation on (as for Picus): the
+        # honest witness, the decomposition and every solver call count; first_pair_seconds and
+        # proof_seconds record when a verdict was reached
+        t_start = time.perf_counter()
+        deadline = t_start + args.budget if args.budget else float("inf")
+        left = lambda: deadline - time.perf_counter()
+        since = lambda: round(time.perf_counter() - t_start, 3)
         h, strategy = honest_witness(circ, args.node, rng)
         if h is None:
             return dict(rec, status="no-honest-witness")
@@ -766,7 +773,12 @@ def run(src, args, rng):  # noqa: C901
                      "det_variables": sorted({names.get(j, f"w{j}") for m in c["det"] for j in m})}
             cr = cone_rows(c["columns"], c["det"], col_row, len(fixed), rows, set(fixed))
             entry["cone_rows"] = len(cr)
-            status, part, secs = solve([rows[i] for i in cr], n, p, [c["det"]], args.timeout)
+            if left() <= 0:
+                entry["solver"] = "budget"
+                rec["budget_exhausted"] = True
+                out.append(entry)
+                continue
+            status, part, secs = solve([rows[i] for i in cr], n, p, [c["det"]], min(args.timeout, left()))
             entry.update(solver=status, solver_seconds=round(secs, 3))
             a = None
             if part is not None:
@@ -791,6 +803,8 @@ def run(src, args, rng):  # noqa: C901
                 if len(pair) == 2:
                     a = pair[0]
                     entry["pair_check"] = circ.check_pair(pair[0], pair[1])
+                    if entry["pair_check"] == "verified":
+                        rec.setdefault("first_pair_seconds", since())
                     if entry["pair_check"] == "verified" and len(c["columns"]) == 1:
                         entry["curve_certificate"] = rational_curve(
                             rows, blocks, D, col_row, len(fixed), upstream, c["columns"][0], h,
@@ -815,13 +829,18 @@ def run(src, args, rng):  # noqa: C901
         if free_cols:
             rec["global_uniqueness"] = {"proved": False, "reason": "rank-deficient witness (maximal-minor mode)"}
             return rec
-        disc = other_roots(rows, blocks, D, col_row, len(fixed), h, circ.check_pair, p, rng)
+        disc = (other_roots(rows, blocks, D, col_row, len(fixed), h, circ.check_pair, p, rng)
+                if left() > 0 else [])
+        if disc:                                    # other_roots keeps verified pairs only
+            rec.setdefault("first_pair_seconds", since())
         names = {j: nm for nm, j in circ.wire.items()}
         rec["discrete_pairs"] = [dict(d, wire=names.get(d["wire"], d["wire"])) for d in disc]
         ok, why = global_uniqueness(M, sel, rows, len(fixed), set(fixed), blocks, col_row, D,
                                     [dict(columns=c["columns"], solver=o.get("solver") or c.get("status"))
                                      for c, o in zip(conds, out)], p)
         rec["global_uniqueness"] = {"proved": ok, "reason": why}
+        if ok:
+            rec["proof_seconds"] = since()
         if ok and args.cert_dir:
             cert = make_certificate(src.stem, rows, fixed, n, p, LAST_STEPS, M, col_row,
                                     [c for c in conds if "det" in c], None)
@@ -1095,6 +1114,8 @@ def main():
     ap.add_argument("--skip", default="", help="comma-separated circuits to leave out")
     ap.add_argument("--max-block", type=int, default=8)
     ap.add_argument("--timeout", type=float, default=20.0)
+    ap.add_argument("--budget", type=float, default=0.0,
+                    help="seconds per circuit, honest witness and solver calls included (0: none)")
     ap.add_argument("--seed", type=int, default=20261212)
     ap.add_argument("--out", default="")
     ap.add_argument("--export", default="", help="analyse one exported relation instead of the corpus")

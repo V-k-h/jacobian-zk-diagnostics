@@ -58,13 +58,17 @@ certificates; the first build compiles mathlib and takes a while).
 | Corpus check against a relational solver | `study/corpus_line_study.py --circom <bin> --picus <dir> --bench <dir>` (measured outputs under `study/results/`) |
 | Table candidatefirst: detection without solver witnesses | `study/candidate_first_study.py` |
 | Table matched: Picus and zkFuzz at matched budgets; fuzz-then-certify | `study/tool_comparison.py`, `study/tool_comparison_summary.py`, `study/fuzz_then_certify.py` |
-| Section 11, Table rankdrop, Figure 1: rank-drop loci on the corpus | `make locus` → `study/rank_drop_locus.py --corpus` |
+| Section 11, Table rankdrop (left half), Figure 1: rank-drop loci on the corpus | `make locus` → `study/rank_drop_locus.py --corpus` |
+| Proposition twocopy on the corpus: 44 safe circuits proved, Decoder and VDBuggy exhibited | `make twocopy` → `study/block_two_copy.py --corpus`, `study/check_uniqueness_cert.py --solve` |
+| Table rankdrop (right half): the ablation under one 90 s budget; circom --O1/--O2 | `make ablation` → `study/pipeline_ablation.py` (`CIRCOM_OPT=--O1` for the other levels) |
+| Section 11.1, the remaining Picus benchmarks: block-local vs whole-system queries vs Picus at 120 s | `make locality` → `study/locality_experiment.py` |
+| Section 11.1, Limits: the query-aware ScalarMul export | `make study` → `study/rank_drop_locus.py --export` |
 | Advisory item 9 from a generic witness; patched control | `study/exporter-advisory-bls12377` (`go run . generic`), `study/exporter-advisory-v0162`, `study/rank_drop_locus.py --export` |
 | Picus on item 9 (90 s and 4 h) and on its slices | `study/picus_advisory.py`, `study/rank_slice.py` → `study/results/picus-item9/` |
 | Uniqueness certificates (46) and their independent checker | `make check` → `study/check_uniqueness_cert.py` (the 8 scale certificates need the regenerated exports: `--exports DIR`) |
 | Scale: MiMC chains of 660,012 and 1,650,032 constraints | `study/rankdrop-rs` (`cargo build --release`; `rankdrop <export.json>`) on exports from `papers/reproducer/gnark-mimc-bench` |
 | The remaining Picus benchmark sets and the preconditioned circomlib control | `study/picus_bench_locus.py` |
-| Tables advisory and patched | `make advisory` + `study/advisory_sweep.py`, `study/exporter-advisory-*` |
+| Table advisory and the patched controls | `make advisory` + `study/advisory_sweep.py`, `study/exporter-advisory-*` |
 | Commitments and lookup membership (Open problem 4) | `study/exporter-patched` (`modmul-limbs`, `modmul-stack`) + `study/stack_challenges.py` |
 | Open problem 2: closure-finiteness counterexample | `study/op2_multiplicity_check.sage` |
 | Kernel-checked certificates: redundancy step, affine-line and parabola expansions, the block induction and recomposition lemma of the uniqueness proposition | `make lean` → `lean/RedundancyCert.lean`, `lean/AffineLineCert.lean`, `lean/RankDropUniqueness.lean` |

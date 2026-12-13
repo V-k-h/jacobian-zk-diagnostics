@@ -1,7 +1,7 @@
 # One-command reproduction entry points. `make check` is dependency-free
 # (Python 3 stdlib); everything else states its requirements.
 
-.PHONY: check tables study advisory locus lean all
+.PHONY: check tables study advisory locus twocopy ablation locality lean all
 
 # Fast self-contained verification: no Go, no network. Runs the exhaustive
 # F_3/F_257 self-tests of the reference checker, the parabola- and
@@ -32,6 +32,7 @@ study:
 	cd study && STUDY_EXPORTS_DIR=exports python3 groebner_slice.py
 	cd study && python3 run_measurements.py
 	cd study && python3 solve_ablation.py
+	cd study && for s in 12345 54321 1 0; do python3 rank_drop_locus.py --export exports/scalar_$${s}_honest.json; done
 
 # The vulnerable/patched advisory pairs (GHSA-3mvx-pp85-pm65): ScalarMul under
 # gnark v0.14.0 vs v0.16.2 including Groth16 prove-level checks, and the
@@ -51,6 +52,29 @@ locus:
 	cd study && python3 rank_drop_locus.py --circom $(CIRCOM) --bench $(PICUS)/benchmarks --corpus \
 	  --skip BabyPbk@babyjub --cert-dir results/certificates --out results/rank-drop-locus-corpus.json
 	python3 study/check_uniqueness_cert.py study/results/certificates/*.cert.json.gz
+
+# Two-copy blocks (Proposition twocopy) on the corpus: all 44 safe circuits proved, with
+# certificates that the checker accepts only after rerunning cvc5 on every two-copy step.
+twocopy:
+	cd study && python3 block_two_copy.py --circom $(CIRCOM) --bench $(PICUS)/benchmarks --corpus \
+	  --skip BabyPbk@babyjub --timeout 20 --budget 180 --cert-dir results/certificates-twocopy \
+	  --out results/block-two-copy-corpus.json
+	python3 study/check_uniqueness_cert.py --solve study/results/certificates-twocopy/*.twocopy.cert.json.gz
+
+# Table rankdrop, right half: the procedure and its parts under one 90 s budget per circuit, one
+# circuit at a time, against the 90 s Picus and zkFuzz runs of study/tool_comparison.py.
+ablation:
+	cd study && python3 pipeline_ablation.py run $(PICUS)/benchmarks ablation-runs --budget 90
+	cd study && python3 pipeline_ablation.py summarize results/pipeline-ablation-90.json ablation-runs
+
+# Locality on the remaining Picus benchmark sets: block-local vs whole-system two-copy queries and
+# upstream Picus (PICUS checkout with run-picus, racket on PATH), 120 s and 6 GiB each. Hours.
+locality:
+	cd study && python3 locality_experiment.py run $(PICUS)/benchmarks locality-runs/local local
+	cd study && python3 locality_experiment.py run $(PICUS)/benchmarks locality-runs/whole whole
+	cd study && python3 locality_experiment.py picus $(PICUS)/benchmarks $(PICUS) locality-runs/picus
+	cd study && python3 locality_experiment.py summarize results/locality-120s.json \
+	  locality-runs/local locality-runs/whole locality-runs/picus
 
 # Kernel-checked certificates (requires elan/Lake; first build fetches and
 # compiles mathlib v4.15.0, which takes a while).

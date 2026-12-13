@@ -1,0 +1,1881 @@
+{
+ "budget": 90.0,
+ "population": 66,
+ "table": {
+  "propagation": {
+   "safe": {
+    "unique": 36,
+    "open": 8
+   },
+   "unknown": {
+    "open": 1
+   },
+   "solver-timeout": {
+    "open": 11
+   },
+   "underconstrained-verified": {
+    "open": 8
+   },
+   "cex-does-not-verify": {
+    "open": 2
+   },
+   "decided": 36,
+   "wall_seconds": 17.0
+  },
+  "two-copy": {
+   "safe": {
+    "unique": 44
+   },
+   "unknown": {
+    "open": 1
+   },
+   "solver-timeout": {
+    "open": 11
+   },
+   "underconstrained-verified": {
+    "pair": 7,
+    "open": 1
+   },
+   "cex-does-not-verify": {
+    "pair": 2
+   },
+   "decided": 53,
+   "wall_seconds": 1168.6
+  },
+  "determinants": {
+   "safe": {
+    "unique": 38,
+    "open": 6
+   },
+   "unknown": {
+    "open": 1
+   },
+   "solver-timeout": {
+    "open": 4,
+    "pair": 7
+   },
+   "underconstrained-verified": {
+    "pair": 8
+   },
+   "cex-does-not-verify": {
+    "open": 2
+   },
+   "decided": 53,
+   "wall_seconds": 589.8
+  },
+  "full": {
+   "safe": {
+    "unique": 44
+   },
+   "unknown": {
+    "open": 1
+   },
+   "solver-timeout": {
+    "open": 4,
+    "pair": 7
+   },
+   "underconstrained-verified": {
+    "pair": 8
+   },
+   "cex-does-not-verify": {
+    "pair": 2
+   },
+   "decided": 61,
+   "wall_seconds": 764.2
+  },
+  "picus": {
+   "safe": {
+    "unique": 44
+   },
+   "unknown": {
+    "open": 1
+   },
+   "solver-timeout": {
+    "open": 11
+   },
+   "underconstrained-verified": {
+    "pair": 8
+   },
+   "cex-does-not-verify": {
+    "open": 2
+   },
+   "decided": 52,
+   "wall_seconds": 1132.1
+  },
+  "zkfuzz (all seeds)": {
+   "safe": {
+    "open": 44
+   },
+   "unknown": {
+    "open": 1
+   },
+   "solver-timeout": {
+    "open": 8,
+    "pair": 3
+   },
+   "underconstrained-verified": {
+    "open": 3,
+    "pair": 5
+   },
+   "cex-does-not-verify": {
+    "pair": 2
+   },
+   "decided": 10,
+   "wall_seconds": null
+  }
+ },
+ "decided_by_one_not_other": {
+  "propagation not two-copy": [],
+  "propagation not determinants": [],
+  "propagation not full": [],
+  "propagation not picus": [],
+  "propagation not zkfuzz (all seeds)": [
+   "AND@gates",
+   "BinSub@binsub",
+   "BinSum@binsum",
+   "Bits2Num@bitify",
+   "Bits2Num_strict@bitify",
+   "CompConstant@compconstant",
+   "EscalarProduct@multiplexer",
+   "GreaterEqThan@comparators",
+   "GreaterThan@comparators",
+   "LessEqThan@comparators",
+   "LessThan@comparators",
+   "MiMC7@mimc",
+   "MiMCFeistel@mimcsponge",
+   "MiMCSponge@mimcsponge",
+   "MultiAND@gates",
+   "MultiMiMC7@mimc",
+   "MultiMux1@mux1",
+   "MultiMux2@mux2",
+   "MultiMux3@mux3",
+   "MultiMux4@mux4",
+   "Multiplexor2@escalarmulany",
+   "Mux1@mux1",
+   "Mux2@mux2",
+   "Mux3@mux3",
+   "Mux4@mux4",
+   "NAND@gates",
+   "NOR@gates",
+   "NOT@gates",
+   "Num2Bits@bitify",
+   "OR@gates",
+   "Poseidon@poseidon",
+   "Sigma@poseidon",
+   "Sign@sign",
+   "Switcher@switcher",
+   "XOR@gates",
+   "adder"
+  ],
+  "two-copy not propagation": [
+   "BabyDbl@babyjub",
+   "Bits2Point@pointbits",
+   "Decoder@multiplexer",
+   "Edwards2Montgomery@montgomery",
+   "IsEqual@comparators",
+   "IsZero@comparators",
+   "Montgomery2Edwards@montgomery",
+   "MontgomeryAdd@montgomery",
+   "MontgomeryDouble@montgomery",
+   "Multiplexer@multiplexer",
+   "Num2BitsNeg@bitify",
+   "Pedersen@pedersen_old",
+   "Point2Bits@pointbits",
+   "VDBuggy",
+   "VDFixed",
+   "ValidateDecodingBuggy",
+   "ValidateDecodingFixed"
+  ],
+  "two-copy not determinants": [
+   "Decoder@multiplexer",
+   "IsEqual@comparators",
+   "IsZero@comparators",
+   "Multiplexer@multiplexer",
+   "Num2BitsNeg@bitify",
+   "VDBuggy",
+   "VDFixed",
+   "ValidateDecodingFixed"
+  ],
+  "two-copy not full": [],
+  "two-copy not picus": [
+   "Decoder@multiplexer",
+   "VDBuggy"
+  ],
+  "two-copy not zkfuzz (all seeds)": [
+   "AND@gates",
+   "BabyDbl@babyjub",
+   "BinSub@binsub",
+   "BinSum@binsum",
+   "Bits2Num@bitify",
+   "Bits2Num_strict@bitify",
+   "Bits2Point@pointbits",
+   "CompConstant@compconstant",
+   "EscalarProduct@multiplexer",
+   "GreaterEqThan@comparators",
+   "GreaterThan@comparators",
+   "IsEqual@comparators",
+   "IsZero@comparators",
+   "LessEqThan@comparators",
+   "LessThan@comparators",
+   "MiMC7@mimc",
+   "MiMCFeistel@mimcsponge",
+   "MiMCSponge@mimcsponge",
+   "MultiAND@gates",
+   "MultiMiMC7@mimc",
+   "MultiMux1@mux1",
+   "MultiMux2@mux2",
+   "MultiMux3@mux3",
+   "MultiMux4@mux4",
+   "Multiplexer@multiplexer",
+   "Multiplexor2@escalarmulany",
+   "Mux1@mux1",
+   "Mux2@mux2",
+   "Mux3@mux3",
+   "Mux4@mux4",
+   "NAND@gates",
+   "NOR@gates",
+   "NOT@gates",
+   "Num2Bits@bitify",
+   "Num2BitsNeg@bitify",
+   "OR@gates",
+   "Pedersen@pedersen_old",
+   "Point2Bits@pointbits",
+   "Poseidon@poseidon",
+   "Sigma@poseidon",
+   "Sign@sign",
+   "Switcher@switcher",
+   "XOR@gates",
+   "VDFixed",
+   "ValidateDecodingFixed",
+   "adder"
+  ],
+  "determinants not propagation": [
+   "BabyDbl@babyjub",
+   "BitElementMulAny@escalarmulany",
+   "Bits2Point@pointbits",
+   "Edwards2Montgomery@montgomery",
+   "EscalarMulAny@escalarmulany",
+   "Montgomery2Edwards@montgomery",
+   "MontgomeryAdd@montgomery",
+   "MontgomeryDouble@montgomery",
+   "Pedersen@pedersen",
+   "Pedersen@pedersen_old",
+   "Point2Bits@pointbits",
+   "Segment@pedersen",
+   "SegmentMulAny@escalarmulany",
+   "SegmentMulFix@escalarmulfix",
+   "Window4@pedersen",
+   "WindowMulFix@escalarmulfix",
+   "ValidateDecodingBuggy"
+  ],
+  "determinants not two-copy": [
+   "BitElementMulAny@escalarmulany",
+   "EscalarMulAny@escalarmulany",
+   "Pedersen@pedersen",
+   "Segment@pedersen",
+   "SegmentMulAny@escalarmulany",
+   "SegmentMulFix@escalarmulfix",
+   "Window4@pedersen",
+   "WindowMulFix@escalarmulfix"
+  ],
+  "determinants not full": [],
+  "determinants not picus": [
+   "BitElementMulAny@escalarmulany",
+   "EscalarMulAny@escalarmulany",
+   "Segment@pedersen",
+   "SegmentMulAny@escalarmulany",
+   "SegmentMulFix@escalarmulfix",
+   "Window4@pedersen",
+   "WindowMulFix@escalarmulfix"
+  ],
+  "determinants not zkfuzz (all seeds)": [
+   "AND@gates",
+   "BabyDbl@babyjub",
+   "BinSub@binsub",
+   "BinSum@binsum",
+   "Bits2Num@bitify",
+   "Bits2Num_strict@bitify",
+   "Bits2Point@pointbits",
+   "CompConstant@compconstant",
+   "EscalarMulAny@escalarmulany",
+   "EscalarProduct@multiplexer",
+   "GreaterEqThan@comparators",
+   "GreaterThan@comparators",
+   "LessEqThan@comparators",
+   "LessThan@comparators",
+   "MiMC7@mimc",
+   "MiMCFeistel@mimcsponge",
+   "MiMCSponge@mimcsponge",
+   "MultiAND@gates",
+   "MultiMiMC7@mimc",
+   "MultiMux1@mux1",
+   "MultiMux2@mux2",
+   "MultiMux3@mux3",
+   "MultiMux4@mux4",
+   "Multiplexor2@escalarmulany",
+   "Mux1@mux1",
+   "Mux2@mux2",
+   "Mux3@mux3",
+   "Mux4@mux4",
+   "NAND@gates",
+   "NOR@gates",
+   "NOT@gates",
+   "Num2Bits@bitify",
+   "OR@gates",
+   "Pedersen@pedersen",
+   "Pedersen@pedersen_old",
+   "Point2Bits@pointbits",
+   "Poseidon@poseidon",
+   "Segment@pedersen",
+   "SegmentMulAny@escalarmulany",
+   "SegmentMulFix@escalarmulfix",
+   "Sigma@poseidon",
+   "Sign@sign",
+   "Switcher@switcher",
+   "XOR@gates",
+   "adder"
+  ],
+  "full not propagation": [
+   "BabyDbl@babyjub",
+   "BitElementMulAny@escalarmulany",
+   "Bits2Point@pointbits",
+   "Decoder@multiplexer",
+   "Edwards2Montgomery@montgomery",
+   "EscalarMulAny@escalarmulany",
+   "IsEqual@comparators",
+   "IsZero@comparators",
+   "Montgomery2Edwards@montgomery",
+   "MontgomeryAdd@montgomery",
+   "MontgomeryDouble@montgomery",
+   "Multiplexer@multiplexer",
+   "Num2BitsNeg@bitify",
+   "Pedersen@pedersen",
+   "Pedersen@pedersen_old",
+   "Point2Bits@pointbits",
+   "Segment@pedersen",
+   "SegmentMulAny@escalarmulany",
+   "SegmentMulFix@escalarmulfix",
+   "Window4@pedersen",
+   "WindowMulFix@escalarmulfix",
+   "VDBuggy",
+   "VDFixed",
+   "ValidateDecodingBuggy",
+   "ValidateDecodingFixed"
+  ],
+  "full not two-copy": [
+   "BitElementMulAny@escalarmulany",
+   "EscalarMulAny@escalarmulany",
+   "Pedersen@pedersen",
+   "Segment@pedersen",
+   "SegmentMulAny@escalarmulany",
+   "SegmentMulFix@escalarmulfix",
+   "Window4@pedersen",
+   "WindowMulFix@escalarmulfix"
+  ],
+  "full not determinants": [
+   "Decoder@multiplexer",
+   "IsEqual@comparators",
+   "IsZero@comparators",
+   "Multiplexer@multiplexer",
+   "Num2BitsNeg@bitify",
+   "VDBuggy",
+   "VDFixed",
+   "ValidateDecodingFixed"
+  ],
+  "full not picus": [
+   "BitElementMulAny@escalarmulany",
+   "Decoder@multiplexer",
+   "EscalarMulAny@escalarmulany",
+   "Segment@pedersen",
+   "SegmentMulAny@escalarmulany",
+   "SegmentMulFix@escalarmulfix",
+   "Window4@pedersen",
+   "WindowMulFix@escalarmulfix",
+   "VDBuggy"
+  ],
+  "full not zkfuzz (all seeds)": [
+   "AND@gates",
+   "BabyDbl@babyjub",
+   "BinSub@binsub",
+   "BinSum@binsum",
+   "Bits2Num@bitify",
+   "Bits2Num_strict@bitify",
+   "Bits2Point@pointbits",
+   "CompConstant@compconstant",
+   "EscalarMulAny@escalarmulany",
+   "EscalarProduct@multiplexer",
+   "GreaterEqThan@comparators",
+   "GreaterThan@comparators",
+   "IsEqual@comparators",
+   "IsZero@comparators",
+   "LessEqThan@comparators",
+   "LessThan@comparators",
+   "MiMC7@mimc",
+   "MiMCFeistel@mimcsponge",
+   "MiMCSponge@mimcsponge",
+   "MultiAND@gates",
+   "MultiMiMC7@mimc",
+   "MultiMux1@mux1",
+   "MultiMux2@mux2",
+   "MultiMux3@mux3",
+   "MultiMux4@mux4",
+   "Multiplexer@multiplexer",
+   "Multiplexor2@escalarmulany",
+   "Mux1@mux1",
+   "Mux2@mux2",
+   "Mux3@mux3",
+   "Mux4@mux4",
+   "NAND@gates",
+   "NOR@gates",
+   "NOT@gates",
+   "Num2Bits@bitify",
+   "Num2BitsNeg@bitify",
+   "OR@gates",
+   "Pedersen@pedersen",
+   "Pedersen@pedersen_old",
+   "Point2Bits@pointbits",
+   "Poseidon@poseidon",
+   "Segment@pedersen",
+   "SegmentMulAny@escalarmulany",
+   "SegmentMulFix@escalarmulfix",
+   "Sigma@poseidon",
+   "Sign@sign",
+   "Switcher@switcher",
+   "XOR@gates",
+   "VDFixed",
+   "ValidateDecodingFixed",
+   "adder"
+  ],
+  "picus not propagation": [
+   "BabyDbl@babyjub",
+   "Bits2Point@pointbits",
+   "Edwards2Montgomery@montgomery",
+   "IsEqual@comparators",
+   "IsZero@comparators",
+   "Montgomery2Edwards@montgomery",
+   "MontgomeryAdd@montgomery",
+   "MontgomeryDouble@montgomery",
+   "Multiplexer@multiplexer",
+   "Num2BitsNeg@bitify",
+   "Pedersen@pedersen",
+   "Pedersen@pedersen_old",
+   "Point2Bits@pointbits",
+   "VDFixed",
+   "ValidateDecodingBuggy",
+   "ValidateDecodingFixed"
+  ],
+  "picus not two-copy": [
+   "Pedersen@pedersen"
+  ],
+  "picus not determinants": [
+   "IsEqual@comparators",
+   "IsZero@comparators",
+   "Multiplexer@multiplexer",
+   "Num2BitsNeg@bitify",
+   "VDFixed",
+   "ValidateDecodingFixed"
+  ],
+  "picus not full": [],
+  "picus not zkfuzz (all seeds)": [
+   "AND@gates",
+   "BabyDbl@babyjub",
+   "BinSub@binsub",
+   "BinSum@binsum",
+   "Bits2Num@bitify",
+   "Bits2Num_strict@bitify",
+   "Bits2Point@pointbits",
+   "CompConstant@compconstant",
+   "EscalarProduct@multiplexer",
+   "GreaterEqThan@comparators",
+   "GreaterThan@comparators",
+   "IsEqual@comparators",
+   "IsZero@comparators",
+   "LessEqThan@comparators",
+   "LessThan@comparators",
+   "MiMC7@mimc",
+   "MiMCFeistel@mimcsponge",
+   "MiMCSponge@mimcsponge",
+   "MultiAND@gates",
+   "MultiMiMC7@mimc",
+   "MultiMux1@mux1",
+   "MultiMux2@mux2",
+   "MultiMux3@mux3",
+   "MultiMux4@mux4",
+   "Multiplexer@multiplexer",
+   "Multiplexor2@escalarmulany",
+   "Mux1@mux1",
+   "Mux2@mux2",
+   "Mux3@mux3",
+   "Mux4@mux4",
+   "NAND@gates",
+   "NOR@gates",
+   "NOT@gates",
+   "Num2Bits@bitify",
+   "Num2BitsNeg@bitify",
+   "OR@gates",
+   "Pedersen@pedersen",
+   "Pedersen@pedersen_old",
+   "Point2Bits@pointbits",
+   "Poseidon@poseidon",
+   "Sigma@poseidon",
+   "Sign@sign",
+   "Switcher@switcher",
+   "XOR@gates",
+   "VDFixed",
+   "ValidateDecodingFixed",
+   "adder"
+  ],
+  "zkfuzz (all seeds) not propagation": [
+   "BitElementMulAny@escalarmulany",
+   "Decoder@multiplexer",
+   "Edwards2Montgomery@montgomery",
+   "Montgomery2Edwards@montgomery",
+   "MontgomeryAdd@montgomery",
+   "MontgomeryDouble@montgomery",
+   "Window4@pedersen",
+   "WindowMulFix@escalarmulfix",
+   "VDBuggy",
+   "ValidateDecodingBuggy"
+  ],
+  "zkfuzz (all seeds) not two-copy": [
+   "BitElementMulAny@escalarmulany",
+   "Window4@pedersen",
+   "WindowMulFix@escalarmulfix"
+  ],
+  "zkfuzz (all seeds) not determinants": [
+   "Decoder@multiplexer",
+   "VDBuggy"
+  ],
+  "zkfuzz (all seeds) not full": [],
+  "zkfuzz (all seeds) not picus": [
+   "BitElementMulAny@escalarmulany",
+   "Decoder@multiplexer",
+   "Window4@pedersen",
+   "WindowMulFix@escalarmulfix",
+   "VDBuggy"
+  ]
+ },
+ "contradictions": [],
+ "circuits": [
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "AND@gates",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.169,
+    "two-copy": 0.172,
+    "determinants": 0.176,
+    "full": 0.176,
+    "picus": 1.079
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BabyAdd@babyjub",
+   "label": "unknown",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": null,
+    "determinants": null,
+    "full": null,
+    "picus": null,
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.184,
+    "two-copy": 42.283,
+    "determinants": 21.283,
+    "full": 63.538000000000004,
+    "picus": 41.125
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BabyDbl@babyjub",
+   "label": "safe",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.194,
+    "two-copy": 0.354,
+    "determinants": 0.25,
+    "full": 0.25,
+    "picus": 1.222
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BabyPbk@babyjub",
+   "label": "solver-timeout",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": null,
+    "determinants": null,
+    "full": null,
+    "picus": null,
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.892,
+    "two-copy": 91.317,
+    "determinants": 92.799,
+    "full": 92.799,
+    "picus": 90.076
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BinSub@binsub",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.37,
+    "two-copy": 0.344,
+    "determinants": 0.433,
+    "full": 0.433,
+    "picus": 1.278
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BinSum@binsum",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.375,
+    "two-copy": 0.384,
+    "determinants": 0.392,
+    "full": 0.392,
+    "picus": 1.186
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "BitElementMulAny@escalarmulany",
+   "label": "solver-timeout",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": null,
+    "determinants": "pair",
+    "full": "pair",
+    "picus": null,
+    "zkfuzz (all seeds)": "pair"
+   },
+   "seconds": {
+    "propagation": 0.194,
+    "two-copy": 91.187,
+    "determinants": 0.312,
+    "full": 0.312,
+    "picus": 90.086
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Bits2Num@bitify",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.19,
+    "two-copy": 0.184,
+    "determinants": 0.192,
+    "full": 0.192,
+    "picus": 1.119
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Bits2Num_strict@bitify",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.446,
+    "two-copy": 0.422,
+    "determinants": 3.37,
+    "full": 3.37,
+    "picus": 1.136
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Bits2Point@pointbits",
+   "label": "underconstrained-verified",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "pair",
+    "determinants": "pair",
+    "full": "pair",
+    "picus": "pair",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.193,
+    "two-copy": 0.224,
+    "determinants": 0.191,
+    "full": 0.393,
+    "picus": 1.152
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Bits2Point_Strict@pointbits",
+   "label": "solver-timeout",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": null,
+    "determinants": null,
+    "full": null,
+    "picus": null,
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.646,
+    "two-copy": 91.292,
+    "determinants": 61.498,
+    "full": 91.324,
+    "picus": 90.103
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "CompConstant@compconstant",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.391,
+    "two-copy": 0.42,
+    "determinants": 3.094,
+    "full": 3.094,
+    "picus": 1.071
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Decoder@multiplexer",
+   "label": "cex-does-not-verify",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "pair",
+    "determinants": null,
+    "full": "pair",
+    "picus": null,
+    "zkfuzz (all seeds)": "pair"
+   },
+   "seconds": {
+    "propagation": 0.178,
+    "two-copy": 0.283,
+    "determinants": 0.194,
+    "full": 0.479,
+    "picus": 1.1
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Edwards2Montgomery@montgomery",
+   "label": "underconstrained-verified",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "pair",
+    "determinants": "pair",
+    "full": "pair",
+    "picus": "pair",
+    "zkfuzz (all seeds)": "pair"
+   },
+   "seconds": {
+    "propagation": 0.173,
+    "two-copy": 0.241,
+    "determinants": 0.225,
+    "full": 0.225,
+    "picus": 1.089
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "EscalarMulAny@escalarmulany",
+   "label": "solver-timeout",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": null,
+    "determinants": "pair",
+    "full": "pair",
+    "picus": null,
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.193,
+    "two-copy": 91.184,
+    "determinants": 57.049,
+    "full": 57.049,
+    "picus": 90.106
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "EscalarProduct@multiplexer",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.175,
+    "two-copy": 0.168,
+    "determinants": 0.183,
+    "full": 0.183,
+    "picus": 1.135
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "GreaterEqThan@comparators",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.351,
+    "two-copy": 0.397,
+    "determinants": 0.469,
+    "full": 0.469,
+    "picus": 1.146
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "GreaterThan@comparators",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.364,
+    "two-copy": 0.356,
+    "determinants": 0.419,
+    "full": 0.419,
+    "picus": 1.14
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "IsEqual@comparators",
+   "label": "safe",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "unique",
+    "determinants": null,
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.17,
+    "two-copy": 0.276,
+    "determinants": 0.214,
+    "full": 0.497,
+    "picus": 1.188
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "IsZero@comparators",
+   "label": "safe",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "unique",
+    "determinants": null,
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.18,
+    "two-copy": 0.271,
+    "determinants": 0.207,
+    "full": 0.45599999999999996,
+    "picus": 1.233
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "LessEqThan@comparators",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.35,
+    "two-copy": 0.353,
+    "determinants": 0.395,
+    "full": 0.395,
+    "picus": 1.15
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "LessThan@comparators",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.35,
+    "two-copy": 0.34,
+    "determinants": 0.395,
+    "full": 0.395,
+    "picus": 1.152
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MiMC7@mimc",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.168,
+    "two-copy": 0.169,
+    "determinants": 0.182,
+    "full": 0.182,
+    "picus": 1.138
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MiMCFeistel@mimcsponge",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.174,
+    "two-copy": 0.171,
+    "determinants": 0.186,
+    "full": 0.186,
+    "picus": 1.142
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MiMCSponge@mimcsponge",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.177,
+    "two-copy": 0.171,
+    "determinants": 0.181,
+    "full": 0.181,
+    "picus": 1.139
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Montgomery2Edwards@montgomery",
+   "label": "underconstrained-verified",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "pair",
+    "determinants": "pair",
+    "full": "pair",
+    "picus": "pair",
+    "zkfuzz (all seeds)": "pair"
+   },
+   "seconds": {
+    "propagation": 0.169,
+    "two-copy": 0.204,
+    "determinants": 0.234,
+    "full": 0.234,
+    "picus": 1.178
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MontgomeryAdd@montgomery",
+   "label": "underconstrained-verified",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "pair",
+    "determinants": "pair",
+    "full": "pair",
+    "picus": "pair",
+    "zkfuzz (all seeds)": "pair"
+   },
+   "seconds": {
+    "propagation": 0.174,
+    "two-copy": 0.26,
+    "determinants": 0.21,
+    "full": 0.21,
+    "picus": 1.261
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MontgomeryDouble@montgomery",
+   "label": "underconstrained-verified",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "pair",
+    "determinants": "pair",
+    "full": "pair",
+    "picus": "pair",
+    "zkfuzz (all seeds)": "pair"
+   },
+   "seconds": {
+    "propagation": 0.167,
+    "two-copy": 0.394,
+    "determinants": 0.248,
+    "full": 0.248,
+    "picus": 1.31
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiAND@gates",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.17,
+    "two-copy": 0.168,
+    "determinants": 0.172,
+    "full": 0.172,
+    "picus": 1.142
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMiMC7@mimc",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.17,
+    "two-copy": 0.179,
+    "determinants": 0.172,
+    "full": 0.172,
+    "picus": 1.15
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMux1@mux1",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.179,
+    "two-copy": 0.171,
+    "determinants": 0.181,
+    "full": 0.181,
+    "picus": 1.141
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMux2@mux2",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.176,
+    "two-copy": 0.173,
+    "determinants": 0.172,
+    "full": 0.172,
+    "picus": 1.137
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMux3@mux3",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.175,
+    "two-copy": 0.188,
+    "determinants": 0.179,
+    "full": 0.179,
+    "picus": 1.146
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "MultiMux4@mux4",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.185,
+    "two-copy": 0.184,
+    "determinants": 0.188,
+    "full": 0.188,
+    "picus": 1.152
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Multiplexer@multiplexer",
+   "label": "safe",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "unique",
+    "determinants": null,
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.367,
+    "two-copy": 0.606,
+    "determinants": 0.371,
+    "full": 1.013,
+    "picus": 1.138
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Multiplexor2@escalarmulany",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.183,
+    "two-copy": 0.193,
+    "determinants": 0.198,
+    "full": 0.198,
+    "picus": 1.138
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Mux1@mux1",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.17,
+    "two-copy": 0.181,
+    "determinants": 0.178,
+    "full": 0.178,
+    "picus": 1.139
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Mux2@mux2",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.174,
+    "two-copy": 0.166,
+    "determinants": 0.183,
+    "full": 0.183,
+    "picus": 1.154
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Mux3@mux3",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.178,
+    "two-copy": 0.173,
+    "determinants": 0.187,
+    "full": 0.187,
+    "picus": 1.133
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Mux4@mux4",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.188,
+    "two-copy": 0.182,
+    "determinants": 0.184,
+    "full": 0.184,
+    "picus": 1.126
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "NAND@gates",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.168,
+    "two-copy": 0.169,
+    "determinants": 0.182,
+    "full": 0.182,
+    "picus": 1.128
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "NOR@gates",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.174,
+    "two-copy": 0.172,
+    "determinants": 0.176,
+    "full": 0.176,
+    "picus": 1.135
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "NOT@gates",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.17,
+    "two-copy": 0.173,
+    "determinants": 0.182,
+    "full": 0.182,
+    "picus": 1.143
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Num2Bits@bitify",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.415,
+    "two-copy": 0.329,
+    "determinants": 0.416,
+    "full": 0.416,
+    "picus": 1.153
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Num2BitsNeg@bitify",
+   "label": "safe",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "unique",
+    "determinants": null,
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.339,
+    "two-copy": 0.604,
+    "determinants": 0.402,
+    "full": 0.986,
+    "picus": 1.249
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Num2Bits_strict@bitify",
+   "label": "solver-timeout",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": null,
+    "determinants": null,
+    "full": null,
+    "picus": null,
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.28,
+    "two-copy": 91.224,
+    "determinants": 30.547,
+    "full": 91.302,
+    "picus": 90.097
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "OR@gates",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.17,
+    "two-copy": 0.18,
+    "determinants": 0.193,
+    "full": 0.193,
+    "picus": 1.153
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Pedersen@pedersen",
+   "label": "underconstrained-verified",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": null,
+    "determinants": "pair",
+    "full": "pair",
+    "picus": "pair",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.193,
+    "two-copy": 91.199,
+    "determinants": 6.568,
+    "full": 6.568,
+    "picus": 37.115
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Pedersen@pedersen_old",
+   "label": "safe",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.232,
+    "two-copy": 0.472,
+    "determinants": 0.279,
+    "full": 0.279,
+    "picus": 1.471
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Point2Bits@pointbits",
+   "label": "underconstrained-verified",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "pair",
+    "determinants": "pair",
+    "full": "pair",
+    "picus": "pair",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.4,
+    "two-copy": 4.355,
+    "determinants": 0.412,
+    "full": 4.688,
+    "picus": 1.105
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Point2Bits_Strict@pointbits",
+   "label": "solver-timeout",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": null,
+    "determinants": null,
+    "full": null,
+    "picus": null,
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.381,
+    "two-copy": 91.265,
+    "determinants": 69.364,
+    "full": 90.905,
+    "picus": 90.105
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Poseidon@poseidon",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.655,
+    "two-copy": 0.652,
+    "determinants": 0.624,
+    "full": 0.624,
+    "picus": 1.088
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Segment@pedersen",
+   "label": "solver-timeout",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": null,
+    "determinants": "pair",
+    "full": "pair",
+    "picus": null,
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.196,
+    "two-copy": 91.182,
+    "determinants": 91.271,
+    "full": 91.271,
+    "picus": 90.08
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "SegmentMulAny@escalarmulany",
+   "label": "solver-timeout",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": null,
+    "determinants": "pair",
+    "full": "pair",
+    "picus": null,
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.195,
+    "two-copy": 91.191,
+    "determinants": 43.498,
+    "full": 43.498,
+    "picus": 90.097
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "SegmentMulFix@escalarmulfix",
+   "label": "solver-timeout",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": null,
+    "determinants": "pair",
+    "full": "pair",
+    "picus": null,
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.205,
+    "two-copy": 91.193,
+    "determinants": 91.264,
+    "full": 91.264,
+    "picus": 90.105
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Sigma@poseidon",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.222,
+    "two-copy": 0.232,
+    "determinants": 0.243,
+    "full": 0.243,
+    "picus": 1.041
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Sign@sign",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.39,
+    "two-copy": 0.447,
+    "determinants": 3.293,
+    "full": 3.293,
+    "picus": 1.067
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Switcher@switcher",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.165,
+    "two-copy": 0.172,
+    "determinants": 0.174,
+    "full": 0.174,
+    "picus": 1.038
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "Window4@pedersen",
+   "label": "solver-timeout",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": null,
+    "determinants": "pair",
+    "full": "pair",
+    "picus": null,
+    "zkfuzz (all seeds)": "pair"
+   },
+   "seconds": {
+    "propagation": 0.197,
+    "two-copy": 91.18,
+    "determinants": 0.741,
+    "full": 0.741,
+    "picus": 90.079
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "WindowMulFix@escalarmulfix",
+   "label": "solver-timeout",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": null,
+    "determinants": "pair",
+    "full": "pair",
+    "picus": null,
+    "zkfuzz (all seeds)": "pair"
+   },
+   "seconds": {
+    "propagation": 0.192,
+    "two-copy": 91.184,
+    "determinants": 0.763,
+    "full": 0.763,
+    "picus": 90.076
+   }
+  },
+  {
+   "set": "circomlib-cff5ab6",
+   "circuit": "XOR@gates",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.17,
+    "two-copy": 0.171,
+    "determinants": 0.181,
+    "full": 0.181,
+    "picus": 1.037
+   }
+  },
+  {
+   "set": "motivating",
+   "circuit": "VDBuggy",
+   "label": "cex-does-not-verify",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "pair",
+    "determinants": null,
+    "full": "pair",
+    "picus": null,
+    "zkfuzz (all seeds)": "pair"
+   },
+   "seconds": {
+    "propagation": 0.18,
+    "two-copy": 12.473,
+    "determinants": 0.254,
+    "full": 12.558,
+    "picus": 3.084
+   }
+  },
+  {
+   "set": "motivating",
+   "circuit": "VDFixed",
+   "label": "safe",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "unique",
+    "determinants": null,
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.177,
+    "two-copy": 0.786,
+    "determinants": 0.269,
+    "full": 1.054,
+    "picus": 1.288
+   }
+  },
+  {
+   "set": "motivating",
+   "circuit": "ValidateDecodingBuggy",
+   "label": "underconstrained-verified",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "pair",
+    "determinants": "pair",
+    "full": "pair",
+    "picus": "pair",
+    "zkfuzz (all seeds)": "pair"
+   },
+   "seconds": {
+    "propagation": 0.347,
+    "two-copy": 0.385,
+    "determinants": 0.359,
+    "full": 0.359,
+    "picus": 1.068
+   }
+  },
+  {
+   "set": "motivating",
+   "circuit": "ValidateDecodingFixed",
+   "label": "safe",
+   "verdicts": {
+    "propagation": null,
+    "two-copy": "unique",
+    "determinants": null,
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.376,
+    "two-copy": 0.453,
+    "determinants": 0.363,
+    "full": 0.84,
+    "picus": 1.097
+   }
+  },
+  {
+   "set": "motivating",
+   "circuit": "adder",
+   "label": "safe",
+   "verdicts": {
+    "propagation": "unique",
+    "two-copy": "unique",
+    "determinants": "unique",
+    "full": "unique",
+    "picus": "unique",
+    "zkfuzz (all seeds)": null
+   },
+   "seconds": {
+    "propagation": 0.36,
+    "two-copy": 0.347,
+    "determinants": 0.387,
+    "full": 0.387,
+    "picus": 1.056
+   }
+  }
+ ]
+}

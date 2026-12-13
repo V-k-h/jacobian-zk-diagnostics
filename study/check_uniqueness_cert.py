@@ -14,10 +14,17 @@ named in the certificate, whose SHA-256 must match), and replays the derivation:
   bit step    each bit's matched row is b(b - 1) = 0 up to scaling; the recomposition row is linear,
               its bit coefficients are u 2^k with one unit u and distinct k, sum of 2^(k - k_min) < p,
               and its other wires are determined.
+  two-copy    the shared rows involve only determined wires; the checker writes its own SMT-LIB query
+              (determined wires shared, every other wire in two copies, the listed rows asserted in
+              each copy, the shared rows once, the copies differing on the block) and, with --solve,
+              requires cvc5 to answer unsat; without --solve the step is counted as trusted. Unsat
+              means no two satisfying assignments agree on the determined wires and differ on the
+              block, since the rows used are a subset of the circuit.
 
-The certificate is accepted when every wire ends determined. Output: one JSON line.
+The certificate is accepted when every wire ends determined, or, when it names targets, every
+target does. Output: one JSON line.
 
-Usage: check_uniqueness_cert.py [--exports DIR] <certificate.json[.gz]>...
+Usage: check_uniqueness_cert.py [--exports DIR] [--solve] <certificate.json[.gz]>...
 
 A certificate whose export is absent is reported as skipped. Exit status 1 if any is rejected.
 """
@@ -28,6 +35,7 @@ import os
 import sys
 
 EXPORTS = None   # --exports DIR: where the export files named in a certificate live
+SOLVE = False    # --solve: run cvc5 on every two-copy query the checker writes
 
 
 def parse_rows(cert):
@@ -154,6 +162,54 @@ def fold_one(row, one, p):
     return tuple(out)
 
 
+def smt_affine(form, name, p):
+    const, coeff = form
+    terms = [f"(ff.mul (as ff{c} F) {name(j)})" for j, c in sorted(coeff.items()) if c]
+    if const or not terms:
+        terms.append(f"(as ff{const % p} F)")
+    return terms[0] if len(terms) == 1 else "(ff.add " + " ".join(terms) + ")"
+
+
+def two_copy_query(p, rows, copied, shared, determined, block):
+    """SMT-LIB text: determined wires shared, every other wire in copies a and b."""
+    used = set()
+    for i in list(copied) + list(shared):
+        used |= set(rows[i][0][1]) | set(rows[i][1][1]) | set(rows[i][2][1])
+    used |= set(block)
+    out = ["(set-logic QF_FF)", f"(define-sort F () (_ FiniteField {p}))"]
+    for j in sorted(used):
+        out += [f"(declare-const d{j} F)"] if j in determined else \
+               [f"(declare-const a{j} F)", f"(declare-const b{j} F)"]
+    if 0 in used and 0 in determined:     # the R1CS constant-one wire
+        out.append("(assert (= d0 (as ff1 F)))")
+
+    def side(tag):
+        return lambda j: f"d{j}" if j in determined else f"{tag}{j}"
+    for tag, idx in (("a", copied), ("b", copied), ("a", shared)):
+        nm = side(tag)
+        for i in idx:
+            L, R, O = rows[i]
+            out.append(f"(assert (= (ff.mul {smt_affine(L, nm, p)} {smt_affine(R, nm, p)}) "
+                       f"{smt_affine(O, nm, p)}))")
+    diff = [f"(not (= a{j} b{j}))" for j in sorted(block)]
+    out.append(f"(assert (or {' '.join(diff)}))" if len(diff) > 1 else f"(assert {diff[0]})")
+    out.append("(check-sat)")
+    return "\n".join(out) + "\n"
+
+
+def cvc5_unsat(text, seconds=120):
+    import subprocess
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".smt2", delete=False) as fh:
+        fh.write(text)
+    try:
+        r = subprocess.run(["cvc5", f"--tlimit={seconds * 1000}", fh.name], capture_output=True,
+                           text=True, timeout=seconds + 30)
+        return r.stdout.strip().split("\n")[0] == "unsat"
+    finally:
+        os.unlink(fh.name)
+
+
 def check(cert):
     p, rows = parse_rows(cert)
     one = cert.get("one")
@@ -163,7 +219,23 @@ def check(cert):
     refs = {tuple(r["columns"]): r for r in cert["refutations"]}
     trusted = 0
     euclid = 0
+    solved = 0
     for st in cert["steps"]:
+        if st["kind"] == "two-copy":
+            block = set(st["block"])
+            assert all(0 <= i < len(rows) for i in st["rows"] + st["shared_rows"]), "row index out of range"
+            for i in st["shared_rows"]:
+                sup = support(rows[i]) - ({one} if one is not None else set())
+                assert sup <= determined, f"shared row {i} uses an undetermined wire"
+            assert not block & determined, "two-copy block already determined"
+            q = two_copy_query(p, rows, st["rows"], st["shared_rows"], determined, block)
+            if SOLVE:
+                assert cvc5_unsat(q), f"two-copy block {sorted(block)[:4]}: cvc5 does not answer unsat"
+                solved += 1
+            else:
+                trusted += 1
+            determined |= block
+            continue
         if st["kind"] == "block":
             cols = st["columns"]
             own = set(cols)
@@ -241,16 +313,25 @@ def check(cert):
     every = set(range(n)) - ({one} if one is not None else set())
     if "rows" in cert:            # circom forms fold wire 0 into the constants
         every -= {0} - set(cert["fixed"])
+    if "targets" in cert:
+        every = set(cert["targets"])
     missing = every - determined
-    return {"relation": cert["relation"], "accepted": not missing, "undetermined": len(missing),
-            "steps": len(cert["steps"]), "euclid_refutations": euclid, "trusted_cvc5": trusted}
+    out = {"relation": cert["relation"], "accepted": not missing, "undetermined": len(missing),
+           "steps": len(cert["steps"]), "euclid_refutations": euclid, "trusted_cvc5": trusted}
+    if "targets" in cert:
+        out.update(targets=len(cert["targets"]), two_copy_solved=solved)
+    return out
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if args and args[0] == "--exports":
-        EXPORTS = args[1]
-        args = args[2:]
+    while args and args[0] in ("--exports", "--solve"):
+        if args[0] == "--exports":
+            EXPORTS = args[1]
+            args = args[2:]
+        else:
+            SOLVE = True
+            args = args[1:]
     rejected = 0
     for name in args:
         opener = gzip.open if name.endswith(".gz") else open

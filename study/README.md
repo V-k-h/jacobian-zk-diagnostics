@@ -95,6 +95,43 @@ non-uniqueness pairs.
   added preconditions, as a patched control for the corpus: no verified pair on any of its 73
   circuits; the 12 circomlib circuits with a corpus pair keep their satisfiable conditions, none of
   which completes to a pair; 38 proved globally unique, as in the corpus.
+- block_two_copy.py: block-local two-copy queries on top of the rank-drop fixpoint (prototype). A
+  block joins the determined set when cvc5 finds no two assignments that share it, satisfy the rows
+  over it, the block and a hop neighbourhood, and differ on the block; only the outputs must end
+  determined. `--whole` and `--hybrid H` are the ablations of locality_experiment.py; `--cert-dir`
+  writes certificates that check_uniqueness_cert.py replays (`--solve` reruns every two-copy query
+  from its own encoding; without it those steps count as trusted). results/block-two-copy-corpus.json
+  (commit bfcb945, `--corpus --skip BabyPbk@babyjub --timeout 20 --budget 180`): no unique verdict on
+  a defective circuit and no pair on a safe one; all 44 safe circuits proved (38 by the locus
+  before); verified pairs on Decoder and VDBuggy, whose Picus counterexamples do not verify, on the
+  Bits2Point and Point2Bits stubs, and on 5 more defects the locus also finds. With the locus, every
+  circuit with a known defect has a verified pair, as do 7 of the 10 solver timeouts; three
+  timeouts of unknown status (Num2Bits_strict, Bits2Point_Strict, Point2Bits_Strict) and BabyAdd
+  stay open. results/certificates-twocopy/: certificates for the 44 safe corpus circuits (the same
+  run with `--cert-dir`); `check_uniqueness_cert.py --solve` accepts all 44 (CHECK.jsonl): 36 need no
+  solver, 8 carry 54 two-copy steps, among them BabyDbl and Pedersen_old, whose locus proofs trust
+  cvc5 on their degeneracy conditions.
+  The budget is strict and per circuit (`--budget`, from the compiled relation on: honest witness,
+  decomposition, every query capped at the time left, every pair completion); `--export` runs the
+  same fixpoint on an analyze.py-format relation; `--no-queries` keeps only the solver-free steps.
+- locality_experiment.py: local, whole-system and hybrid two-copy queries and upstream Picus at one
+  budget on the 245 benchmark-distribution circuits the locus reached with a witness. `summarize`
+  counts a verdict only if it was reached within the budget (Picus is killed at it; ours may end a
+  second past it). results/locality-120s.json (+ -runs.tar.gz: local, whole, Picus), 120 s and
+  6 GiB each, 2 workers: local 153 (118 with no query), Picus 153, both 143, whole 148; block queries
+  of at most 153 rows decide 7 that the whole-system ones do not, which decide 2 others; no
+  conflicting verdict. The 29 whole-system runs over the 420 s watchdog are the largest circuits.
+- pipeline_ablation.py: the procedure and its parts under one 90 s budget per circuit on the 66
+  corpus circuits, one circuit at a time (propagation = `--no-queries`, two-copy, determinants =
+  rank_drop_locus.py `--budget`, full = determinants then two-copy in the time left), summarized
+  against the 90 s Picus and zkFuzz runs. results/pipeline-ablation-90.json (+ -runs.tar.gz):
+  decided 36 / 53 / 53 / 61, Picus 52, zkFuzz 10; no conflicting verdict.
+  results/pipeline-ablation-90-O1-O2.json: the determinant and full arms with CIRCOM_OPT=--O1 (58,
+  all 44 safe; the two empty stubs lose their private inputs from the witness, EscalarMulAny does
+  not complete) and --O2 (48; private inputs used only in linear rows leave the witness).
+- results/rank-drop-locus-scalarmul.json: the query-aware ScalarMul export at S = 12345, 54321, 1
+  (square, nonsingular, 265 singleton blocks, one 2,135-wire block from the fake-GLV check
+  [s1]G + [s2]q = (0,1)) and S = 0 (rank-deficient at the honest witness).
 - rank_slice.py: rank-delimited slices of an export for a solver (cone, closure, support) and the lift
   of a slice counterexample. results/picus-item9/slices/: Picus on the item-9 slices (90 s and 4 h);
   results/picus-item9/item3-vulnerable-1h.jsonl: Picus on the vulnerable item 3, 1 h.

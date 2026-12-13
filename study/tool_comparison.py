@@ -91,7 +91,10 @@ class Circuit:
 
     def __init__(self, src, circom, td):
         self.src, self.td = src, Path(td)
-        cp = subprocess.run([circom, "--r1cs", "--wasm", "--sym", "--O0", "-o", td, str(src)],
+        # CIRCOM_OPT (--O0 by default, as in the paper) selects circom's simplification level
+        opt = os.environ.get("CIRCOM_OPT", "--O0")
+        assert opt in ("--O0", "--O1", "--O2"), opt
+        cp = subprocess.run([circom, "--r1cs", "--wasm", "--sym", opt, "-o", td, str(src)],
                             capture_output=True, text=True, timeout=300)
         r1cs = list(self.td.glob("*.r1cs"))
         self.ok = cp.returncode == 0 and bool(r1cs)
