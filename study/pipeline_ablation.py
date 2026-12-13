@@ -97,10 +97,13 @@ def run(bench, outdir, budget, arms=("propagation", "two-copy", "determinants", 
 
 def summarize(outfile, outdir, budget):
     out = Path(outdir)
-    picus = {(r["set"], r["circuit"]): r for r in json.load(open(HERE / "results/tool-comparison-90-picus.json"))["results"]}
+    # the baselines rerun one circuit at a time (-solo), as the arms here; else the concurrent runs
+    res = lambda stem: HERE / "results" / (stem + "-solo.json" if (HERE / "results" / (stem + "-solo.json")).exists()
+                                          else stem + ".json")
+    picus = {(r["set"], r["circuit"]): r for r in json.load(open(res("tool-comparison-90-picus")))["results"]}
     fuzz = {}
     for s in (1, 2, 3):
-        for r in json.load(open(HERE / f"results/tool-comparison-90-zkfuzz-s{s}.json"))["results"]:
+        for r in json.load(open(res(f"tool-comparison-90-zkfuzz-s{s}")))["results"]:
             fuzz.setdefault((r["set"], r["circuit"]), []).append(r)
     rows = []
     for r in population():
@@ -120,7 +123,8 @@ def summarize(outfile, outdir, budget):
         secs = {"propagation": prop.get("wall_seconds"), "two-copy": tc.get("wall_seconds"),
                 "determinants": det.get("wall_seconds"),
                 "full": (det.get("wall_seconds") or 0) + (ftc.get("wall_seconds") or 0),
-                "picus": pk.get("seconds")}
+                "picus": pk.get("seconds"),
+                "zkfuzz (all seeds)": sum((z.get("seconds") or 0) for z in zs) / max(1, len(zs))}
         rows.append({"set": k[0], "circuit": k[1], "label": r["label"], "verdicts": v, "seconds": secs})
     arms = ["propagation", "two-copy", "determinants", "full", "picus", "zkfuzz (all seeds)"]
     table = {}

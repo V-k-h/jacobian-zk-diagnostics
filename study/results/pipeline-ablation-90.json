@@ -100,7 +100,7 @@
     "open": 2
    },
    "decided": 52,
-   "wall_seconds": 1132.1
+   "wall_seconds": 1062.1
   },
   "zkfuzz (all seeds)": {
    "safe": {
@@ -121,7 +121,7 @@
     "pair": 2
    },
    "decided": 10,
-   "wall_seconds": null
+   "wall_seconds": 1556.3
   }
  },
  "decided_by_one_not_other": {
@@ -574,7 +574,8 @@
     "two-copy": 0.172,
     "determinants": 0.176,
     "full": 0.176,
-    "picus": 1.079
+    "picus": 1.145,
+    "zkfuzz (all seeds)": 1.1423333333333332
    }
   },
   {
@@ -594,7 +595,8 @@
     "two-copy": 42.283,
     "determinants": 21.283,
     "full": 63.538000000000004,
-    "picus": 41.125
+    "picus": 41.107,
+    "zkfuzz (all seeds)": 18.293333333333333
    }
   },
   {
@@ -614,7 +616,8 @@
     "two-copy": 0.354,
     "determinants": 0.25,
     "full": 0.25,
-    "picus": 1.222
+    "picus": 1.232,
+    "zkfuzz (all seeds)": 18.996
    }
   },
   {
@@ -634,7 +637,8 @@
     "two-copy": 91.317,
     "determinants": 92.799,
     "full": 92.799,
-    "picus": 90.076
+    "picus": 24.639,
+    "zkfuzz (all seeds)": 90.08466666666668
    }
   },
   {
@@ -654,7 +658,8 @@
     "two-copy": 0.344,
     "determinants": 0.433,
     "full": 0.433,
-    "picus": 1.278
+    "picus": 1.454,
+    "zkfuzz (all seeds)": 11.196333333333333
    }
   },
   {
@@ -674,7 +679,8 @@
     "two-copy": 0.384,
     "determinants": 0.392,
     "full": 0.392,
-    "picus": 1.186
+    "picus": 1.179,
+    "zkfuzz (all seeds)": 12.314333333333332
    }
   },
   {
@@ -694,7 +700,8 @@
     "two-copy": 91.187,
     "determinants": 0.312,
     "full": 0.312,
-    "picus": 90.086
+    "picus": 90.105,
+    "zkfuzz (all seeds)": 0.04700000000000001
    }
   },
   {
@@ -714,7 +721,8 @@
     "two-copy": 0.184,
     "determinants": 0.192,
     "full": 0.192,
-    "picus": 1.119
+    "picus": 1.104,
+    "zkfuzz (all seeds)": 2.2183333333333333
    }
   },
   {
@@ -734,7 +742,8 @@
     "two-copy": 0.422,
     "determinants": 3.37,
     "full": 3.37,
-    "picus": 1.136
+    "picus": 1.095,
+    "zkfuzz (all seeds)": 90.00233333333334
    }
   },
   {
@@ -754,7 +763,8 @@
     "two-copy": 0.224,
     "determinants": 0.191,
     "full": 0.393,
-    "picus": 1.152
+    "picus": 1.156,
+    "zkfuzz (all seeds)": 0.02033333333333333
    }
   },
   {
@@ -774,7 +784,8 @@
     "two-copy": 91.292,
     "determinants": 61.498,
     "full": 91.324,
-    "picus": 90.103
+    "picus": 90.075,
+    "zkfuzz (all seeds)": 1.529
    }
   },
   {
@@ -794,7 +805,8 @@
     "two-copy": 0.42,
     "determinants": 3.094,
     "full": 3.094,
-    "picus": 1.071
+    "picus": 1.074,
+    "zkfuzz (all seeds)": 90.00233333333334
    }
   },
   {
@@ -814,7 +826,8 @@
     "two-copy": 0.283,
     "determinants": 0.194,
     "full": 0.479,
-    "picus": 1.1
+    "picus": 1.137,
+    "zkfuzz (all seeds)": 0.016
    }
   },
   {
@@ -834,7 +847,8 @@
     "two-copy": 0.241,
     "determinants": 0.225,
     "full": 0.225,
-    "picus": 1.089
+    "picus": 1.117,
+    "zkfuzz (all seeds)": 0.5513333333333333
    }
   },
   {
@@ -854,7 +868,8 @@
     "two-copy": 91.184,
     "determinants": 57.049,
     "full": 57.049,
-    "picus": 90.106
+    "picus": 90.106,
+    "zkfuzz (all seeds)": 90.00133333333333
    }
   },
   {
@@ -874,7 +889,8 @@
     "two-copy": 0.168,
     "determinants": 0.183,
     "full": 0.183,
-    "picus": 1.135
+    "picus": 1.08,
+    "zkfuzz (all seeds)": 3.389
    }
   },
   {
@@ -894,7 +910,8 @@
     "two-copy": 0.397,
     "determinants": 0.469,
     "full": 0.469,
-    "picus": 1.146
+    "picus": 1.068,
+    "zkfuzz (all seeds)": 0.14633333333333334
    }
   },
   {
@@ -914,7 +931,8 @@
     "two-copy": 0.356,
     "determinants": 0.419,
     "full": 0.419,
-    "picus": 1.14
+    "picus": 1.074,
+    "zkfuzz (all seeds)": 0.047999999999999994
    }
   },
   {
@@ -934,7 +952,8 @@
     "two-copy": 0.276,
     "determinants": 0.214,
     "full": 0.497,
-    "picus": 1.188
+    "picus": 1.125,
+    "zkfuzz (all seeds)": 5.733666666666667
    }
   },
   {
@@ -954,7 +973,8 @@
     "two-copy": 0.271,
     "determinants": 0.207,
     "full": 0.45599999999999996,
-    "picus": 1.233
+    "picus": 1.143,
+    "zkfuzz (all seeds)": 3.8466666666666662
    }
   },
   {
@@ -974,7 +994,8 @@
     "two-copy": 0.353,
     "determinants": 0.395,
     "full": 0.395,
-    "picus": 1.15
+    "picus": 1.052,
+    "zkfuzz (all seeds)": 0.08366666666666667
    }
   },
   {
@@ -994,7 +1015,8 @@
     "two-copy": 0.34,
     "determinants": 0.395,
     "full": 0.395,
-    "picus": 1.152
+    "picus": 1.069,
+    "zkfuzz (all seeds)": 6.884666666666667
    }
   },
   {
@@ -1014,7 +1036,8 @@
     "two-copy": 0.169,
     "determinants": 0.182,
     "full": 0.182,
-    "picus": 1.138
+    "picus": 1.063,
+    "zkfuzz (all seeds)": 13.756666666666668
    }
   },
   {
@@ -1034,7 +1057,8 @@
     "two-copy": 0.171,
     "determinants": 0.186,
     "full": 0.186,
-    "picus": 1.142
+    "picus": 1.053,
+    "zkfuzz (all seeds)": 12.455333333333334
    }
   },
   {
@@ -1054,7 +1078,8 @@
     "two-copy": 0.171,
     "determinants": 0.181,
     "full": 0.181,
-    "picus": 1.139
+    "picus": 1.08,
+    "zkfuzz (all seeds)": 37.818000000000005
    }
   },
   {
@@ -1074,7 +1099,8 @@
     "two-copy": 0.204,
     "determinants": 0.234,
     "full": 0.234,
-    "picus": 1.178
+    "picus": 1.116,
+    "zkfuzz (all seeds)": 0.011666666666666665
    }
   },
   {
@@ -1094,7 +1120,8 @@
     "two-copy": 0.26,
     "determinants": 0.21,
     "full": 0.21,
-    "picus": 1.261
+    "picus": 1.181,
+    "zkfuzz (all seeds)": 0.006666666666666667
    }
   },
   {
@@ -1114,7 +1141,8 @@
     "two-copy": 0.394,
     "determinants": 0.248,
     "full": 0.248,
-    "picus": 1.31
+    "picus": 1.25,
+    "zkfuzz (all seeds)": 0.009
    }
   },
   {
@@ -1134,7 +1162,8 @@
     "two-copy": 0.168,
     "determinants": 0.172,
     "full": 0.172,
-    "picus": 1.142
+    "picus": 1.081,
+    "zkfuzz (all seeds)": 3.432
    }
   },
   {
@@ -1154,7 +1183,8 @@
     "two-copy": 0.179,
     "determinants": 0.172,
     "full": 0.172,
-    "picus": 1.15
+    "picus": 1.065,
+    "zkfuzz (all seeds)": 31.462999999999997
    }
   },
   {
@@ -1174,7 +1204,8 @@
     "two-copy": 0.171,
     "determinants": 0.181,
     "full": 0.181,
-    "picus": 1.141
+    "picus": 1.063,
+    "zkfuzz (all seeds)": 3.7279999999999998
    }
   },
   {
@@ -1194,7 +1225,8 @@
     "two-copy": 0.173,
     "determinants": 0.172,
     "full": 0.172,
-    "picus": 1.137
+    "picus": 1.068,
+    "zkfuzz (all seeds)": 12.897
    }
   },
   {
@@ -1214,7 +1246,8 @@
     "two-copy": 0.188,
     "determinants": 0.179,
     "full": 0.179,
-    "picus": 1.146
+    "picus": 1.071,
+    "zkfuzz (all seeds)": 31.70566666666667
    }
   },
   {
@@ -1234,7 +1267,8 @@
     "two-copy": 0.184,
     "determinants": 0.188,
     "full": 0.188,
-    "picus": 1.152
+    "picus": 1.069,
+    "zkfuzz (all seeds)": 80.479
    }
   },
   {
@@ -1254,7 +1288,8 @@
     "two-copy": 0.606,
     "determinants": 0.371,
     "full": 1.013,
-    "picus": 1.138
+    "picus": 1.053,
+    "zkfuzz (all seeds)": 12.336666666666666
    }
   },
   {
@@ -1274,7 +1309,8 @@
     "two-copy": 0.193,
     "determinants": 0.198,
     "full": 0.198,
-    "picus": 1.138
+    "picus": 1.062,
+    "zkfuzz (all seeds)": 3.5376666666666665
    }
   },
   {
@@ -1294,7 +1330,8 @@
     "two-copy": 0.181,
     "determinants": 0.178,
     "full": 0.178,
-    "picus": 1.139
+    "picus": 1.072,
+    "zkfuzz (all seeds)": 3.7343333333333333
    }
   },
   {
@@ -1314,7 +1351,8 @@
     "two-copy": 0.166,
     "determinants": 0.183,
     "full": 0.183,
-    "picus": 1.154
+    "picus": 1.069,
+    "zkfuzz (all seeds)": 10.132
    }
   },
   {
@@ -1334,7 +1372,8 @@
     "two-copy": 0.173,
     "determinants": 0.187,
     "full": 0.187,
-    "picus": 1.133
+    "picus": 1.078,
+    "zkfuzz (all seeds)": 21.377
    }
   },
   {
@@ -1354,7 +1393,8 @@
     "two-copy": 0.182,
     "determinants": 0.184,
     "full": 0.184,
-    "picus": 1.126
+    "picus": 1.064,
+    "zkfuzz (all seeds)": 52.28
    }
   },
   {
@@ -1374,7 +1414,8 @@
     "two-copy": 0.169,
     "determinants": 0.182,
     "full": 0.182,
-    "picus": 1.128
+    "picus": 1.077,
+    "zkfuzz (all seeds)": 1.3840000000000001
    }
   },
   {
@@ -1394,7 +1435,8 @@
     "two-copy": 0.172,
     "determinants": 0.176,
     "full": 0.176,
-    "picus": 1.135
+    "picus": 1.054,
+    "zkfuzz (all seeds)": 1.8133333333333332
    }
   },
   {
@@ -1414,7 +1456,8 @@
     "two-copy": 0.173,
     "determinants": 0.182,
     "full": 0.182,
-    "picus": 1.143
+    "picus": 1.056,
+    "zkfuzz (all seeds)": 1.3673333333333335
    }
   },
   {
@@ -1434,7 +1477,8 @@
     "two-copy": 0.329,
     "determinants": 0.416,
     "full": 0.416,
-    "picus": 1.153
+    "picus": 1.071,
+    "zkfuzz (all seeds)": 3.9443333333333332
    }
   },
   {
@@ -1454,7 +1498,8 @@
     "two-copy": 0.604,
     "determinants": 0.402,
     "full": 0.986,
-    "picus": 1.249
+    "picus": 1.16,
+    "zkfuzz (all seeds)": 9.286
    }
   },
   {
@@ -1474,7 +1519,8 @@
     "two-copy": 91.224,
     "determinants": 30.547,
     "full": 91.302,
-    "picus": 90.097
+    "picus": 90.107,
+    "zkfuzz (all seeds)": 90.00266666666666
    }
   },
   {
@@ -1494,7 +1540,8 @@
     "two-copy": 0.18,
     "determinants": 0.193,
     "full": 0.193,
-    "picus": 1.153
+    "picus": 1.048,
+    "zkfuzz (all seeds)": 1.6476666666666666
    }
   },
   {
@@ -1514,7 +1561,8 @@
     "two-copy": 91.199,
     "determinants": 6.568,
     "full": 6.568,
-    "picus": 37.115
+    "picus": 34.433,
+    "zkfuzz (all seeds)": 90.00233333333334
    }
   },
   {
@@ -1534,7 +1582,8 @@
     "two-copy": 0.472,
     "determinants": 0.279,
     "full": 0.279,
-    "picus": 1.471
+    "picus": 1.451,
+    "zkfuzz (all seeds)": 1.2469999999999999
    }
   },
   {
@@ -1554,7 +1603,8 @@
     "two-copy": 4.355,
     "determinants": 0.412,
     "full": 4.688,
-    "picus": 1.105
+    "picus": 1.142,
+    "zkfuzz (all seeds)": 0.021333333333333333
    }
   },
   {
@@ -1574,7 +1624,8 @@
     "two-copy": 91.265,
     "determinants": 69.364,
     "full": 90.905,
-    "picus": 90.105
+    "picus": 90.107,
+    "zkfuzz (all seeds)": 90.00366666666666
    }
   },
   {
@@ -1594,7 +1645,8 @@
     "two-copy": 0.652,
     "determinants": 0.624,
     "full": 0.624,
-    "picus": 1.088
+    "picus": 1.088,
+    "zkfuzz (all seeds)": 90.00333333333333
    }
   },
   {
@@ -1614,7 +1666,8 @@
     "two-copy": 91.182,
     "determinants": 91.271,
     "full": 91.271,
-    "picus": 90.08
+    "picus": 90.106,
+    "zkfuzz (all seeds)": 90.00266666666666
    }
   },
   {
@@ -1634,7 +1687,8 @@
     "two-copy": 91.191,
     "determinants": 43.498,
     "full": 43.498,
-    "picus": 90.097
+    "picus": 90.082,
+    "zkfuzz (all seeds)": 73.15933333333334
    }
   },
   {
@@ -1654,7 +1708,8 @@
     "two-copy": 91.193,
     "determinants": 91.264,
     "full": 91.264,
-    "picus": 90.105
+    "picus": 90.106,
+    "zkfuzz (all seeds)": 90.00266666666666
    }
   },
   {
@@ -1674,7 +1729,8 @@
     "two-copy": 0.232,
     "determinants": 0.243,
     "full": 0.243,
-    "picus": 1.041
+    "picus": 1.056,
+    "zkfuzz (all seeds)": 2.223666666666667
    }
   },
   {
@@ -1694,7 +1750,8 @@
     "two-copy": 0.447,
     "determinants": 3.293,
     "full": 3.293,
-    "picus": 1.067
+    "picus": 1.07,
+    "zkfuzz (all seeds)": 90.00266666666666
    }
   },
   {
@@ -1714,7 +1771,8 @@
     "two-copy": 0.172,
     "determinants": 0.174,
     "full": 0.174,
-    "picus": 1.038
+    "picus": 1.074,
+    "zkfuzz (all seeds)": 2.744666666666667
    }
   },
   {
@@ -1734,7 +1792,8 @@
     "two-copy": 91.18,
     "determinants": 0.741,
     "full": 0.741,
-    "picus": 90.079
+    "picus": 90.038,
+    "zkfuzz (all seeds)": 0.672
    }
   },
   {
@@ -1754,7 +1813,8 @@
     "two-copy": 91.184,
     "determinants": 0.763,
     "full": 0.763,
-    "picus": 90.076
+    "picus": 90.061,
+    "zkfuzz (all seeds)": 0.6903333333333332
    }
   },
   {
@@ -1774,7 +1834,8 @@
     "two-copy": 0.171,
     "determinants": 0.181,
     "full": 0.181,
-    "picus": 1.037
+    "picus": 1.051,
+    "zkfuzz (all seeds)": 2.078
    }
   },
   {
@@ -1794,7 +1855,8 @@
     "two-copy": 12.473,
     "determinants": 0.254,
     "full": 12.558,
-    "picus": 3.084
+    "picus": 3.121,
+    "zkfuzz (all seeds)": 5.247
    }
   },
   {
@@ -1814,7 +1876,8 @@
     "two-copy": 0.786,
     "determinants": 0.269,
     "full": 1.054,
-    "picus": 1.288
+    "picus": 1.294,
+    "zkfuzz (all seeds)": 25.425666666666668
    }
   },
   {
@@ -1834,7 +1897,8 @@
     "two-copy": 0.385,
     "determinants": 0.359,
     "full": 0.359,
-    "picus": 1.068
+    "picus": 1.124,
+    "zkfuzz (all seeds)": 0.025333333333333333
    }
   },
   {
@@ -1854,7 +1918,8 @@
     "two-copy": 0.453,
     "determinants": 0.363,
     "full": 0.84,
-    "picus": 1.097
+    "picus": 1.129,
+    "zkfuzz (all seeds)": 7.9319999999999995
    }
   },
   {
@@ -1874,7 +1939,8 @@
     "two-copy": 0.347,
     "determinants": 0.387,
     "full": 0.387,
-    "picus": 1.056
+    "picus": 1.067,
+    "zkfuzz (all seeds)": 7.636
    }
   }
  ]
