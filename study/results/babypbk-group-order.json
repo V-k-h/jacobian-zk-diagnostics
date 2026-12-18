@@ -1,0 +1,29 @@
+{
+ "l_prime": true,
+ "BASE8_on_curve": true,
+ "BASE8_order_l": true,
+ "segments": [
+  {
+   "segment": 0,
+   "bits": 249,
+   "windows": 83,
+   "base_log2": 0
+  },
+  {
+   "segment": 1,
+   "bits": 4,
+   "windows": 2,
+   "base_log2": 249
+  }
+ ],
+ "adders_never_equal_points": true,
+ "opposite_points_reachable_at": [
+  {
+   "segment": 0,
+   "adder": 82
+  }
+ ],
+ "table_constants_checked": 597,
+ "table_constants_mismatched": [],
+ "table_constants_ok": true
+}

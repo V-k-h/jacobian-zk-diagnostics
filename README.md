@@ -61,6 +61,9 @@ certificates; the first build compiles mathlib and takes a while).
 | Section 11, Table rankdrop (left half), Figure 1: rank-drop loci on the corpus | `make locus` → `study/rank_drop_locus.py --corpus` |
 | Proposition twocopy on the corpus: 44 safe circuits proved, Decoder and VDBuggy exhibited | `make twocopy` → `study/block_two_copy.py --corpus`, `study/check_uniqueness_cert.py --solve` |
 | Table rankdrop (right half): the ablation under one 90 s budget; circom --O1/--O2 | `make ablation` → `study/pipeline_ablation.py` (`CIRCOM_OPT=--O1` for the other levels) |
+| Section 11.1: integer lifting, F_p-root refutations, group-law labels (all 66 corpus circuits decided; BabyAdd, BabyPbk, the strict decompositions) | `make fpec` → `study/block_two_copy.py --intlift --constants --fp-certs --ec`, `study/check_uniqueness_cert.py --solve` |
+| Section 11.1: degree-propagated counts (all 26 corpus pairs) | `study/rank_drop_locus.py --degprop` |
+| Checker soundness controls (forged certificates rejected; Pocklington certificates) | `make check` → `study/test_checker_soundness.py`, `study/results/prime-certificates.json` |
 | Table rankdrop, ConsCS column | `study/conscs_comparison.py <ConsCS checkout> <python> <benchmarks>` (ConsCS 23ec8a8 with sympy 1.11.1, z3-solver 4.12.1, pyyaml) |
 | Section 11.1, the remaining Picus benchmarks: block-local vs whole-system queries vs Picus at 120 s | `make locality` → `study/locality_experiment.py` |
 | Section 11.1, Limits: the query-aware ScalarMul export | `make study` → `study/rank_drop_locus.py --export` |

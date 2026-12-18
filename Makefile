@@ -1,7 +1,7 @@
 # One-command reproduction entry points. `make check` is dependency-free
 # (Python 3 stdlib); everything else states its requirements.
 
-.PHONY: check tables study advisory locus twocopy ablation locality lean all
+.PHONY: check tables study advisory locus twocopy fpec ablation locality lean all
 
 # Fast self-contained verification: no Go, no network. Runs the exhaustive
 # F_3/F_257 self-tests of the reference checker, the parabola- and
@@ -15,6 +15,9 @@ check:
 	python3 papers/reproducer/toy_hint_gadget.py
 	python3 papers/reproducer/taxonomy_runs.py
 	python3 study/check_uniqueness_cert.py study/results/certificates/*.cert.json.gz
+	python3 study/check_uniqueness_cert.py study/results/certificates-fp/*.cert.json.gz
+	python3 study/test_checker_soundness.py
+	python3 study/test_intlift_bdd.py
 
 # Every measured table of the main evaluation (requires Go; fetches gnark
 # v0.14.0 through the module system on first run).
@@ -60,6 +63,19 @@ twocopy:
 	  --skip BabyPbk@babyjub --timeout 20 --budget 180 --cert-dir results/certificates-twocopy \
 	  --out results/block-two-copy-corpus.json
 	python3 study/check_uniqueness_cert.py --solve study/results/certificates-twocopy/*.twocopy.cert.json.gz
+
+# Section 11.1: integer lifting, F_p-root refutations and group-law labels decide every corpus
+# circuit (49 uniqueness certificates, accepted with no trusted step), and the locus certificates
+# with F_p-root refutations in place of cvc5 verdicts. BabyPbk takes about 132 s.
+fpec:
+	cd study && python3 block_two_copy.py --circom $(CIRCOM) --bench $(PICUS)/benchmarks --corpus \
+	  --intlift --constants --fp-certs --ec 168698,1,2736030358979909402780800718157159386076813972158567259200215660948447373041 --timeout 20 --budget 180 \
+	  --cert-dir results/certificates-fp-ec --out results/fp-ec-corpus.json
+	python3 study/check_uniqueness_cert.py --solve study/results/certificates-fp-ec/*.cert.json.gz
+	cd study && python3 rank_drop_locus.py --circom $(CIRCOM) --bench $(PICUS)/benchmarks --corpus \
+	  --skip BabyPbk@babyjub --timeout 20 --fp-certs --cert-dir results/certificates-fp \
+	  --out results/rank-drop-locus-corpus-fp.json
+	python3 study/check_uniqueness_cert.py study/results/certificates-fp/*.cert.json.gz
 
 # Table rankdrop, right half: the procedure and its parts under one 90 s budget per circuit, one
 # circuit at a time, against the 90 s Picus and zkFuzz runs of study/tool_comparison.py.

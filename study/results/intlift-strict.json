@@ -1,0 +1,1580 @@
+{
+ "settings": "block_two_copy.py --intlift --timeout 20 --budget 1800 --cert-dir; the three strict decompositions, 1 core, 32 GiB (cluster node)",
+ "results": [
+  {
+   "circuit": "Bits2Point_Strict@pointbits",
+   "rows": 2589,
+   "wires": 2838,
+   "outputs": 2,
+   "honest_nullity": 0,
+   "W0": 1035,
+   "W0_constant": 5,
+   "uncovered_wires": 0,
+   "intlift_alias": {
+    "2322": {
+     "status": "unsat",
+     "seconds": 17.047,
+     "nodes": 4001437,
+     "dropped_rows": 267
+    }
+   },
+   "two_copy_steps": [
+    {
+     "block": [
+      2062
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "shared_rows": 0,
+     "seconds": 0.041
+    },
+    {
+     "intlift": "other-root",
+     "wire": "main.babyCheck.x",
+     "block": 3,
+     "seconds": 38.147,
+     "nodes": 9186788
+    },
+    {
+     "intlift": "bdd-alias",
+     "bits": 254,
+     "row": 2322,
+     "seconds": 17.047
+    },
+    {
+     "intlift": "bits",
+     "bits": 135,
+     "row": 2588
+    }
+   ],
+   "variant": "local",
+   "queries": {
+    "count": 135,
+    "max_rows": 1,
+    "mean_rows": 1.0,
+    "solver_seconds": 6.655,
+    "by_status": {
+     "unsat": 1,
+     "sat": 134,
+     "unknown": 0,
+     "timeout": 0
+    },
+    "fixpoint_seconds": 62.746
+   },
+   "outputs_determined": "2/2",
+   "proved_outputs_unique": true,
+   "undetermined_wires": [
+    "main.aliasCheckX.compConstant.num2bits.in",
+    "main.aliasCheckX.compConstant.num2bits.out[0]",
+    "main.aliasCheckX.compConstant.num2bits.out[100]",
+    "main.aliasCheckX.compConstant.num2bits.out[101]",
+    "main.aliasCheckX.compConstant.num2bits.out[102]",
+    "main.aliasCheckX.compConstant.num2bits.out[103]",
+    "main.aliasCheckX.compConstant.num2bits.out[104]",
+    "main.aliasCheckX.compConstant.num2bits.out[105]",
+    "main.aliasCheckX.compConstant.num2bits.out[106]",
+    "main.aliasCheckX.compConstant.num2bits.out[107]",
+    "main.aliasCheckX.compConstant.num2bits.out[108]",
+    "main.aliasCheckX.compConstant.num2bits.out[109]"
+   ],
+   "pairs": [
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[126]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[125]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[124]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[123]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[122]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[121]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[120]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[119]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[118]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[117]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[116]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[115]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[114]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[113]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[112]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[111]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[110]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[109]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[108]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[107]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[106]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[105]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[104]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[103]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[102]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[101]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[100]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[99]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[98]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[97]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[96]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[95]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[94]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[93]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[92]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[91]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[90]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[89]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[88]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[87]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[86]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[85]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[84]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[83]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[82]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[81]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[80]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[79]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[78]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[77]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[76]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[75]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[74]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[73]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[72]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[71]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[70]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[69]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[68]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[67]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[66]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[65]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[64]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[63]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[62]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[61]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[60]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[59]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[58]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[57]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[56]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[55]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[54]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[53]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[52]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[51]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[50]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[49]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[48]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[47]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[46]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[45]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[44]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[43]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[42]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[41]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[40]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[39]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[38]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[37]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[36]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[35]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[34]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[33]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[32]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[31]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[30]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[29]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[28]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[27]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[26]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[25]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[24]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[23]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[22]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[21]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[20]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[19]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[18]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[17]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[16]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[15]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[14]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[13]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[12]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[11]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[10]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[9]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[8]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[7]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[6]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[5]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[4]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[3]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[2]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[1]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[0]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[134]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[133]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[132]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[131]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[130]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[129]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    },
+    {
+     "block": [
+      "main.aliasCheckX.compConstant.num2bits.out[128]"
+     ],
+     "hop": 0,
+     "aux": 0,
+     "rows": 1,
+     "cone": 0,
+     "pair_check": "pair-violates-constraints"
+    }
+   ],
+   "certificate": {
+    "steps": 1923,
+    "two_copy": 763
+   },
+   "status": "unique",
+   "budget_seconds_used": 193.825,
+   "set": "circomlib-cff5ab6",
+   "seconds": 194.32
+  },
+  {
+   "circuit": "Num2Bits_strict@bitify",
+   "rows": 1285,
+   "wires": 1284,
+   "outputs": 254,
+   "honest_nullity": 0,
+   "W0": 3,
+   "W0_constant": 3,
+   "uncovered_wires": 0,
+   "intlift_alias": {
+    "1284": {
+     "status": "unsat",
+     "seconds": 8.567,
+     "nodes": 1926231,
+     "dropped_rows": 0
+    }
+   },
+   "two_copy_steps": [
+    {
+     "intlift": "bdd-alias",
+     "bits": 254,
+     "row": 1284,
+     "seconds": 8.567
+    }
+   ],
+   "variant": "local",
+   "queries": {
+    "count": 0,
+    "max_rows": 0,
+    "mean_rows": 0,
+    "solver_seconds": 0,
+    "by_status": {
+     "unsat": 0,
+     "sat": 0,
+     "unknown": 0,
+     "timeout": 0
+    },
+    "fixpoint_seconds": 8.96
+   },
+   "outputs_determined": "254/254",
+   "proved_outputs_unique": true,
+   "undetermined_wires": [
+    "main.aliasCheck.compConstant.num2bits.in",
+    "main.aliasCheck.compConstant.num2bits.out[0]",
+    "main.aliasCheck.compConstant.num2bits.out[100]",
+    "main.aliasCheck.compConstant.num2bits.out[101]",
+    "main.aliasCheck.compConstant.num2bits.out[102]",
+    "main.aliasCheck.compConstant.num2bits.out[103]",
+    "main.aliasCheck.compConstant.num2bits.out[104]",
+    "main.aliasCheck.compConstant.num2bits.out[105]",
+    "main.aliasCheck.compConstant.num2bits.out[106]",
+    "main.aliasCheck.compConstant.num2bits.out[107]",
+    "main.aliasCheck.compConstant.num2bits.out[108]",
+    "main.aliasCheck.compConstant.num2bits.out[109]"
+   ],
+   "pairs": [],
+   "certificate": {
+    "steps": 892,
+    "two_copy": 762
+   },
+   "status": "unique",
+   "budget_seconds_used": 9.196,
+   "set": "circomlib-cff5ab6",
+   "seconds": 9.53
+  },
+  {
+   "circuit": "Point2Bits_Strict@pointbits",
+   "rows": 2838,
+   "wires": 2834,
+   "outputs": 256,
+   "honest_nullity": 0,
+   "W0": 7,
+   "W0_constant": 6,
+   "uncovered_wires": 0,
+   "intlift_alias": {
+    "2316": {
+     "status": "unsat",
+     "seconds": 17.759,
+     "nodes": 4001437,
+     "dropped_rows": 518
+    },
+    "2571": {
+     "status": "unsat",
+     "seconds": 9.187,
+     "nodes": 2036864,
+     "dropped_rows": 782
+    }
+   },
+   "two_copy_steps": [
+    {
+     "intlift": "bdd-alias",
+     "bits": 254,
+     "row": 2316,
+     "seconds": 17.759
+    },
+    {
+     "intlift": "bdd-alias",
+     "bits": 254,
+     "row": 2571,
+     "seconds": 9.187
+    },
+    {
+     "intlift": "bits",
+     "bits": 135,
+     "row": 2837
+    }
+   ],
+   "variant": "local",
+   "queries": {
+    "count": 0,
+    "max_rows": 0,
+    "mean_rows": 0,
+    "solver_seconds": 0,
+    "by_status": {
+     "unsat": 0,
+     "sat": 0,
+     "unknown": 0,
+     "timeout": 0
+    },
+    "fixpoint_seconds": 27.993
+   },
+   "outputs_determined": "256/256",
+   "proved_outputs_unique": true,
+   "undetermined_wires": [
+    "main.aliasCheckX.compConstant.num2bits.in",
+    "main.aliasCheckX.compConstant.num2bits.out[0]",
+    "main.aliasCheckX.compConstant.num2bits.out[100]",
+    "main.aliasCheckX.compConstant.num2bits.out[101]",
+    "main.aliasCheckX.compConstant.num2bits.out[102]",
+    "main.aliasCheckX.compConstant.num2bits.out[103]",
+    "main.aliasCheckX.compConstant.num2bits.out[104]",
+    "main.aliasCheckX.compConstant.num2bits.out[105]",
+    "main.aliasCheckX.compConstant.num2bits.out[106]",
+    "main.aliasCheckX.compConstant.num2bits.out[107]",
+    "main.aliasCheckX.compConstant.num2bits.out[108]",
+    "main.aliasCheckX.compConstant.num2bits.out[109]"
+   ],
+   "pairs": [],
+   "certificate": {
+    "steps": 1917,
+    "two_copy": 1526
+   },
+   "status": "unique",
+   "budget_seconds_used": 28.456,
+   "set": "circomlib-cff5ab6",
+   "seconds": 28.89
+  }
+ ]
+}

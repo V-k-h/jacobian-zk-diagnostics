@@ -30,6 +30,8 @@ from pathlib import Path
 
 import networkx as nx
 
+import fp_root_cert as fpr
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from analyze import echelon, jacobian  # noqa: E402
 from certificate_checker import rank as dense_rank  # noqa: E402
@@ -308,6 +310,52 @@ def cone_rows(cols, det, col_row, nfix, rows, fixedset):
         picked.add(i)
         want.extend(row_vars(rows[i]))
     return sorted(picked)
+
+
+def cone_rows_depth(cols, det, col_row, nfix, rows, fixedset, depth):
+    """The rows of cone_rows within `depth` matched-row hops of the condition and the block: the
+    local row sets an F_p-root search tries before the whole cone (any row set is sound)."""
+    picked = {col_row[c] - nfix for c in cols}
+    frontier = {j for m in det for j in m} | {k for c in cols for k in row_vars(rows[col_row[c] - nfix])}
+    seen = set(cols)
+    for _ in range(depth):
+        nxt = set()
+        for j in frontier - seen:
+            seen.add(j)
+            if j in fixedset or j not in col_row or col_row[j] - nfix < 0:
+                continue
+            i = col_row[j] - nfix
+            picked.add(i)
+            nxt |= set(row_vars(rows[i]))
+        frontier = nxt
+    return sorted(picked)
+
+
+def _set_one(P, one, p):
+    """Substitute the constant-one wire (if any) by 1."""
+    if one is None:
+        return P
+    out = {}
+    for m, c in P.items():
+        m2 = tuple(j for j in m if j != one)
+        out[m2] = (out.get(m2, 0) + c) % p
+    return {m: c for m, c in out.items() if c}
+
+
+def fp_root_search(c, cr, rows, col_row, nfix, fixedset, p, time_limit, one=None):
+    """F_p-root certificate for condition c: local row sets of growing depth, then the cone cr."""
+    t_end = time.perf_counter() + time_limit
+    tried = set()
+    det = _set_one(c["det"], one, p)
+    for rs in [cone_rows_depth(c["columns"], c["det"], col_row, nfix, rows, fixedset, d) for d in (1, 2, 3)] + [cr]:
+        if tuple(rs) in tried or time.perf_counter() >= t_end:
+            continue
+        tried.add(tuple(rs))
+        fc = fpr.find([det] + [_set_one(row_poly(rows[i], p), one, p) for i in rs], p,
+                      time_limit=max(0.1, t_end - time.perf_counter()))
+        if fc:
+            return dict(fc, rows=list(rs))
+    return None
 
 
 def row_vars(row):
@@ -616,6 +664,167 @@ def rational_curve(rows, blocks, D, col_row, nfix, upstream, param, h, targets, 
             "lower_bound": f"ceil((p - {pole_bound}) / {d0})", "moving_targets": len(moving)}
 
 
+def curve_count_degprop(rows, blocks, D, col_row, nfix, upstream, param, h, targets, p, rng,
+                        max_identity_evals=20000, tries=8):
+    """The counting certificate of rational_curve without expanding the curve (degree propagation).
+
+    Along the same forward completion (param = t, upstream wires constant, every other wire from its
+    1 x 1 block row a_k w_k = b_k, a_k = dL R + L dR - dO and b_k = O - L R at w_k = 0), bound the
+    degrees of numerator and denominator of every wire recursively: for a form F in earlier wires
+    with degree bounds (nu_i, delta_i), m_i(F) is its degree in w_i and eta(F) the maximum over its
+    monomials of sum alpha_i (nu_i - delta_i); then nu_k = sum M_i delta_i + eta(b_k), delta_k =
+    sum M_i delta_i + eta(a_k), M_i = max(m_i(a_k), m_i(b_k)), and the cleared divisor of an active
+    step has degree at most pi_k = sum m_i(a_k) delta_i + eta(a_k) (0 when a_k is constant).  A step
+    whose b_k is the zero form gives w_k = 0.  A step is active when a_k(t0) != 0 at a valid point t0;
+    a step with a_k = b_k = 0 at every sampled point is pinned at h and needs both to vanish
+    identically, checked at (bound + 1) parameter values (else the certificate is refused).  Every row
+    must be the matched row of a block; rows of constant blocks are checked at every sampled point.
+    A target with two valid parameter values giving different values is non-constant (no error), and
+    takes at least ceil((p - Q)/d) values on witnesses with the same conditioned wires, Q = sum pi_k
+    over the active steps, d = max(nu, delta) of the target."""
+    C = nx.condensation(D, scc=[set(b) for b in blocks])
+    order = [sorted(C.nodes[x]["members"]) for x in reversed(list(nx.topological_sort(C)))]
+    n = len(h)
+    steps, const = [], set(upstream)
+    for cols in order:
+        if all(c in const or c == param for c in cols):
+            continue
+        if len(cols) > 1:
+            return {"certified": False, "reason": f"block of size {len(cols)}"}
+        j = cols[0]
+        i = col_row[j] - nfix
+        if i < 0:
+            const.add(j)                          # a fixed wire: its value at h
+            continue
+        (lc, l), (rc, r), (oc, o) = rows[i]
+        if l.get(j, 0) % p and r.get(j, 0) % p:
+            return {"certified": False, "reason": f"row {i} quadratic in its wire"}
+        steps.append((j, i))
+    matched_rows = {col_row[c] - nfix for b in blocks for c in b if col_row[c] - nfix >= 0}
+    if matched_rows != set(range(len(rows))):
+        return {"certified": False, "reason": f"{len(rows) - len(matched_rows)} rows are not matched to a block"}
+
+    # degree propagation (no evaluation needed)
+    nu = {k: 0 for k in const}
+    de = {k: 0 for k in const}
+    nu[param], de[param] = 1, 0
+    pis, bnds, bzero = {}, {}, set()
+
+    def eta_aff(W, c):
+        vals = ([0] if c % p else []) + [nu[k] - de[k] for k in W]
+        return max(vals) if vals else None
+    for j, i in steps:
+        (lc, l), (rc, r), (oc, o) = rows[i]
+        Lw = [k for k, a in l.items() if k != j and a % p]
+        Rw = [k for k, a in r.items() if k != j and a % p]
+        Ow = [k for k, a in o.items() if k != j and a % p]
+        eL, eR, eO = eta_aff(Lw, lc), eta_aff(Rw, rc), eta_aff(Ow, oc)
+        mb, eb = {}, None                         # b_k = O0 - L0 R0
+        if eL is not None and eR is not None:
+            for k in Lw:
+                mb[k] = mb.get(k, 0) + 1
+            for k in Rw:
+                mb[k] = mb.get(k, 0) + 1
+            eb = eL + eR
+        if eO is not None:
+            for k in Ow:
+                mb[k] = max(mb.get(k, 0), 1)
+            eb = eO if eb is None else max(eb, eO)
+        lj, rj, oj = l.get(j, 0) % p, r.get(j, 0) % p, o.get(j, 0) % p
+        ma, ea = {}, None                         # a_k = l_j R0 + r_j L0 - o_j
+        for coef, W, e, c in ((lj, Rw, eR, rc), (rj, Lw, eL, lc)):
+            if coef and e is not None:
+                for k in W:
+                    ma[k] = 1
+                ea = e if ea is None else max(ea, e)
+        if oj:
+            ea = 0 if ea is None else max(ea, 0)
+        if eb is None:                             # b_k is the zero form: w_k = 0 satisfies the row
+            nu[j], de[j], pis[j] = 0, 0, 0
+            bzero.add(j)
+            continue
+        if ea is None:
+            ea = 0
+        M = {k: max(ma.get(k, 0), mb.get(k, 0)) for k in set(ma) | set(mb)}
+        base = sum(M[k] * de[k] for k in M)
+        nu[j], de[j] = base + eb, base + ea
+        pis[j] = 0 if not ma else sum(ma[k] * de[k] for k in ma) + ea
+        bnds[j] = max(sum(mb.get(k, 0) * de[k] for k in mb) + eb, sum(ma.get(k, 0) * de[k] for k in ma) + ea)
+
+    def evaluate(t):
+        x = dict(upstream)
+        for k in const:
+            x.setdefault(k, h[k])
+        x[param] = t % p
+        pinned = []
+        for j, i in steps:
+            if j in bzero:
+                x[j] = 0
+                continue
+            (lc, l), (rc, r), (oc, o) = rows[i]
+            f = lambda c, co: (c + sum(a * x[k] for k, a in co.items() if k != j)) % p
+            L0, R0, O0 = f(lc, l), f(rc, r), f(oc, o)
+            den = (l.get(j, 0) * R0 + r.get(j, 0) * L0 - o.get(j, 0)) % p
+            num = (L0 * R0 - O0) % p
+            if den:
+                x[j] = (-num) * pow(den, -1, p) % p
+            elif num:
+                return None, None
+            else:
+                x[j] = h[j]
+                pinned.append(j)
+        return x, pinned
+
+    def holds(x):
+        val = lambda c, co: (c + sum(a * x[k] for k, a in co.items())) % p
+        return all((val(*L) * val(*R) - val(*O)) % p == 0 for L, R, O in rows)
+    pts, pin_all = [], None
+    for _ in range(tries * 4):
+        t = rng.randrange(p)
+        x, pin = evaluate(t)
+        if x is None:
+            continue
+        if not holds(x):
+            return {"certified": False, "reason": "an evaluated point violates a row"}
+        pts.append((t, x))
+        pin_all = set(pin) if pin_all is None else pin_all & set(pin)
+        if len(pts) >= tries:
+            break
+    if len(pts) < 2:
+        return {"certified": False, "reason": "no two valid parameter values"}
+    pinned = sorted(pin_all or [])
+    for j in pinned:                              # a_k, b_k (cleared) of degree <= bnd vanish at bnd + 1 points
+        need = bnds.get(j, 0) + 1
+        if need > max_identity_evals:
+            return {"certified": False, "reason": f"pinned step {j}: identity check needs {need} evaluations"}
+        seen, tested = set(), 0
+        while tested < need:
+            t = rng.randrange(p)
+            if t in seen:
+                continue
+            seen.add(t)
+            x, pin = evaluate(t)
+            if x is None:
+                continue
+            if j not in pin:
+                return {"certified": False, "reason": f"step {j} is not pinned identically"}
+            tested += 1
+    active = [j for j, _ in steps if j not in pinned and j not in bzero]
+    Q = sum(pis.get(j, 0) for j in active)
+    moving = [(tg, max(nu.get(tg, 0), de.get(tg, 0))) for tg in targets
+              if tg not in const and len({x[tg] for _, x in pts}) > 1]
+    if not moving:
+        return {"certified": False, "reason": "no target shown to move along the curve"}
+    t0, d0 = min(moving, key=lambda z: z[1])
+    if d0 < 1 or Q >= p or d0 >= p:
+        return {"certified": False, "reason": f"degree bound 2^{d0.bit_length()}, pole bound 2^{Q.bit_length()}"}
+    lb = -(-(p - Q) // d0)
+    return {"certified": True, "method": "degree propagation", "target": t0, "degree_bound": str(d0),
+            "degree_bound_bits": d0.bit_length(), "pole_bound": str(Q), "pole_bound_bits": Q.bit_length(),
+            "pinned_steps": len(pinned), "steps": len(steps), "lower_bound": str(lb),
+            "lower_bound_bits": lb.bit_length(), "moving_targets": len(moving)}
+
+
 # ---- uniqueness certificates ------------------------------------------------------------------
 
 def _pxgcd(a, b, p):
@@ -654,7 +863,8 @@ def row_poly(row, p):
     return padd(pmul(L, R, p), pscale(O, p - 1, p), p)
 
 
-def make_certificate(name, rows, fixed, n, p, steps, M, col_row, conds, one, embed_rows=True, source=None):
+def make_certificate(name, rows, fixed, n, p, steps, M, col_row, conds, one, embed_rows=True, source=None,
+                     fp_certs=False, fp_time=20.0):
     """A replayable uniqueness certificate: the derivation steps of global_uniqueness and, for every
     block whose determinant is not constant, a refutation of its degeneracy condition: an
     extended-Euclid identity A f + B det = 1 when the block is one wire w, its matched row f and its
@@ -677,6 +887,15 @@ def make_certificate(name, rows, fixed, n, p, steps, M, col_row, conds, one, emb
                 if g == [1]:
                     rec = {"columns": st["columns"], "type": "euclid", "variable": w,
                            "A": [str(x) for x in A], "B": [str(x) for x in B]}
+        if rec["type"] == "cvc5-unsat" and (c.get("fp_root") or fp_certs):
+            fc = c.get("fp_root")
+            if fc is None:
+                cr = c.get("cone") or cone_rows(c["columns"], c["det"], col_row, len(fixed), rows,
+                                                set(fixed))
+                fc = fp_root_search(c, cr, rows, col_row, len(fixed), set(fixed), p, fp_time, one)
+            if fc:      # F_p-root identity: g in (det, cone rows), g without roots over F_p
+                rec = {"columns": st["columns"], "type": "fp-root", "rows": fc["rows"],
+                       **fpr.serialize({k: v for k, v in fc.items() if k != "rows"})}
         refs.append(rec)
     def ser(row):
         return [[str(fm[0]), {str(k): str(v) for k, v in fm[1].items()}] for fm in row]
@@ -780,6 +999,16 @@ def run(src, args, rng):  # noqa: C901
                 continue
             status, part, secs = solve([rows[i] for i in cr], n, p, [c["det"]], min(args.timeout, left()))
             entry.update(solver=status, solver_seconds=round(secs, 3))
+            c["cone"] = list(cr)
+            if status != "unsat" and part is None and getattr(args, "fp_certs", False) and left() > 0:
+                t1 = time.perf_counter()
+                fc = fp_root_search(c, cr, rows, col_row, len(fixed), set(fixed), p,
+                                    min(args.fp_time, left()))
+                entry["fp_root_seconds"] = round(time.perf_counter() - t1, 3)
+                if fc:                            # infeasible over F_p, with a checkable identity
+                    c["fp_root"] = fc
+                    status = "unsat"
+                    entry.update(solver="unsat", fp_root=fc["form"])
             a = None
             if part is not None:
                 used = {0} | {j for i in cr for j in row_vars(rows[i])} | {j for m in c["det"] for j in m}
@@ -809,6 +1038,10 @@ def run(src, args, rng):  # noqa: C901
                         entry["curve_certificate"] = rational_curve(
                             rows, blocks, D, col_row, len(fixed), upstream, c["columns"][0], h,
                             circ.outputs, p)
+                        if getattr(args, "degprop", False):
+                            entry["curve_certificate_degprop"] = curve_count_degprop(
+                                rows, blocks, D, col_row, len(fixed), upstream, c["columns"][0], h,
+                                circ.outputs, p, rng)
                     entry["outputs_differing"] = sum(pair[0][o] != pair[1][o] for o in circ.outputs)
                     entry["pair_inputs"] = {circ.input_names[w]: str(pair[0][w]) for w in circ.inputs}
             if a is not None:
@@ -843,10 +1076,12 @@ def run(src, args, rng):  # noqa: C901
             rec["proof_seconds"] = since()
         if ok and args.cert_dir:
             cert = make_certificate(src.stem, rows, fixed, n, p, LAST_STEPS, M, col_row,
-                                    [c for c in conds if "det" in c], None)
+                                    [c for c in conds if "det" in c], None,
+                                    fp_certs=getattr(args, "fp_certs", False), fp_time=args.fp_time)
             Path(args.cert_dir, f"{src.stem}.cert.json").write_text(json.dumps(cert) + "\n")
             rec["certificate"] = {"refutations": len(cert["refutations"]),
-                                  "cvc5": sum(r["type"] == "cvc5-unsat" for r in cert["refutations"])}
+                                  "cvc5": sum(r["type"] == "cvc5-unsat" for r in cert["refutations"]),
+                                  "fp_root": sum(r["type"] == "fp-root" for r in cert["refutations"])}
     return rec
 
 
@@ -1114,6 +1349,12 @@ def main():
     ap.add_argument("--skip", default="", help="comma-separated circuits to leave out")
     ap.add_argument("--max-block", type=int, default=8)
     ap.add_argument("--timeout", type=float, default=20.0)
+    ap.add_argument("--degprop", action="store_true",
+                    help="also run the degree-propagated counting certificate (no curve expansion) on every verified 1 x 1 pair")
+    ap.add_argument("--fp-certs", action="store_true",
+                    help="F_p-root certificates (fp_root_cert.py) for conditions cvc5 does not settle and in "
+                         "place of cvc5 verdicts in certificates: g in (det, cone rows) with no root over F_p")
+    ap.add_argument("--fp-time", type=float, default=20.0, help="seconds per F_p-root search")
     ap.add_argument("--budget", type=float, default=0.0,
                     help="seconds per circuit, honest witness and solver calls included (0: none)")
     ap.add_argument("--seed", type=int, default=20261212)

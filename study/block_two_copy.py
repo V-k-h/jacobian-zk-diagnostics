@@ -21,6 +21,7 @@ re-checked with the corpus check (both satisfy, same inputs, different outputs).
   python3 block_two_copy.py --circom <circom> --bench <picus>/benchmarks --only IsZero@comparators,...
 """
 import argparse
+import itertools
 import json
 import random
 import re
@@ -34,6 +35,7 @@ import networkx as nx
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rank_drop_locus as rdl  # noqa: E402
+import fp_root_cert as fpr  # noqa: E402
 
 PROTO_SETS = "circomlib-cff5ab6,motivating"
 
@@ -58,10 +60,11 @@ def row_assert(row, name, p):
     return f"(assert (= {smt_term(lhs, name, p)} {smt_term(form_poly(*O, p), name, p)}))"
 
 
-def two_copy(rows, shared_rows, W, diff, p, timeout_s, one=0):
+def two_copy(rows, shared_rows, W, diff, p, timeout_s, one=0, consts=None):
     """cvc5 (QF_FF). Wires in W are shared by both copies; every other wire has a copy per side.
     rows: asserted in each copy. shared_rows: rows over W only, asserted once. diff: the copies
-    differ on at least one of these wires. Returns (status, model {(j, side): value}, seconds)."""
+    differ on at least one of these wires. consts: {wire: value} for determined wires that take one
+    value in every solution (asserted). Returns (status, model {(j, side): value}, seconds)."""
     def nm(side):
         return lambda j: f"s{j}" if j in W else f"c{side}_{j}"
     used = set()
@@ -76,6 +79,9 @@ def two_copy(rows, shared_rows, W, diff, p, timeout_s, one=0):
             out += [f"(declare-const c1_{j} F)", f"(declare-const c2_{j} F)"]
     if one is not None:          # the constant-one wire (circom: wire 0; gnark exports: as recorded)
         out.append(f"(assert (= {nm(1)(one)} (as ff1 F)))")
+    for j, v in sorted((consts or {}).items()):
+        if j in used and j in W and j != one:
+            out.append(f"(assert (= s{j} (as ff{v % p} F)))")
     for r in shared_rows:
         out.append(row_assert(r, nm(1), p))
     for side in (1, 2):
@@ -209,6 +215,263 @@ def analyse_export(path, args, rng):
     return fixpoint(rec, ctx, args, rng)
 
 
+def bit_row_wire(row, p):
+    """b with the row b(b - 1) = 0 up to scaling (each factor affine in b, roots {0, 1}), else None."""
+    L, R, O = row
+    if O[1] or O[0] % p or len(L[1]) != 1 or set(L[1]) != set(R[1]):
+        return None
+    (b,) = L[1]
+    roots = sorted((-f[0] * pow(f[1][b], -1, p)) % p for f in (L, R))
+    return b if roots == [0, 1] else None
+
+
+def intlift_prepare(ctx, args, left, cache):
+    """Groups, equality classes and the alias status of every full-width group (independent of W).
+    Returns the wires whose two-copy queries wait for the integer-lift steps."""
+    import intlift_bdd as ib
+    p, rows, one = ctx["p"], ctx["rows"], ctx["one"]
+    win = ib.infer_windows(rows, p, {one: (1, 1)} if one is not None else None)
+    groups = ib.bit_groups(rows, p, win)
+    uf, _, _ = ib.merge_copies(rows, p)
+    bitrow = {}
+    for i, r in enumerate(rows):
+        b = bit_row_wire(r, p)
+        if b is not None:
+            bitrow.setdefault(b, i)
+    groups = [g for g in groups if all(b in bitrow for _, b in g[2])]
+    quad = []
+    for i, (L, R, O) in enumerate(rows):
+        if len(L[1]) == 1 and set(L[1]) == set(R[1]):
+            quad.append((i, next(iter(L[1]))))
+    cache.update(groups=groups, uf=uf, bitrow=bitrow, quad=quad, alias={}, root={}, pending={})
+    n = len(ctx["h"])
+    classes = {}
+    for j in range(n):
+        classes.setdefault(uf.find(j), set()).add(j)
+    cls = lambda j: classes.get(uf.find(j), {j})
+    pending = cache["pending"]
+    for ri, v, ks in groups:
+        if sum(1 << k for k, _ in ks) < p or left() <= 0:
+            continue
+        t = time.perf_counter()
+        st, stt = ib.alias_query(rows, p, ks, ri, one,
+                                 deadline=time.perf_counter() + min(args.intlift_timeout, left()),
+                                 node_limit=args.intlift_nodes)
+        cache["alias"][ri] = {"status": st, "seconds": round(time.perf_counter() - t, 3),
+                              "nodes": stt.get("nodes"), "dropped_rows": stt.get("dropped")}
+        if st == "unsat":
+            pending[("group", ri)] = set().union(*(cls(b) for _, b in ks))
+            if any(uf.find(x) == uf.find(v) for _, x in quad):
+                pending[("root", uf.find(v))] = set(cls(v))
+    cache["classes"] = cls
+    cache["eq"] = [(i, *e) for i, r in enumerate(rows) if (e := ib.is_equality(r, p))]
+    return pending
+
+
+def close_equalities(W, cache, cert_steps):
+    """Equality rows x = y with x determined determine y: a one-row two-copy step each."""
+    grew, more = False, True
+    while more:
+        more = False
+        C = cache.get("const")
+        for i, a, b in cache["eq"]:
+            if (a in W) != (b in W):
+                x, y = (a, b) if a in W else (b, a)
+                W.add(y)
+                st = {"kind": "two-copy", "block": [y], "rows": [i], "shared_rows": []}
+                if C is not None and x in C:
+                    C.add(y)
+                    st["constants"] = [x]
+                cert_steps.append(st)
+                grew = more = True
+    return grew
+
+
+def propagate_blocks(W, cache, cert_steps):
+    """Proposition globalunique's solver-free step, rerun on the current W: a block linear in its
+    wires, with a nonzero constant determinant, whose matched rows read only determined wires."""
+    grew, more = False, True
+    C = cache.get("const")
+    while more:
+        more = False
+        for cols, rws, need in cache.get("linblocks", []):
+            if cols <= W or not need <= W:
+                continue
+            new = cols - W
+            W |= cols
+            cert_steps.append({"kind": "block", "columns": sorted(cols), "rows": rws})
+            if C is not None and need <= C:
+                C |= new
+            grew = more = True
+        for cols, rws, need, det, order in cache.get("fpblocks", []):
+            if cols <= W or not need <= W or tuple(order) in cache.setdefault("fp_tried", set()):
+                continue
+            cache["fp_tried"].add(tuple(order))
+            col_row, nfix, rows, fixedset, p, fp_time, one = cache["fpctx"]
+            cond = {"columns": order, "det": det}
+            cr = rdl.cone_rows(order, det, col_row, nfix, rows, fixedset)
+            fc = rdl.fp_root_search(cond, cr, rows, col_row, nfix, fixedset, p, fp_time, one)
+            if not fc:
+                continue
+            new = cols - W
+            W |= cols
+            cert_steps.append({"kind": "block", "columns": sorted(cols), "rows": rws})
+            cache["refutations"].append({"columns": sorted(cols), "type": "fp-root", "rows": fc["rows"],
+                                         **fpr.serialize({k: v for k, v in fc.items() if k != "rows"})})
+            if C is not None and need <= C:
+                C |= new
+            grew = more = True
+    return grew
+
+
+def ec_round(ctx, W, args, cache, cert_steps, steps, defrow):
+    """Group-law steps (ec_labels.py): plan once the constants include a base point, then emit the
+    planned label steps in order (ec-base and ec-select once their constants are derived); an
+    addition, doubling or Montgomery-to-Edwards map whose inputs are determined is emitted again
+    with "join", letting its outputs join W."""
+    import ec_labels as ecl
+    C = cache.get("const")
+    if C is None or not args.ec:
+        return False
+    A, B, order = (int(x) for x in args.ec.split(","))
+    st = cache.setdefault("ec", {"plan": None, "at": -1, "next": 0, "emitted": set(), "joins": [],
+                                 "provided": set()})
+    sig = ecl.base_signature(ctx["rows"], ctx["p"], ctx["one"], A, B, C)
+    if st["plan"] is None or sig != st.get("sig"):    # a new base point became constant
+        plan, info = ecl.plan(ctx["rows"], ctx["p"], ctx["one"], ctx["h"], defrow, order, A, B, set(C))
+        st.update(plan=[x for x in plan if _ec_id(x) not in st["emitted"]], sig=sig, info=info)
+    grew = False
+    outer = True
+    while outer:
+        outer = False
+        emitted_now = True
+        while emitted_now:                     # label steps: each once its labels and constants exist
+            emitted_now = False
+            rest = []
+            for x in st["plan"]:
+                if (x["kind"] in ("ec-base", "ec-select") and not set(x["needs"]) <= C) or \
+                        not all(r in st["provided"] for r in x["_req"]):
+                    rest.append(x)
+                    continue
+                y = {k: v for k, v in x.items() if k not in ("needs", "_req", "_prov")}
+                if y["kind"] != "ec-m2e":
+                    cert_steps.append(y)
+                if y["kind"] in ("ec-add", "ec-dbl", "ec-m2e"):
+                    st["joins"].append(y)
+                if x["_prov"] is not None:
+                    st["provided"].add(x["_prov"])
+                st["emitted"].add(_ec_id(y))
+                emitted_now = True
+            st["plan"] = rest
+        more = True
+        while more:                            # joins whose inputs are determined
+            more = False
+            for x in st["joins"]:
+                ins = set(x["in1"]) | set(x["in2"]) if x["kind"] == "ec-add" else set(x["in"])
+                outs = set(x["out"]) | ({x["lam"]} if "lam" in x else set()) | ({x["sq"]} if "sq" in x else set())
+                if outs <= W or not ins <= W:
+                    continue
+                W |= outs
+                if ins <= C:
+                    C |= outs
+                cert_steps.append(dict(x, join=True))
+                steps.append({"ec": x["kind"][3:], "block": sorted(outs)})
+                grew = more = outer = True
+                close_equalities(W, cache, cert_steps)
+                propagate_blocks(W, cache, cert_steps)
+        if outer:
+            sig = ecl.base_signature(ctx["rows"], ctx["p"], ctx["one"], A, B, C)
+            if sig != st.get("sig"):
+                plan, info = ecl.plan(ctx["rows"], ctx["p"], ctx["one"], ctx["h"], defrow, order, A, B, set(C))
+                st.update(plan=[x for x in plan if _ec_id(x) not in st["emitted"]], sig=sig, info=info)
+    st["next"] = len(st["emitted"])
+    if st["plan"]:
+        x = st["plan"][0]
+        st["blocked"] = {"kind": x["kind"], "point": x.get("point") or x.get("out"),
+                         "missing_constants": sorted(set(x.get("needs", [])) - C)[:20],
+                         "missing_in_W": sorted(set(x.get("needs", [])) - W)[:20],
+                         "labels_missing": sum(r not in st["provided"] for r in x["_req"])}
+    else:
+        st.pop("blocked", None)
+    if grew:
+        cache["ec_used"] = True
+    return grew
+
+
+def _ec_id(s):
+    return (s["kind"], tuple(s.get("point") or s.get("out") or ()))
+
+
+def intlift_round(ctx, W, args, left, cache, cert_steps, steps, final=False):
+    """One round of the integer-lift steps; True if W grew.  An other-root query runs once when its
+    quadratic row becomes usable, and once more (final=True) when the fixpoint stalls."""
+    import intlift_bdd as ib
+    p, rows, one = ctx["p"], ctx["rows"], ctx["one"]
+    uf, bitrow = cache["uf"], cache["bitrow"]
+    grew = close_equalities(W, cache, cert_steps)
+    grew |= propagate_blocks(W, cache, cert_steps)
+    grew |= close_equalities(W, cache, cert_steps)
+    for ri, v, ks in cache["groups"]:
+        bits = [b for _, b in ks]
+        if v not in W or set(bits) <= W:
+            continue
+        if sum(1 << k for k, _ in ks) < p:
+            kind = "bits"
+        else:
+            a = cache["alias"].get(ri)
+            if not a or a["status"] != "unsat":
+                continue
+            kind = "bdd-alias"
+        W |= set(bits)
+        cache["pending"].pop(("group", ri), None)
+        st = {"kind": kind, "bits": bits, "bit_rows": [bitrow[b] for b in bits], "recomposition_row": ri}
+        if kind == "bdd-alias":
+            st["exponents"] = [k for k, _ in ks]
+        cert_steps.append(st)
+        steps.append({"intlift": kind, "bits": len(bits), "row": ri,
+                      **({"seconds": cache["alias"][ri]["seconds"]} if kind == "bdd-alias" else {})})
+        grew = True
+    for qi, x in cache["quad"]:
+        if x in W or left() <= 0:
+            continue
+        link = ib.quadratic_link(rows[qi], x, W | ({one} if one is not None else set()), p)
+        if link is None:
+            continue
+        for ri, v, ks in cache["groups"]:
+            if uf.find(v) != uf.find(x) or {b for _, b in ks} <= W:
+                continue
+            key = (qi, ri)
+            prev = cache["root"].get(key)
+            if prev is not None and not (final and prev[1] < len(W) and prev[2] < 2):
+                continue
+            t = time.perf_counter()
+            shared = set(W) | ({one} if one is not None else set())
+            res, stt = ib.other_root_query(rows, p, shared, ks, ri, link, one,
+                                           deadline=time.perf_counter() + min(args.intlift_timeout, left()),
+                                           node_limit=args.intlift_nodes)
+            secs = round(time.perf_counter() - t, 3)
+            cache["root"][key] = (res, len(W), (prev[2] + 1) if prev else 1)
+            if res != "unsat":
+                continue
+            cache["pending"].pop(("root", uf.find(x)), None)
+            cls = {j for j in range(len(ctx["h"])) if uf.find(j) == uf.find(x)} - W
+            eq = [i for i, r in enumerate(rows) if (e := ib.is_equality(r, p)) and set(e) & (cls | {x})]
+            W |= cls | {x}
+            cert_steps.append({"kind": "bdd-other-root", "wire": x, "block": sorted(cls | {x}),
+                               "quadratic_row": qi, "link": str(link), "recomposition_row": ri,
+                               "bits": [b for _, b in ks], "exponents": [k for k, _ in ks],
+                               "bit_rows": [bitrow[b] for _, b in ks], "equality_rows": eq})
+            steps.append({"intlift": "other-root", "wire": ctx["names"].get(x, x), "block": len(cls | {x}),
+                          "seconds": secs, "nodes": stt.get("nodes")})
+            grew = True
+            break
+    if grew:
+        close_equalities(W, cache, cert_steps)
+        propagate_blocks(W, cache, cert_steps)
+        intlift_round(ctx, W, args, left, cache, cert_steps, steps)     # newly reachable groups
+    return grew
+
+
 def fixpoint(rec, ctx, args, rng):  # noqa: C901
     p, rows, h, F, targets = ctx["p"], ctx["rows"], ctx["h"], ctx["F"], ctx["targets"]
     names, one = ctx["names"], ctx["one"]
@@ -240,6 +503,20 @@ def fixpoint(rec, ctx, args, rng):  # noqa: C901
     for st in rdl.LAST_STEPS:
         W |= set(st.get("columns") or st.get("bits") or [])
     rec["W0"] = len(W - Fset)
+    const = set()                 # determined wires with one value in every solution (--constants)
+    if args.constants:
+        const = {one} if one is not None and one in Fset else set()
+        for st in rdl.LAST_STEPS:
+            if st["kind"] == "block":
+                need = set().union(*(rdl.row_vars(rows[i]) for i in st["rows"])) - set(st["columns"])
+                if need <= const:
+                    const |= set(st["columns"])
+            elif st["kind"] == "bits":
+                need = rdl.row_vars(rows[st["recomposition_row"]]) - set(st["bits"])
+                if need <= const:
+                    const |= set(st["bits"])
+        rec["W0_constant"] = len(const)
+    cv = lambda: {j: h[j] for j in const} if args.constants else None
     touching, defining = {}, {}
     for i, r in enumerate(rows):
         for j in rdl.row_vars(r):
@@ -251,19 +528,55 @@ def fixpoint(rec, ctx, args, rng):  # noqa: C901
     uncovered = sorted(set(range(n)) - covered - Fset)   # free at h (maximal-minor mode)
     order += [[j] for j in uncovered]
     rec["uncovered_wires"] = len(uncovered)
-    steps, candidates, qstats = [], {}, []
+    steps, candidates, qstats, timeouts, refutations = [], {}, [], [], []
     cert_steps = [dict(st) for st in rdl.LAST_STEPS]     # Proposition globalunique, solver-free
     t0 = time.perf_counter()
     progress = not args.no_queries
-    while progress and left() > 0:
+    il_cache, pending = {}, {}
+    if args.intlift and progress:
+        pending = intlift_prepare(ctx, args, left, il_cache)
+        if args.constants:
+            il_cache["const"] = const
+        lb, fpb = [], []
+        for bl in blocks:
+            if len(bl) > args.max_block or any(col_row[c] < nfix for c in bl):
+                continue              # fixed wires are matched to their fixing rows
+            rws = [col_row[c] - nfix for c in bl]
+            bs = set(bl)
+            if any(set(rows[i][0][1]) & bs and set(rows[i][1][1]) & bs for i in rws):
+                continue
+            det = rdl.pdet([[rdl.entry_poly(M, col_row[c], k, p) for k in bl] for c in bl], p)
+            need = set().union(*(rdl.row_vars(rows[i]) for i in rws)) - bs - ({one} if one is not None else set())
+            if all(m == () for m in det) and det.get((), 0) % p:
+                lb.append((bs, rws, need))
+            elif getattr(args, "fp_certs", False) and det:
+                fpb.append((bs, rws, need, det, list(bl)))
+        il_cache["linblocks"] = lb
+        il_cache["fpblocks"] = fpb
+        il_cache["fpctx"] = (col_row, nfix, rows, Fset, p, getattr(args, "fp_time", 20.0), one)
+        il_cache["refutations"] = refutations
+        rec["intlift_alias"] = {str(k): v for k, v in il_cache["alias"].items()}
+    phases = [(0, min(5.0, args.timeout)), (None, args.timeout)] if args.intlift else [(None, args.timeout)]
+    defrow = {w: col_row[w] - nfix for w in col_row if col_row[w] >= nfix}
+    while progress and left() > 0 and not (args.intlift and all(t in W for t in targets)):
         progress = False
-        for b in order:
+        if args.intlift and intlift_round(ctx, W, args, left, il_cache, cert_steps, steps):
+            progress = True
+        if args.intlift and getattr(args, "ec", "") and ec_round(ctx, W, args, il_cache, cert_steps, steps, defrow):
+            progress = True
+            continue
+        for max_hop, qtimeout in phases:
+          for b in order:
             if left() <= 0:
                 rec["budget_exhausted"] = True
                 break
+            if args.intlift and all(t in W for t in targets):
+                break                 # every target determined
             B = set(b) - W
             if not B:
                 continue
+            if args.intlift and B <= set().union(*pending.values()) if pending else False:
+                continue              # waits for an integer-lift step
             last = None
             whole = ("whole", set(range(n)) - W - B, list(range(len(rows))))
             if args.whole:
@@ -273,13 +586,16 @@ def fixpoint(rec, ctx, args, rng):  # noqa: C901
                          if hd[0] <= args.hybrid] + [whole]
             else:
                 hoods = neighbourhoods(B, W, rows, touching, args.max_aux)
+            if max_hop is not None and not args.whole:
+                hoods = list(itertools.islice(hoods, 1))      # cheap pass: rows over W u B only
             for hop, A, rs in hoods:
                 if not rs and any(touching.get(j) for j in B):
                     continue                  # a wire no row mentions is queried with no rows
                 if left() <= 0:
                     rec["budget_exhausted"] = True
                     break
-                st, model, secs = two_copy([rows[i] for i in rs], [], W, B, p, min(args.timeout, left()), one)
+                st, model, secs = two_copy([rows[i] for i in rs], [], W, B, p, min(qtimeout, left()), one,
+                                           cv())
                 qstats.append((len(rs), st, secs))
                 last = (hop, A, rs, st, model, secs)
                 if st == "unsat":
@@ -287,26 +603,61 @@ def fixpoint(rec, ctx, args, rng):  # noqa: C901
             if last is None:
                 continue
             hop, A, rs, st, model, secs = last
+            if st == "timeout" and args.dump_undetermined:
+                timeouts.append({"block": [names.get(j, f"w{j}") for j in sorted(B)], "hop": hop,
+                                 "rows": len(rs), "phase": "cheap" if max_hop is not None else "full"})
             cone = []
             if st == "sat":       # add the shared cone of the W-wires the query reads
                 Wused = {j for i in rs for j in rdl.row_vars(rows[i])} & W
                 cone = [] if hop == "whole" else shared_cone(Wused, W, Fset, rows, defining)
                 if cone and left() > 0:
                     st, model, secs2 = two_copy([rows[i] for i in rs], [rows[i] for i in cone],
-                                                W, B, p, min(args.timeout, left()), one)
+                                                W, B, p, min(qtimeout, left()), one, cv())
                     qstats.append((len(rs) + len(cone), st, secs2))
                     secs += secs2
                 if st == "sat":
                     candidates[tuple(sorted(B))] = {"block": sorted(B), "hop": hop, "aux": len(A),
                                                     "rows": len(rs), "cone": len(cone), "model": model}
             if st == "unsat":
+                readW = {j for i in list(rs) + list(cone) for j in rdl.row_vars(rows[i])} & W
+                used_c = sorted(readW & const)
+                if args.constants and readW <= const:
+                    const |= B
                 W |= B
                 steps.append({"block": sorted(B), "hop": hop, "aux": len(A), "rows": len(rs),
                               "shared_rows": len(cone), "seconds": round(secs, 3)})
                 cert_steps.append({"kind": "two-copy", "block": sorted(B), "rows": list(rs),
-                                   "shared_rows": list(cone)})
+                                   "shared_rows": list(cone),
+                                   **({"constants": used_c} if args.constants and used_c else {})})
+                progress = True
+                if args.intlift:
+                    intlift_round(ctx, W, args, left, il_cache, cert_steps, steps)
+                    if getattr(args, "ec", ""):
+                        ec_round(ctx, W, args, il_cache, cert_steps, steps, defrow)
+        if args.intlift and not progress and left() > 0:
+            if intlift_round(ctx, W, args, left, il_cache, cert_steps, steps, final=True):
+                progress = True
+            elif pending and set().union(*pending.values()) - W:
+                pending.clear()       # nothing left for the integer lift: query the waiting blocks
                 progress = True
 
+    if "ec" in il_cache:
+        e = il_cache["ec"]
+        rec["ec"] = {"info": e.get("info"), "unemitted": len(e["plan"] or []),
+                     "emitted": len(e["emitted"]), "blocked": e.get("blocked")}
+        if rec["ec"]["blocked"]:
+            bl = dict(rec["ec"]["blocked"])
+            for k in ("lam",):
+                if k in bl:
+                    bl[k] = names.get(bl[k], bl[k])
+            if "inputs_missing" in bl:
+                bl["inputs_missing"] = [names.get(j, j) for j in bl["inputs_missing"]]
+            if bl.get("point"):
+                bl["point"] = [names.get(j, j) for j in bl["point"]]
+            for k in ("missing_constants", "missing_in_W"):
+                if k in bl:
+                    bl[k] = [names.get(j, j) for j in bl[k]]
+            rec["ec"]["blocked"] = bl
     rec["two_copy_steps"] = [dict(s) for s in steps]
     rec["variant"] = "whole" if args.whole else f"hybrid{args.hybrid}" if args.hybrid >= 0 else "local"
     rec["queries"] = {"count": len(qstats), "max_rows": max((q[0] for q in qstats), default=0),
@@ -317,7 +668,11 @@ def fixpoint(rec, ctx, args, rng):  # noqa: C901
     outs_det = [o for o in targets if o in W]
     rec["outputs_determined"] = f"{len(outs_det)}/{len(targets)}"
     rec["proved_outputs_unique"] = len(outs_det) == len(targets)
-    rec["undetermined_wires"] = sorted(names.get(j, f"w{j}") for j in set(range(n)) - W)[:12]
+    und = sorted(names.get(j, f"w{j}") for j in set(range(n)) - W)
+    rec["undetermined_count"] = len(und)
+    rec["undetermined_wires"] = und[:12] if not args.dump_undetermined else und
+    if args.dump_undetermined:
+        rec["timeout_blocks"] = timeouts
     # discrete pairs from the remaining sat models
     pairs = []
     for c in candidates.values():
@@ -349,7 +704,11 @@ def fixpoint(rec, ctx, args, rng):  # noqa: C901
         cert = {"certificate": "output uniqueness (block two-copy)", "relation": ctx["name"],
                 "prime": str(p), "wires": n, "fixed": sorted(Fset),
                 "one": None if ctx["cert_rows"] else one,
-                "targets": list(targets), "steps": cert_steps, "refutations": []}
+                "targets": list(targets), "steps": cert_steps, "refutations": list(refutations),
+                **({"ec": dict(zip(("A", "B", "order"), args.ec.split(",")))}
+                   if il_cache.get("ec_used") or any(c["kind"].startswith("ec-") for c in cert_steps) else {})}
+        if args.constants:
+            cert["witness"] = [str(x) for x in h]
         if ctx["cert_rows"]:
             cert["rows"] = [ser(r) for r in rows]
         else:
@@ -387,6 +746,23 @@ def main():
                     help="ablation: every query uses all rows in both copies (no neighbourhood)")
     ap.add_argument("--no-queries", action="store_true",
                     help="ablation: the solver-free steps of Proposition globalunique only")
+    ap.add_argument("--fp-certs", action="store_true",
+                    help="with --intlift: a block linear in its wires whose determinant is not constant joins "
+                         "when an F_p-root certificate (fp_root_cert.py) shows the determinant never vanishes")
+    ap.add_argument("--fp-time", type=float, default=20.0, help="seconds per F_p-root search")
+    ap.add_argument("--ec", default="",
+                    help="with --intlift --constants: group-law steps for Montgomery curve B y^2 = x^3 + A x^2 + x, "
+                         "given as A,B,ORDER (ORDER the prime order of the base points; checked by the checker)")
+    ap.add_argument("--dump-undetermined", action="store_true",
+                    help="record every undetermined wire and every block whose last query timed out")
+    ap.add_argument("--intlift", action="store_true",
+                    help="integer-lift steps: full-width bit groups (BDD alias query), other roots of "
+                         "quadratic group values, injective bit groups reached in the fixpoint")
+    ap.add_argument("--constants", action="store_true",
+                    help="determined wires whose determining rows read only such wires take the honest "
+                         "witness value in every solution; assert it in the queries")
+    ap.add_argument("--intlift-timeout", type=float, default=120.0, help="seconds per BDD query")
+    ap.add_argument("--intlift-nodes", type=int, default=30_000_000, help="BDD node limit per query")
     ap.add_argument("--seed", type=int, default=20261212)
     ap.add_argument("--out", default="")
     ap.add_argument("--export", default="", help="comma-separated exported relations instead of circom")

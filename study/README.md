@@ -114,6 +114,70 @@ non-uniqueness pairs.
   The budget is strict and per circuit (`--budget`, from the compiled relation on: honest witness,
   decomposition, every query capped at the time left, every pair completion); `--export` runs the
   same fixpoint on an analyze.py-format relation; `--no-queries` keeps only the solver-free steps.
+- intlift_bdd.py: integer lifting (windows [l, u] with u - l < p, each row becomes f = k p with k
+  bounded by interval arithmetic) and exact evaluation of the lifted cone with binary decision
+  diagrams over the free bits (two's-complement vectors; definitional, decomposition and constraint
+  rules; rows that fit no rule or exceed the width are dropped, a relaxation). block_two_copy.py
+  `--intlift` adds two fixpoint steps on top of it: alias (a recomposition v = sum 2^k b_k with v
+  determined and sum 2^k >= p joins its bits when the other rows refute sum 2^k b_k >= p) and
+  second root (a wire of a quadratic row joined by equality rows to a recomposition joins when two
+  copies refute X + X' = -c1/c2 mod p with X != X'), plus equality closure and re-propagation of
+  linear blocks; `--constants` asserts the honest values of input-free wires (checked by the
+  checker against the certificate's witness). check_uniqueness_cert.py replays the steps
+  `bdd-alias` and `bdd-other-root` with its own decision diagrams. The decomposition weights are the
+  integers of the symmetric lift on which the quotient test {0} is run (taken mod p, a weight above
+  p/2 asserts a different relation); test_intlift_bdd.py holds the regression tests.
+  results/intlift-corpus.json (`--intlift --timeout 20 --budget 180`, one circuit per task, one core,
+  16 GiB, cluster node; the 65 corpus circuits without BabyPbk): 47 unique (the 44 safe circuits and
+  Num2Bits_strict, Point2Bits_Strict, Bits2Point_Strict in 4.5, 14 and 97 s), 10 pairs (Pedersen now
+  also by two-copy), 8 open (all continuous defects the locus finds); results/intlift-strict.json:
+  the three strict circuits at 1,800 s. results/certificates-intlift/: the 47 certificates;
+  `check_uniqueness_cert.py --solve` accepts all 47 with no trusted step (CHECK.jsonl).
+  results/intlift-babypbk.json: BabyPbk with `--intlift --constants --timeout 60 --budget 21600`
+  (6 h, one core, cluster node; run before the decomposition-weight fix, but none of its 692 steps
+  uses an integer-lift step): open, both outputs undetermined, 360 of 1,059 queries timed out at
+  60 s (undetermined_wires lists only the first 12 names; rerun with --dump-undetermined for all).
+- fp_root_cert.py: F_p-root refutations of degeneracy conditions infeasible over F_p but not over
+  the algebraic closure: g = q0 det + sum q_i f_i with g a nonzero constant, univariate with
+  gcd(g, v^p - v) = 1, or alpha m^2 + beta with -beta/alpha a non-residue (a small Buchberger
+  algorithm with cofactor tracking on rows within 1-3 matched hops, then the cone; untrusted).
+  `--fp-certs` in rank_drop_locus.py (conditions cvc5 does not settle, and in place of cvc5 verdicts
+  in certificates) and in block_two_copy.py (a linear block with a non-constant determinant joins).
+  check_uniqueness_cert.py verifies the identity, the gcd (v^p mod g by squaring) and Euler's
+  criterion. results/rank-drop-locus-corpus-fp.json (desktop, `--corpus --skip BabyPbk@babyjub
+  --timeout 20 --fp-certs`): BabyAdd now proved (39 proofs); results/certificates-fp/: 39
+  certificates accepted, none trusted, 6 F_p-root refutations (BabyAdd, BabyDbl, Pedersen_old).
+- ec_labels.py: group-law steps for Montgomery curves (circomlib fixed-base multiplication). Labels
+  "(x, y) = [k] P with k in [lo, hi], not divisible by the prime order l" start at constant base points
+  and pass through equality rows, doublings, additions and selections by a few bits (enumerated);
+  an addition whose input labels keep k1 - k2 off the multiples of l has x1 != x2 at every solution
+  and determines its outputs; a Montgomery-to-Edwards map is determined at points of odd order.
+  block_two_copy.py `--ec A,B,ORDER` (with --intlift --constants) plans and emits the steps;
+  check_uniqueness_cert.py replays them independently (its own curve arithmetic, row patterns,
+  equality classes, enumeration) and requires Pocklington certificates for the field prime and the
+  order (results/prime-certificates.json, made by make_pocklington.py with Sage; verified by the
+  checker). results/fp-ec-corpus.json (cluster, `--intlift --constants --fp-certs --ec
+  168698,1,l --timeout 20 --budget 180`, all 66 corpus circuits): 49 unique (the 44 safe, the three
+  strict decompositions, BabyAdd 0.7 s, BabyPbk 132 s), 10 pairs, 7 open (continuous defects the
+  determinant step exhibits); fp-ec-strict.json, fp-ec-babypbk.json; results/certificates-fp-ec/:
+  the 49 corpus certificates, CHECK.jsonl for all 53 of the three runs, accepted with --solve, none
+  trusted. BabyPbk: 680 additions and 85 doublings by group-law steps, 16 F_p-root refutations, one
+  solver query; certificate of 9,185 steps replayed in 70 s.
+- test_checker_soundness.py: the three gaps of the soundness review of these steps (17 Dec 2026),
+  each with a certificate the earlier checker accepted for a relation that is not unique: a
+  non-square block, wire 0 taken as constant without a declared constant-one wire, and a probable
+  (not certified) prime order. All now rejected; controls accepted.
+- rank_drop_locus.py `--degprop`: the degree-propagated rational-curve count (integer degree and
+  pole bounds per downstream row, no expansion; numeric evaluation for the active/pinned split, pinned
+  rows checked at bound + 1 parameters, every row checked at the sampled points, non-constancy from
+  two parameters with different target values; every row must be matched).
+  results/rank-drop-locus-degprop.json: all 26 corpus pairs certified, Segment and SegmentMulFix
+  included (lower bounds of 209 and 219 bits); never below the exact count where both apply.
+- babypbk_group_order.py: exact checks of the group-order argument for BabyPbk's fixed-base adders
+  (BASE8 has prime order l; for every adder of both segments 0 < k1 - k2 < l, so the adder never
+  receives equal points; opposite points are reachable only at the last adder of the first segment;
+  `--witness` checks the 597 window-table constants). results/babypbk-group-order.json.
+  babypbk_witness_checks.py: honest-witness dump and the exceptional-scalar check.
 - locality_experiment.py: local, whole-system and hybrid two-copy queries and upstream Picus at one
   budget on the 245 benchmark-distribution circuits the locus reached with a witness. `summarize`
   counts a verdict only if it was reached within the budget (Picus is killed at it; ours may end a
